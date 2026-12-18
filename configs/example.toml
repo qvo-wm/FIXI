@@ -36,7 +36,7 @@ workdir = "../runs/example"          # all outputs; steps already done here are 
 # student = "Qwen/Qwen2.5-Coder-1.5B-Instruct@2e1fd397ee46e1388853d2af2c993145b0f1098a"            # the rewriter being trained
 # scorer  = "codellama/CodeLlama-7b-hf@6c284d1468fe6c413cf56183e69b194dcfa27fe6"                   # LM-CC
 # solvers = ["Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242", "ibm-granite/granite-3.3-8b-instruct@51dd4bc2ade4059a6bd87649d68aa11e4fb2529b"]
-# lmcc_code = "../lmcc"              # folder with the LM-CC authors' code (contains the lm_cc package)
+# lmcc_code = "../lm-cc/scripts"     # folder holding the lm_cc package of the LM-CC authors' code (see REPRODUCE.md)
 
 # [rewrite]
 # prompt_sets = ["proposal", "lmcc"] # proposal: names / control flow / decomposition / combined; lmcc: the same aimed at a lower LM-CC

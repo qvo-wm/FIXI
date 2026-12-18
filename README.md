@@ -16,6 +16,8 @@
 Model-written tasks that the teacher could solve; small codebases shown in full; single-shot edits; one solver; only Qwen-family predictors tested.
 
 ## Running the method on your own data
+**To regenerate the data and retrain from scratch, follow `REPRODUCE.md`** (setup, the exact 244 codebases from PyPI, optional ChatGPT kits, run times, retraining only).
+
 Everything runs from one config file, and only its `[data]` section has to change.
 ```bash
 cp configs/example.toml configs/my_run.toml      # edit [data]: where your code is, and how to split it
@@ -45,7 +47,7 @@ Codebases should be pure Python that runs without network or extra packages, sho
 9. **useful:** each solver attempts the tasks.
 10. **report:** `report.txt` in the workdir.
 
-**Needs:** Linux with one NVIDIA GPU (48 GB for the default 30B teacher; 32 GB is enough with a smaller teacher), Python 3.11+ with the packages in `configs/requirements.lock` (vLLM, transformers, peft, bitsandbytes), bubblewrap or Singularity (generated code only ever runs inside it), and the LM-CC authors' code in the folder named by `[models] lmcc_code`. Models are downloaded from Hugging Face at the pinned revisions on first use.
+**Needs:** Linux with one NVIDIA GPU (48 GB for the default 30B teacher; 32 GB is enough with a smaller teacher), Python 3.11+ with the packages in `configs/requirements.lock` (vLLM, transformers, peft, bitsandbytes), bubblewrap or Singularity (generated code only ever runs inside it), and the LM-CC authors' code (github.com/xchen121/lm-cc at commit c38a26a; `[models] lmcc_code` names its `scripts/` folder). Models are downloaded from Hugging Face at the pinned revisions on first use.
 
 `configs/proposal_dec2026.toml` is the December 2026 run on our 244 PyPI codebases. That run itself used the per-machine scripts in `scripts/prop_*.sh` (they still work with `prop/`, but are tied to our lab).
 
