@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+results/raw/
+data/raw/
+*.log
+.DS_Store
+.pytest_cache/
+data/
+# ChatGPT kits contain third-party package code and ChatGPT outputs: kept on disk, rebuilt with prop/make_kit.py
+chatgpt/

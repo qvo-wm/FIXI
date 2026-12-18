@@ -1,0 +1,22 @@
+14_pyucis                        ok
+15_python-subunit                ok
+16_import-deps                   ok
+17_sprites-py                    ok
+18_conductor-python              ok
+19_data-designer-engine          ok
+20_ag2                           ok
+JUDGED 20 returned; 19 valid and changed, of 20
+CODE_SCORES_DONE 74s
+
+trial_aim.0: 130 valid rewrites, 20 codebases
+  names       29 rewrites, 12 codebases | lower  34%  more than 5% lower   3% | typical score  +0.0%  length  +0.0%
+  control     45 rewrites, 14 codebases | lower  64%  more than 5% lower  33% | typical score  -1.8%  length  -1.0%
+  decompose   28 rewrites,  8 codebases | lower  36%  more than 5% lower  14% | typical score  +0.0%  length  -0.9%
+  combined    28 rewrites, 10 codebases | lower  36%  more than 5% lower  21% | typical score  +0.0%  length  -0.5%
+  best rewrite per codebase: typical -1.6%;  more than 5% lower for 5/20 codebases;  DECISION NO-GO
+  SFT examples more than 5% lower: 26 | pairs differing by more than 5%: 171
+
+trial_gpt.0: 19 valid rewrites, 20 codebases
+  combined    19 rewrites, 19 codebases | lower  89%  more than 5% lower  47% | typical score  -3.4%  length  -1.4%
+  best rewrite per codebase: typical -3.3%;  more than 5% lower for 9/20 codebases;  DECISION NO-GO
+  SFT examples more than 5% lower: 9 | pairs differing by more than 5%: 9

@@ -1,0 +1,12 @@
+RQ1: code-only LM-CC vs the original, 60 test codebases (invalid rewrite = original, 0% change)
+method        valid  lower >5% lower  mean change [95% CI]     median
+readable      13/60      1         0    +0.0% [-0.2, +0.2]   +0.0%
+lmcc_prompt    8/60      1         0    +0.0% [-0.1, +0.2]   +0.0%
+sft           17/60      8         3    -0.5% [-1.2, -0.1]   +0.0%
+sft_dpo        5/60      5         4    -0.9% [-1.9, -0.1]   +0.0%
+sft_ext       14/60     10         4    -0.7% [-1.5, +0.1]   +0.0%
+  readable     why invalid: {'no change': 30, 'public interface': 10, 'recorded behaviour': 6, 'cut off': 1}
+  lmcc_prompt  why invalid: {'dropped docs or hints': 14, 'public interface': 20, 'recorded behaviour': 6, 'no change': 11, 'cut off': 1}
+  sft          why invalid: {'no change': 36, 'recorded behaviour': 5, 'fresh inputs': 1, 'dropped docs or hints': 1}
+  sft_dpo      why invalid: {'no usable code': 9, 'recorded behaviour': 34, 'dropped docs or hints': 4, 'fresh inputs': 1, 'public interface': 6, 'no change': 1}
+  sft_ext      why invalid: {'recorded behaviour': 32, 'public interface': 4, 'dropped docs or hints': 6, 'no usable code': 2, 'cut off': 1, 'fresh inputs': 1}
