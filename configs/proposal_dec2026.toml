@@ -10,7 +10,7 @@ feature_tasks = ["../data/raw/tasks_F1.json", "../data/raw/tasks_F2.json"]
 workdir = "../runs/proposal_dec2026"
 
 [rewrite]
-tries = 16
+# tries = 4 per kind of rewrite and prompt set (the default), i.e. 16 per codebase per prompt set, as in December
 extra = [
   {results = "../chatgpt/results.zip", ids = "../chatgpt/rewrite_kit_trial.ids.json"},
   {results = "../chatgpt/results_kit_1.zip", ids = "../chatgpt/rewrite_kit_1.ids.json"},
