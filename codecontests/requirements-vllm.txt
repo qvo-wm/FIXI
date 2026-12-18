@@ -1,0 +1,5 @@
+# vLLM env (Python 3.12): generator and readers. vLLM brings its own torch (2.14.0) and transformers.
+vllm==0.35.0
+black==26.12.0
+pyarrow==26.0.1
+scipy==1.18.1

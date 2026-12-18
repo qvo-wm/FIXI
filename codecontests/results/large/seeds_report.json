@@ -1,0 +1,22 @@
+{
+  "1": {
+    "best": "checkpoint-200",
+    "epochs_trained": 3,
+    "val_mean_gated_lmcc": 38.472,
+    "test_valid_rate": 0.5138888888888888,
+    "test_mean_gated_lmcc": 38.061111111111096,
+    "test_mean_orig_lmcc": 39.56944444444442
+  },
+  "2": {
+    "best": "checkpoint-300",
+    "epochs_trained": 3,
+    "val_mean_gated_lmcc": 38.264,
+    "test_valid_rate": 0.375,
+    "test_mean_gated_lmcc": 38.42777777777775,
+    "test_mean_orig_lmcc": 39.56944444444442
+  },
+  "0": {
+    "test_valid_rate": 0.5,
+    "test_mean_gated_lmcc": 37.866666666666646
+  }
+}
