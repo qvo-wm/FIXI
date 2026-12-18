@@ -24,7 +24,7 @@ class LLM:
         self.c[k] = d; f.write(json.dumps(d) + "\n"); f.flush(); return d
     def batch(self, prompts, n=1, temp=0.7, mt=2048):
         async def go():
-            cl = AsyncOpenAI(base_url="http://127.0.0.1:18431/v1", api_key=open(FIXI + "/key").read().strip(), timeout=900, max_retries=2)
+            cl = AsyncOpenAI(base_url=f"http://127.0.0.1:{os.environ.get('FIXI_PORT', 18431)}/v1", api_key=open(FIXI + "/key").read().strip(), timeout=900, max_retries=2)
             sem = asyncio.Semaphore(max(1, self.conc // n))
             with open(self.path, "a") as f: return await asyncio.gather(*[self._one(cl, sem, f, p, n, temp, mt) for p in prompts])
         t = time.time(); c0, u0 = self.calls, self.usage[1]; r = asyncio.run(go()); dt = time.time() - t

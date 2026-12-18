@@ -11,11 +11,11 @@ def seed(*a): return int(hashlib.sha256(json.dumps(a).encode()).hexdigest()[:8],
 def probe_source(c, key):
     i, name = key.split(":"); pre, fns = K.split_functions(c["probe_scripts"][int(i)], "probe_"); f = next((f for f in fns if f.startswith(f"def {name}(")), None)
     return None if f is None or pre is None else (pre + "\n\n" + f).strip()
-def predict_items(c):
+def predict_items(c, n=8):
     ok = [k for k, v in c["probes"].items() if not v.startswith(("EXC:", "NoneType")) and len(v) <= 120]; random.Random(seed(c["id"], "predict")).shuffle(ok); out = []
     for k in ok:
         s = probe_source(c, k)
-        if s and len(out) < 8: out.append(dict(key=k, probe=s, name=k.split(":")[1], want=c["probes"][k]))
+        if s and len(out) < n: out.append(dict(key=k, probe=s, name=k.split(":")[1], want=c["probes"][k]))
     return out
 SWAP = {ast.Lt: ast.LtE, ast.LtE: ast.Lt, ast.Gt: ast.GtE, ast.GtE: ast.Gt, ast.Eq: ast.NotEq, ast.NotEq: ast.Eq, ast.Add: ast.Sub, ast.Sub: ast.Add, ast.Mult: ast.FloorDiv, ast.And: ast.Or, ast.Or: ast.And, ast.In: ast.NotIn, ast.NotIn: ast.In, ast.Is: ast.IsNot, ast.IsNot: ast.Is}
 def sites(tree):
@@ -38,10 +38,13 @@ def mutants(c, files, want, n=3, tries=24):
             if show: out.append(dict(files=m, probe=probe_source(c, show), name=show.split(":")[1], want=want[show], got=got.get(show, "no result")))
         if len(out) == n: break
     return out
+def build_tasks(C, V, feature, n_predict=8, n_bugs=3):
+    """C: {id: codebase}; V: {id: {version: files}}; feature: recorded feature tasks (kept if their codebase is in C)"""
+    jobs = [(c, v, f) for c in C for v, f in V[c].items()]
+    with ThreadPoolExecutor(12) as ex: M = dict(zip([(c, v) for c, v, _ in jobs], ex.map(lambda x: mutants(C[x[0]], x[2], C[x[0]]["probes"], n_bugs), jobs)))
+    return dict(feature=[t for t in feature if t["cb"] in C and t.get("good", True)], predict={c: predict_items(C[c], n_predict) for c in C}, bugfix={c: {v: M[c, v] for v in V[c]} for c in C})
 if __name__ == "__main__":
     tag = sys.argv[1]; D = f"{FIXI}/data/prop"; C = {c["id"]: c for c in json.load(open(f"{D}/{tag}.json"))}; V = json.load(open(sys.argv[2]))
-    feat = [t for f in ("tasks_F1", "tasks_F2") for t in json.load(open(f"{FIXI}/data/{f}.json")) if t["cb"] in C and t.get("good", True)]
-    jobs = [(c, v, f) for c in C for v, f in V[c].items()]; M = dict(zip([(c, v) for c, v, _ in jobs], ThreadPoolExecutor(12).map(lambda x: mutants(C[x[0]], x[2], C[x[0]]["probes"]), jobs)))
-    T = dict(feature=feat, predict={c: predict_items(C[c]) for c in C}, bugfix={c: {v: M[c, v] for v in V[c]} for c in C})
+    T = build_tasks(C, V, [t for f in ("tasks_F1", "tasks_F2") for t in json.load(open(f"{FIXI}/data/{f}.json"))]); feat = T["feature"]
     json.dump(T, open(f"{D}/tasks_{tag}.json", "w")); import collections
     print("feature", len(feat), "| predict", sum(map(len, T["predict"].values())), "| bugfix per version:", {v: sum(len(T["bugfix"][c].get(v, [])) for c in C) for v in sorted({v for c in C for v in V[c]})})

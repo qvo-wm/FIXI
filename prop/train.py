@@ -33,22 +33,25 @@ def loop(m, n, step, lr, epochs, out, log):
                 torch.nn.utils.clip_grad_norm_(P, 1.0); opt.step(); sch.step(); opt.zero_grad(); k += 1
                 if k % 5 == 0 or i + 1 == n: print(f"epoch {ep + 1} step {k}/{T} " + log(run) + f" {time.time() - t0:.0f}s", flush=True); run = []
     m.save_pretrained(out); json.dump(CFG, open(f"{out}/train_config.json", "w")); print("SAVED", out, flush=True)
+def sft(examples, out):
+    """examples: [{"prompt", "answer"}]"""
+    tok, m = tok_model(); E = [encode(tok, d["prompt"], d["answer"]) for d in examples]; keep = [e for e in E if len(e[0]) <= CFG["maxlen"]]; print(f"SFT on {len(keep)} of {len(E)} examples (longer ones dropped)", flush=True)
+    def step(j):
+        ids, s = keep[j]; l = -answer_logps(m, ids, s).mean(); return l, l.item()
+    loop(m, len(keep), step, CFG["sft_lr"], CFG["sft_epochs"], out, lambda r: f"loss {sum(r) / len(r):.4f}")
+def dpo(pairs, adapter, out):
+    """pairs: [{"prompt", "chosen", "rejected"}]; starts from the SFT adapter, which is also the reference"""
+    tok, m = tok_model(adapter); E = []
+    for d in pairs:
+        c, s = encode(tok, d["prompt"], d["chosen"]); r, s2 = encode(tok, d["prompt"], d["rejected"])
+        if max(len(c), len(r)) <= CFG["maxlen"]: E.append([c, s, r, s2])
+    print(f"DPO on {len(E)} of {len(pairs)} pairs; reference = the SFT model", flush=True); m.eval()
+    with torch.no_grad(): ref = [(logp(m, c, s).item(), logp(m, r, s2).item()) for c, s, r, s2 in E]
+    def step(j):
+        c, s, r, s2 = E[j]; z = CFG["beta"] * ((logp(m, c, s) - ref[j][0]) - (logp(m, r, s2) - ref[j][1])); return -F.logsigmoid(z), (z.item() > 0, z.item())
+    loop(m, len(E), step, CFG["dpo_lr"], CFG["dpo_epochs"], out, lambda r: f"pair accuracy {sum(a for a, _ in r) / len(r):.2f} margin {sum(b for _, b in r) / len(r):+.3f}")
 if __name__ == "__main__":
     mode, data = sys.argv[1], json.load(open(sys.argv[2])); n = int(os.environ.get("SMOKE", 0))
     if n: data = {k: sorted(v, key=lambda d: len(d["prompt"]))[-n:] for k, v in data.items()}; CFG["accum"] = 2   # quick check on the longest examples
     random.seed(CFG["seed"]); torch.manual_seed(CFG["seed"])
-    if mode == "sft":
-        tok, m = tok_model(); E = [encode(tok, d["prompt"], d["answer"]) for d in data[sys.argv[3]]]; keep = [e for e in E if len(e[0]) <= CFG["maxlen"]]; print(f"SFT on {len(keep)} of {len(E)} examples (longer ones dropped)", flush=True)
-        def step(j):
-            ids, s = keep[j]; l = -answer_logps(m, ids, s).mean(); return l, l.item()
-        loop(m, len(keep), step, CFG["sft_lr"], CFG["sft_epochs"], sys.argv[4], lambda r: f"loss {sum(r) / len(r):.4f}")
-    else:
-        tok, m = tok_model(sys.argv[3]); E = []
-        for d in data["dpo"]:
-            c, s = encode(tok, d["prompt"], d["chosen"]); r, s2 = encode(tok, d["prompt"], d["rejected"])
-            if max(len(c), len(r)) <= CFG["maxlen"]: E.append([c, s, r, s2])
-        print(f"DPO on {len(E)} of {len(data['dpo'])} pairs; reference = the SFT model", flush=True); m.eval()
-        with torch.no_grad(): ref = [(logp(m, c, s).item(), logp(m, r, s2).item()) for c, s, r, s2 in E]
-        def step(j):
-            c, s, r, s2 = E[j]; z = CFG["beta"] * ((logp(m, c, s) - ref[j][0]) - (logp(m, r, s2) - ref[j][1])); return -F.logsigmoid(z), (z.item() > 0, z.item())
-        loop(m, len(E), step, CFG["dpo_lr"], CFG["dpo_epochs"], sys.argv[4], lambda r: f"pair accuracy {sum(a for a, _ in r) / len(r):.2f} margin {sum(b for _, b in r) / len(r):+.3f}")
+    sft(data[sys.argv[3]], sys.argv[4]) if mode == "sft" else dpo(data["dpo"], sys.argv[3], sys.argv[4])

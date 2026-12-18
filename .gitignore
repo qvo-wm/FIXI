@@ -9,3 +9,4 @@ data/raw/
 data/
 # ChatGPT kits contain third-party package code and ChatGPT outputs: kept on disk, rebuilt with prop/make_kit.py
 chatgpt/
+runs/

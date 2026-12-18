@@ -15,6 +15,40 @@
 ## Limits
 Model-written tasks that the teacher could solve; small codebases shown in full; single-shot edits; one solver; only Qwen-family predictors tested.
 
+## Running the method on your own data
+Everything runs from one config file, and only its `[data]` section has to change.
+```bash
+cp configs/example.toml configs/my_run.toml      # edit [data]: where your code is, and how to split it
+python -m pipeline.run configs/my_run.toml        # every step; steps already done are skipped
+python -m pipeline.run configs/my_run.toml --list # which steps are done
+python -m pipeline.run configs/my_run.toml --force pairs train   # redo some steps (e.g. after changing [pairs] or [train])
+```
+**Your code** (`[data] codebases`) can be any mix of:
+- a folder: each sub-folder is one codebase (all its `.py` files, with tests left out), and each top-level `.py` file is a one-file codebase;
+- a `.jsonl` file (one record per line) or a `.json` list of records: `{"id": "mylib", "files": {"mylib/__init__.py": "...", "mylib/core.py": "..."}}`.
+
+Codebases should be pure Python that runs without network or extra packages, short enough to show in one prompt (`max_lines`, default 400).
+
+**Recorded behaviour.** Rewrites are checked against "probes": calls into the public interface whose results are recorded. Records may bring their own (`probe_scripts`: a list of Python sources defining `probe_*()` functions; `probes`: `{"<script index>:<function>": result}`, recorded by `fixi_lib.check.probe_results`). Otherwise the teacher writes them, keeping only calls that give the same result on three runs. Codebases with too little recorded behaviour (`min_probes`, `min_coverage`) are skipped.
+
+**Feature tasks** (optional, `[data] feature_tasks`): a list of `{"cb": codebase id, "tid", "request", "tests", "want", "keep_probes"}` in the format written by `fixi_lib/tasks.py`. Test codebases without any get tasks from the teacher.
+
+**What runs**, in order (`python -m pipeline.run --help` lists the outputs):
+1. **prepare:** load, record behaviour, split, feature tasks.
+2. **rewrite:** the teacher writes hidden check inputs and candidate rewrites. Rewrites made elsewhere, such as ChatGPT kits from `prop/make_kit.py`, can be added in `[rewrite] extra`.
+3. **score:** code-only LM-CC.
+4. **pairs:** SFT examples and DPO pairs.
+5. **train:** QLoRA SFT, DPO and extended SFT.
+6. **generate:** each method rewrites the test code.
+7. **check:** the same checks for every method.
+8. **tasks:** feature addition, output prediction and planted bugs.
+9. **useful:** each solver attempts the tasks.
+10. **report:** `report.txt` in the workdir.
+
+**Needs:** Linux with one NVIDIA GPU (48 GB for the default 30B teacher; 32 GB is enough with a smaller teacher), Python 3.11+ with the packages in `configs/requirements.lock` (vLLM, transformers, peft, bitsandbytes), bubblewrap or Singularity (generated code only ever runs inside it), and the LM-CC authors' code in the folder named by `[models] lmcc_code`. Models are downloaded from Hugging Face at the pinned revisions on first use.
+
+`configs/proposal_dec2026.toml` is the December 2026 run on our 244 PyPI codebases. That run itself used the per-machine scripts in `scripts/prop_*.sh` (they still work with `prop/`, but are tied to our lab).
+
 ## Larger-codebase check (step 4)
 Script-made messy versions of larger packages lowered the 7B agent's pass rate by 5.5 points [-10.8, -0.4] (1,856 runs). See `results/step4_report.txt`, `big/`.
 

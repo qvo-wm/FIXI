@@ -54,19 +54,19 @@ def parse(files, text):
             try: ast.parse(code); return {next(iter(files)): code + "\n"}
             except (SyntaxError, ValueError): pass
     return APPLY["whole"](files, text)
-def judge(c, text, fin):
-    """(reason, files): reason is 'ok' or the first check that failed"""
+def judge(c, text, fin, docs=None):
+    """(reason, files): reason is 'ok' or the first check that failed. docs: require kept docstrings and type hints (default: AIM)"""
     if fin == "length": return "cut off", None
     try: f = parse(c["files"], text)
     except (EditError, SyntaxError, ValueError): return "no usable code", None
-    return judge_files(c, f)
-def judge_files(c, f):
+    return judge_files(c, f, docs)
+def judge_files(c, f, docs=None):
     try: new = interface(f)
     except (SyntaxError, ValueError): return "no usable code", None
     if M.formatting_only(f) == M.formatting_only(c["files"]): return "no change", None
     old = interface(c["files"])
     if any(new.get(k) != v for k, v in old.items()): return "public interface", None
-    if AIM and not keeps_docs(c["files"], f): return "dropped docs or hints", None
+    if (AIM if docs is None else docs) and not keeps_docs(c["files"], f): return "dropped docs or hints", None
     for nm, sc, want in (("recorded behaviour", c["probe_scripts"], c["probes"]), ("fresh inputs", c["fresh_scripts"], c["fresh"])):
         got, _ = K.probe_results(f, sc)
         if any(got.get(k) != v for k, v in want.items()): return nm, None
@@ -77,6 +77,17 @@ def add_fresh(c, outs):
         code = K.code_of(o); pre, fns = K.split_functions(code, "probe", "probe_") if code else (None, [])
         if fns: sc.append(pre + "\n\n" + "\n\n".join(fns))
     R = [K.probe_results(c["files"], sc, s)[0] for s in (0, 1, 2)]; c["fresh_scripts"] = sc; c["fresh"] = {k: v for k, v in R[0].items() if R[1].get(k) == v == R[2].get(k) and not K.BROKEN.match(v)}; return c
+def fresh_for(llm, C, ex):
+    """Hidden check inputs, written by the teacher with a request for unusual cases; each codebase gains 'fresh_scripts' and 'fresh'."""
+    G = llm.batch([P.probes(c["files"]) + FRESH for c in C], n=2, temp=0.7, mt=4096); return list(ex.map(lambda x: add_fresh(dict(x[0]), x[1]["out"]), zip(C, G)))
+def rewrite_set(llm, C, aim, ex, tries=N, temp=0.8, styles=tuple(STYLE)):
+    """Every valid try of every style -> ({id: {"orig": files, "style#k": files}}, report lines). C must carry fresh inputs."""
+    J = [(c, s) for c in C for s in styles]; G = llm.batch([ask(c["files"], s, aim) for c, s in J], n=tries, temp=temp, mt=7000)
+    def one(x): (c, s), g = x; return c["id"], s, [judge(c, o, f, aim) for o, f in zip(g["out"], g["fin"])]
+    V = {c["id"]: {"orig": c["files"]} for c in C}; stat = collections.defaultdict(collections.Counter)
+    for cid, s, R in ex.map(one, zip(J, G)):
+        stat[s].update(r for r, _ in R); V[cid].update({f"{s}#{q}": f for q, f in enumerate(f for _, f in R if f)})
+    return V, [f"{s:10s} valid for {sum(any(k.startswith(s) for k in v) for v in V.values())}/{len(C)} codebases | tries {dict(stat[s])}" for s in styles]
 def main():
     from fixi_lib.llm import LLM, FIXI
     tag = sys.argv[1]; i, m = map(int, os.environ.get("SHARD", "0/1").split("/")); D = f"{FIXI}/data/prop"; C = json.load(open(f"{D}/{tag}.json"))[i::m]; t0 = time.time()

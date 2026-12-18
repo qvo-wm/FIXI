@@ -1,0 +1,63 @@
+# FIXI run settings. Copy this file, change the [data] section, and run:
+#     python -m pipeline.run configs/my_run.toml
+# Everything below [data] has working defaults (see pipeline/config.py); uncomment a line only to change it.
+
+# ============================== DATA: change this ==============================
+[data]
+# Your code. Any mix of:
+#   - a folder: each sub-folder is one codebase (all .py files in it, tests left out); each top-level .py file is a one-file codebase
+#   - a .jsonl file (one record per line) or a .json file (a list of records):
+#       {"id": "mylib", "files": {"mylib/__init__.py": "...", "mylib/core.py": "..."}}
+#     records may also carry recorded behaviour, "probe_scripts" and "probes"; otherwise the teacher model writes it
+codebases = ["../my_data/codebases"]
+
+# How to split codebases. Either a file {"train": [ids], "val": [ids], "test": [ids]} ...
+split_file = ""
+# ... or a seeded random split: a count, or a fraction of the usable codebases
+test = 0.25
+val = 0.15
+seed = 0
+
+# Optional feature-addition tasks you already have (format: see README). Test codebases without any get tasks written by the teacher.
+feature_tasks = []
+
+# Codebases are skipped if longer than this (non-blank lines; the whole code goes in one prompt) ...
+max_lines = 400
+# ... or if their recorded behaviour is too thin to notice a rewrite that changes behaviour
+min_probes = 15
+min_coverage = 0.7
+
+# ============================== everything else: optional ==============================
+[run]
+workdir = "../runs/example"          # all outputs; steps already done here are skipped
+
+# [models]                           # 'org/name@revision', downloaded from Hugging Face on first use
+# teacher = "QuantTrio/Qwen3-Coder-30B-A3B-Instruct-AWQ@c58857a7f41c0920f73d1b56678640f9c02017d7"   # writes probes, tasks, rewrites
+# student = "Qwen/Qwen2.5-Coder-1.5B-Instruct@2e1fd397ee46e1388853d2af2c993145b0f1098a"            # the rewriter being trained
+# scorer  = "codellama/CodeLlama-7b-hf@6c284d1468fe6c413cf56183e69b194dcfa27fe6"                   # LM-CC
+# solvers = ["Qwen/Qwen2.5-Coder-7B-Instruct@c03e6d358207e414f1eca0bb1891e29f1db0e242", "ibm-granite/granite-3.3-8b-instruct@51dd4bc2ade4059a6bd87649d68aa11e4fb2529b"]
+# lmcc_code = "../lmcc"              # folder with the LM-CC authors' code (contains the lm_cc package)
+
+# [rewrite]
+# prompt_sets = ["proposal", "lmcc"] # proposal: names / control flow / decomposition / combined; lmcc: the same aimed at a lower LM-CC
+# tries = 4                          # samples per codebase, kind and prompt set
+# temperature = 0.8
+# extra = [{results = "../chatgpt/results_kit_1.zip", ids = "../chatgpt/rewrite_kit_1.ids.json"}]   # rewrites made elsewhere
+# exclude = []                       # [[codebase id, version key, source]] versions you found wrong by hand
+
+# [pairs]
+# gap = 0.05                         # a DPO pair / extended SFT example needs scores at least 5% apart
+# cap = 10                           # at most this many per codebase
+
+# [train]
+# models = ["sft", "sft_dpo", "sft_ext"]
+# sft_epochs = 2
+# sft_lr = 2e-4
+# dpo_epochs = 1
+# dpo_lr = 2e-5
+# beta = 0.1
+
+# [eval]
+# split = "test"
+# baselines = ["readable", "lmcc_prompt"]
+# samples = 4                        # solver attempts per task

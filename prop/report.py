@@ -6,8 +6,9 @@ import sys, json, random, statistics as st, collections
 M = ["readable", "lmcc_prompt", "sft", "sft_dpo", "sft_ext"]
 def boot(xs, n=5000):
     r = random.Random(0); m = sorted(st.mean(r.choices(xs, k=len(xs))) for _ in range(n)); return st.mean(xs), m[int(.025 * n)], m[int(.975 * n)]
-def rq1(S, W):
-    print("RQ1: code-only LM-CC vs the original, 60 test codebases (invalid rewrite = original, 0% change)")
+def rq1(S, W, methods=None):
+    global M; M = methods or M
+    print(f"RQ1: code-only LM-CC vs the original, {len(S)} codebases (invalid rewrite = original, 0% change)")
     print(f"{'method':12s} {'valid':>6s} {'lower':>6s} {'>5% lower':>9s}  mean change [95% CI]     median")
     for m in M:
         if m not in W: continue
@@ -15,7 +16,8 @@ def rq1(S, W):
         print(f"{m:12s} {sum(w == 'ok' for w in W[m].values()):>3d}/{len(W[m])} {sum(x < 0 for x in ch):>6d} {sum(x < -5 for x in ch):>9d}  {a:+6.1f}% [{lo:+.1f}, {hi:+.1f}]   {st.median(ch):+.1f}%")
     for m in M:
         if m in W: print(f"  {m:12s} why invalid: {dict(collections.Counter(w for w in W[m].values() if w != 'ok'))}")
-def rq2(R, name):
+def rq2(R, name, methods=None):
+    global M; M = methods or M
     print(f"\n{name}: pass rate on each version, change vs the original in points [95% CI over codebases]")
     for k in ("feature", "predict", "bugfix"):
         P = collections.defaultdict(lambda: collections.defaultdict(list))

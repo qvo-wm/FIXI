@@ -47,6 +47,10 @@ def grade(kind, c, x, out, fin):
         if not K.meets(e, t["tests"], t["want"]): return "tests"
         return "pass" if K.regress(e, c["probe_scripts"], c["probes"], set(t["keep_probes"]))[0] == 1 else "regress"
     return "pass" if K.regress(e, c["probe_scripts"], c["probes"])[0] == 1 else "wrong"
+def attempt(llm, C, T, V, N=4):
+    """The served solver attempts every task on every version, N samples each -> [{"kind", "cb", "version", "task", "res": [outcome per sample]}]"""
+    J = list(jobs(T, C, V, 0)); G = llm.batch([p for _, p, _ in J], n=N, temp=0.7, mt=6000)
+    with ThreadPoolExecutor(12) as ex: return list(ex.map(lambda z: dict(zip(("kind", "cb", "version", "task"), z[0][0]), res=[grade(z[0][0][0], C[z[0][0][1]], z[0][2], o, fi) for o, fi in zip(z[1]["out"], z[1]["fin"])]), zip(J, G)))
 if __name__ == "__main__":
     from fixi_lib.llm import LLM
     model, tag, vf, out = sys.argv[1:5]; N = int(sys.argv[5]) if len(sys.argv) > 5 else 4; D = f"{FIXI}/data/prop"; sh, ns = (int(x) for x in os.environ.get("SHARD", "0/1").split("/"))

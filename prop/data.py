@@ -12,15 +12,23 @@ INSTR = "Rewrite this Python code so that it is easier for a language model to r
 def prompt(files): return f"{INSTR}\n\n{show(files)}\n\nReply with the complete rewritten code" + (" in one Python code block." if len(files) == 1 else ", one Python code block per file, each preceded by a line 'FILE: <path>'.")
 def answer(files): return show(files) if len(files) > 1 else f"```python\n{next(iter(files.values())).rstrip()}\n```"
 def norm(files): return tuple(sorted((p, ast.dump(ast.parse(s))) for p, s in files.items()))
-def collect(specs, names):
-    V = collections.defaultdict(dict)                 # codebase -> {key: (score, files)}
-    for spec in specs:
-        vf, sf = spec.split(":"); src = os.path.basename(sf).removeprefix("scores_code_").rsplit(".", 2)[0]; Vs, Ss = json.load(open(vf)), json.load(open(sf))
+def collect_items(items, exclude=()):
+    """items: (versions {id: {key: files}}, scores {id: {key: {"lmcc"}}}, source name). exclude: (id, key, source) of versions found wrong by hand.
+    -> {id: {normalised code: (score, files, label)}}, identical code counted once"""
+    V = collections.defaultdict(dict); exclude = {tuple(x) for x in exclude}
+    for Vs, Ss, src in items:
         for c, vs in Vs.items():
             for k, f in vs.items():
-                if k in Ss.get(c, {}) and (names.get(c), k, src) not in BAD: V[c].setdefault(norm(f), (Ss[c][k]["lmcc"], f, "orig" if k == "orig" else f"{src}:{k}"))
+                if k in Ss.get(c, {}) and (c, k, src) not in exclude: V[c].setdefault(norm(f), (Ss[c][k]["lmcc"], f, "orig" if k == "orig" else f"{src}:{k}"))
     return V
-def build(V):
+def collect(specs, names):
+    """December 2026 command line: VERSIONS.json:SCORES.json specs; BAD names the project, not the id"""
+    items = []
+    for spec in specs:
+        vf, sf = spec.split(":"); items.append((json.load(open(vf)), json.load(open(sf)), os.path.basename(sf).removeprefix("scores_code_").rsplit(".", 2)[0]))
+    ids = {p: c for c, p in names.items()}; return collect_items(items, [(ids.get(p), k, s) for p, k, s in BAD])
+def build(V, gap=GAP, cap=CAP):
+    GAP, CAP = gap, cap
     out = dict(sft=[], sft_ext=[], dpo=[]); st = collections.Counter()
     for c, vs in V.items():
         X = sorted(vs.values(), key=lambda x: x[0]); o = next(x for x in X if x[2] == "orig"); best = X[0]
