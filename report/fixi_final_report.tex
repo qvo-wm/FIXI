@@ -18,7 +18,7 @@
 \lhead{Deep Learning Project Report -- Fall 2026}
 
 \begin{abstract}
-Can we make code easier for large language models (LLMs) by rewriting it? FIXI trains a small model to rewrite code so that LM-CC, a published measure of how hard code is for LLMs, goes down while the code keeps doing exactly the same thing. We built FIXI on two datasets, Python libraries and competitive-programming solutions, and tested whether its rewrites help other LLMs read, fix and extend the code. They do not. The trained rewriter learned to keep code correct, but it lowered LM-CC only slightly, and no rewrite, not even the lowest-scoring one available, made code measurably easier for any of four other LLMs. To understand why, we tested LM-CC itself. Its published results do not reproduce from the authors' own data, and in a controlled experiment LM-CC predicted difficulty only as far as code length does. Lowering LM-CC is therefore not a way to make code easier for LLMs.
+Can we make code easier for large language models (LLMs) by rewriting it? FIXI trains a small model to rewrite code so that LM-CC, a published measure of how hard code is for LLMs, goes down while the code keeps doing exactly the same thing. We built FIXI on two datasets, Python libraries and competitive-programming solutions, and tested whether its rewrites help other LLMs read, fix and extend the code. They do not. The trained rewriter learned to keep code correct, but it lowered LM-CC only slightly, and no rewrite, not even the lowest-scoring one available, made code measurably easier for any of four other LLMs. To understand why, we tested LM-CC itself. Its published results do not fully reproduce from the authors' own data, and in a controlled experiment with small models LM-CC predicted difficulty only as far as code length does. In our setting, lowering LM-CC is not a way to make code easier for LLMs, although our test differs from the original paper in ways that may understate LM-CC.
 \end{abstract}
 
 \section{Introduction}
@@ -35,7 +35,7 @@ We answered these questions on two kinds of code. Because the answers were negat
 \begin{enumerate}
 \item A 1.5B model can learn to rewrite code without breaking it more often than prompting can, but it lowers LM-CC only slightly. Preference training (DPO) makes it break the code.
 \item No rewriting method helped any of four other LLMs, on any task, on either kind of code.
-\item LM-CC mostly measures code length. Comparing different programs, it predicts difficulty only as well as length does; comparing rewrites of the same program, it does not predict difficulty at all.
+\item In our tests, LM-CC mostly measured code length. Comparing different programs, it predicted difficulty only as well as length did; comparing rewrites of the same program, it did not predict difficulty at all. Our test differs from the original paper in several ways, which we discuss.
 \end{enumerate}
 
 \section{Background}
@@ -120,7 +120,7 @@ Figure~\ref{fig:bw} shows why. Across different programs, those with higher LM-C
 \label{fig:bw}
 \end{figure}
 
-\section{Does LM-CC Reflect Difficulty for LLMs?}
+\section{Does LM-CC Reflect Difficulty for LLMs?}\label{sec:lmcc}
 FIXI assumed that LM-CC measures what makes code hard for LLMs. Since lowering it did not help, we tested that assumption directly.
 
 \textbf{The paper's own evidence.} We ran the LM-CC authors' own analysis script, unchanged, on the model outputs they released. Table~\ref{tab:paper} compares the result with the paper. For one task the correlation is much weaker than reported; for the other two, the script finds no significant correlation at all. We also found that the way the paper groups programs before computing correlations can produce ``significant'' correlations even when the LM-CC scores are randomly shuffled. Looking at programs one by one, LM-CC predicts performance no better than the number of lines does.
@@ -153,15 +153,28 @@ Figure~\ref{fig:lmcc} shows the result on competitive-programming code. Programs
 
 \textbf{Some rewrites do make code easier, but LM-CC misses them.} For each competitive-programming program we asked a large code model, Qwen3-Coder-30B, for two rewrites with the same algorithm. The \emph{easy-to-follow} rewrite was meant to be as easy as possible for an LLM to read: common idioms, clear descriptive names, and flat, simple control flow. The \emph{hard-to-follow} rewrite was meant to be harder to read: unusual but valid idioms, deeper nesting, less obvious control flow, and short cryptic names. On the programs where both rewrites behaved correctly, all three models used 8--11\% fewer tokens before answering on the easy-to-follow version, and Qwen3-8B answered it more accurately. Yet LM-CC rated the easy-to-follow versions as slightly \emph{more} complex, because they were longer. What made them easier is not what LM-CC measures.
 
+\subsection*{Where our test may be unfair to LM-CC}
+Our study is not a faithful reproduction of the LM-CC paper, and several differences could hide an effect that is real in the paper's setting:
+\begin{itemize}
+\item \textbf{Much smaller models.} The paper's main results use DeepSeek-V3, a 671B model; ours use 7--8B models. What makes code hard for a small model may differ from what makes it hard for a frontier model, and LM-CC may matter more for the latter.
+\item \textbf{Different tasks and data.} The paper covers several tasks, including program repair, code translation, execution reasoning and code summarization, on its own benchmarks. We tested only output prediction, on other datasets. A result for one task need not hold for the others.
+\item \textbf{Different rewrites.} The paper lowers LM-CC with its own rewriting procedure, which we did not reproduce; our versions came from renaming and from our own LLM rewrites. On the short CRUXEval functions, renaming barely changes LM-CC, which leaves little room to see an effect.
+\item \textbf{Limited power.} Our experiment rules out large effects, not small ones. A gain of about one accuracy point for a 5-point drop in LM-CC would have gone unnoticed.
+\item \textbf{A stricter question.} We asked whether LM-CC predicts difficulty \emph{beyond} code length. But code that is structurally harder is often also longer, so holding length fixed can remove part of what LM-CC genuinely captures. We also measured length in tokens, while the paper uses lines.
+\item \textbf{Answers cut off.} The reasoning models often ran out of tokens before answering (Qwen3-8B on about a third of competitive-programming questions), so their accuracy partly measures whether they finished, which adds noise.
+\item \textbf{The released data.} We ran the authors' script on the outputs they published, but cannot confirm these are exactly the files behind the paper's tables. The paper's practice of grouping programs into bins before correlating is also a legitimate, if lenient, analysis choice; our program-by-program analysis answers a stricter question.
+\end{itemize}
+Our conclusions therefore apply to small open models, short programs and output prediction. They show that LM-CC is not a reliable target for rewriting in that setting, not that it fails everywhere.
+
 \section{Discussion}
-\textbf{Why FIXI did not work.} The three studies point to one explanation. LM-CC is largely a measure of length: longer code produces more blocks. Edits that help a reader, such as clearer names and explicit steps, often make code longer, so they raise LM-CC, while the cheapest way to lower it is to shorten the code. A rewriter trained on LM-CC is therefore pushed towards shorter code rather than clearer code, and with DPO this push was strong enough to break programs. Even where LM-CC did drop, the readers did not benefit, because lowering a program's LM-CC does not make that program easier.
+\textbf{Why FIXI did not work.} The three studies point to one explanation. In our tests, LM-CC behaved largely as a measure of length: longer code produces more blocks. Edits that help a reader, such as clearer names and explicit steps, often make code longer, so they raise LM-CC, while the cheapest way to lower it is to shorten the code. A rewriter trained on LM-CC is therefore pushed towards shorter code rather than clearer code, and with DPO this push was strong enough to break programs. Even where LM-CC did drop, the readers did not benefit, because lowering a program's LM-CC does not make that program easier.
 
 \textbf{What might work instead.} A rewriter should be trained on what the target LLM actually finds easier, such as its accuracy or how long it needs to reason, with the behaviour check built into training rather than applied afterwards. The easy-to-follow rewrites show that such improvements exist. Larger codebases, which an LLM must explore rather than read at once, are also a more promising setting: in an earlier pilot, deliberately messy code hurt an LLM agent on large libraries but made little difference on small ones.
 
-\textbf{Limitations.} Our readers are small open models (6.7--8B), while the LM-CC paper relied mainly on a much larger one. The programs are short. The controlled experiment used only output prediction. Public code may appear in the models' training data, although this affects every version of a program equally.
+\textbf{Limitations.} Besides the differences from the LM-CC paper listed in Section~\ref{sec:lmcc}, our reader models are small (6.7--8B) and our programs are short. Public code may appear in the models' training data, although this affects every version of a program equally.
 
 \section{Conclusion}
-We built FIXI, a trained rewriter that lowers an LLM-oriented difficulty score while keeping behaviour, and tested it on two kinds of code with four reader LLMs. The rewriter learned to rewrite code safely but lowered the score only slightly, and its rewrites did not help any reader. Testing the score itself showed why: LM-CC tracks code length rather than difficulty, and lowering it does not make code easier for LLMs. Code can still be made easier for LLMs, but that requires optimizing what the LLMs themselves find easy, not LM-CC.
+We built FIXI, a trained rewriter that lowers an LLM-oriented difficulty score while keeping behaviour, and tested it on two kinds of code with four reader LLMs. The rewriter learned to rewrite code safely but lowered the score only slightly, and its rewrites did not help any reader. Testing the score itself suggests why: for the small models and short programs we studied, LM-CC tracked code length rather than difficulty, and lowering it did not make code easier. Larger models and other tasks may behave differently. Code can still be made easier for LLMs, but our results suggest optimizing what the target LLMs themselves find easy rather than LM-CC.
 
 \begin{thebibliography}{99}
 \bibitem[DeepSeek-AI(2025)]{deepseek2025}
