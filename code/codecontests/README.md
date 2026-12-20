@@ -1,6 +1,6 @@
 # FIXI on CodeContests
 
-This folder is the FIXI study on CodeContests programs, the dataset named in the proposal (run by Md Nahid Siddique). The study on PyPI packages is in `../pypi_study/`, the LM-CC validity study in `../lmcc_validity/`, and the final report of the whole project in `../../report/`.
+This folder is the FIXI study on CodeContests programs, the dataset named in the proposal. The study on PyPI packages is in `../pypi_study/`, the LM-CC validity study in `../lmcc_validity/`, and the final report of the whole project in `../../report/`.
 
 **Question:** if a small model learns to rewrite code so that its LM-CC (an LLM-oriented difficulty score) goes down, do other LLMs then understand the code better?
 
