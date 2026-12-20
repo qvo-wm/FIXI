@@ -254,7 +254,7 @@ Our conclusions therefore apply to small open models, short programs and output 
 We built FIXI, a trained rewriter that lowers an LLM-oriented difficulty score while keeping behaviour, and tested it on two kinds of code with four reader LLMs. The rewriter learned to rewrite code safely but lowered the score only slightly, and its rewrites did not help any reader. Testing the score itself suggests why: for the small models and short programs we studied, LM-CC tracked code length rather than difficulty, and lowering it did not make code easier. Larger models and other tasks may behave differently. Code can still be made easier for LLMs, but our results suggest optimizing what the target LLMs themselves find easy rather than LM-CC.
 
 \section*{Reproducibility Statement}
-All code, data and model outputs are available at \url{https://github.com/qvo-wm/FIXI}. All models we use are publicly available, and all training settings were fixed before training. The repository includes step-by-step instructions for every experiment; the statistical analyses can be rerun on a CPU in minutes from the saved model outputs.
+All code, data and model outputs are available at \url{https://github.com/qvo-wm/FIXI}. All models we use are publicly available, and all training settings were fixed before training. The repository includes one script per study that reruns the experiment from scratch.
 
 \begin{thebibliography}{99}
 \bibitem[Buse \& Weimer(2010)]{buse2010}
