@@ -8,7 +8,7 @@
 \usepackage{graphicx}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta}
-\usepackage[hidelinks]{hyperref}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
 \usepackage{url}
 \iclrfinalcopy
 
@@ -20,7 +20,7 @@
 \lhead{Deep Learning Project Report -- Fall 2026}
 
 \begin{abstract}
-Can we make code easier for large language models (LLMs) by rewriting it? FIXI trains a small model to rewrite code so that LM-CC, a published measure of how hard code is for LLMs, goes down while the code keeps doing exactly the same thing. We built FIXI on two datasets, Python libraries and competitive-programming solutions, and tested whether its rewrites help other LLMs read, fix and extend the code. They do not. The trained rewriter learned to keep code correct, but it lowered LM-CC only slightly, and no rewrite, not even the lowest-scoring one available, made code measurably easier for any of four other LLMs. To understand why, we tested LM-CC itself. Its published results do not fully reproduce from the authors' own data, and in a controlled experiment with small models LM-CC predicted difficulty only as far as code length does. In our setting, lowering LM-CC is not a way to make code easier for LLMs, although our test differs from the original paper in ways that may understate LM-CC.
+Can we make code easier for large language models (LLMs) by rewriting it? FIXI trains a small model to rewrite code so that LM-CC, a published measure of how hard code is for LLMs, goes down while the code keeps doing exactly the same thing. We built FIXI on two datasets, Python libraries and competitive-programming solutions, and tested whether its rewrites help other LLMs read, fix and extend the code. They do not. The trained rewriter learned to keep code correct, but it lowered LM-CC only slightly, and no rewrite, not even the lowest-scoring one available, made code measurably easier for any of four other LLMs. To understand why, we tested LM-CC itself. Its published results do not fully reproduce from the authors' own data, and in a controlled experiment with small models LM-CC predicted difficulty only as far as code length does. In our setting, lowering LM-CC is not a way to make code easier for LLMs, although our test differs from the original paper in ways that may understate LM-CC. Code and data are available at \url{https://github.com/qvo-wm/FIXI}.
 \end{abstract}
 
 \section{Introduction}
@@ -42,13 +42,13 @@ We answered these questions on two kinds of code. Because the answers were negat
 \item In our tests, LM-CC mostly measured code length. Comparing different programs, it predicted difficulty only as well as length did; comparing rewrites of the same program, it did not predict difficulty at all. Our test differs from the original paper in several ways, which we discuss.
 \end{enumerate}
 
-Our contributions are an end-to-end implementation of the proposed rewriter with behaviour checks, an evaluation on two kinds of code with four reader LLMs from three model families, a direct comparison of low- and high-LM-CC versions of the same programs, and a controlled test of whether LM-CC tracks difficulty for LLMs. The rest of the report describes LM-CC (Section~2), the method (Section~3), the results for the three research questions (Section~4), the test of LM-CC (Section~\ref{sec:lmcc}), and what we learned (Section~6).
+Our contributions are an end-to-end implementation of the proposed rewriter with behaviour checks, an evaluation on two kinds of code with four reader LLMs from three model families, a direct comparison of low- and high-LM-CC versions of the same programs, and a controlled test of whether LM-CC tracks difficulty for LLMs. The rest of the report describes LM-CC and related work (Section~\ref{sec:background}), the method (Section~\ref{sec:method}), the results for the three research questions (Section~\ref{sec:results}), the test of LM-CC (Section~\ref{sec:lmcc}), and what we learned (Section~\ref{sec:discussion}).
 
-\section{Background}
+\section{Background and Related Work}\label{sec:background}
 \subsection{Measuring how hard code is}
-Software engineering has long measured code difficulty for human readers. Cyclomatic complexity counts the independent paths through a program~\citep{mccabe1976}, Halstead's measures count operators and operands~\citep{halstead1977}, and cognitive complexity penalizes nesting and breaks in the linear flow of code, because these are what make code hard for people to follow~\citep{campbell2018}. Readability models are trained on human judgments of short code snippets~\citep{buse2010}. All of these encode how \emph{people} read code: line by line, with limited working memory, relying on names and layout.
+Software engineering has long measured code difficulty for human readers. Cyclomatic complexity counts the independent paths through a program~\citep{mccabe1976}, Halstead's measures count operators and operands~\citep{halstead1977}, and cognitive complexity penalizes nesting and breaks in the linear flow of code, because these are what make code hard for people to follow~\citep{campbell2018}. Readability models are trained on human judgments of short code snippets~\citep{buse2010,scalabrino2018}, and LLMs can now act as readability judges, although their scores only partly agree with human ratings~\citep{ouedraogo2025}. All of these encode how \emph{people} read code: line by line, with limited working memory, relying on names and layout. Many such metrics also lose their predictive value once code size is controlled~\citep{elemam2001}, a confound we test for LM-CC in Section~\ref{sec:lmcc}.
 
-LLMs read code differently. They process it as a sequence of tokens, have seen enormous amounts of code during training, and are good at predicting common, repetitive patterns, which is why ordinary code is highly predictable to a language model~\citep{hindle2012}. What is hard for an LLM may therefore not be what is hard for a person. Recent studies support this. LLMs lose accuracy as the programs they reason about grow more complex~\citep{chen2026b}. Their understanding of code drops when meaningful names are removed~\citep{le2025} or when code is changed in ways that keep its behaviour~\citep{orvalho2025}, and coding agents are less successful on such transformed code~\citep{mahmud2026}. Changing the form of code can also change cost: cleaner versions of a repository led an agent to use fewer tokens, without solving more tasks~\citep{trivedi2026}. Together, these results suggest that the form of code matters to LLMs, but in ways human-oriented metrics may not capture.
+LLMs read code differently. They process it as a sequence of tokens, have seen enormous amounts of code during training, and are good at predicting common, repetitive patterns, which is why ordinary code is highly predictable to a language model~\citep{hindle2012}. What is hard for an LLM may therefore not be what is hard for a person. Recent studies support this. LLMs lose accuracy as the programs they reason about grow more complex~\citep{chen2026b,liu2024}; structural complexity predicts when LLM deobfuscation fails~\citep{raubitzek2026}, and under obfuscation only reasoning-tuned models follow human difficulty patterns~\citep{le2026}. Their understanding of code drops when meaningful names are removed~\citep{le2025} or when code is changed in ways that keep its behaviour~\citep{orvalho2025}. Renaming, reformatting and syntax rewrites change the output of code models~\citep{wang2023,li2025}, such changes break LLM fault localization in 78\% of previously solved cases~\citep{haroon2025}, and coding agents are less successful on such transformed code~\citep{mahmud2026}. Changing the form of code can also change cost: cleaner versions of a repository led an agent to use fewer tokens, without solving more tasks~\citep{trivedi2026}, and an AI-oriented Python grammar cuts token use by 10--14\% without hurting accuracy~\citep{sun2024}. Most of this work shows that making code worse hurts; much less is known about whether making it easier, by a measure designed for LLMs, helps. Together, these results suggest that the form of code matters to LLMs, but in ways human-oriented metrics may not capture.
 
 \subsection{LM-CC: a complexity measure built for LLMs}
 LM-CC~\citep{xie2026} is designed to measure difficulty from an LLM's point of view. Its idea is that a model finds code hard at the points where it cannot predict what comes next. LM-CC is computed in three steps:
@@ -62,7 +62,7 @@ Code with many surprising points, or with surprising points nested deep inside e
 The LM-CC paper makes two claims. First, LM-CC tracks how well a large LLM (mainly DeepSeek-V3) performs on program repair, code translation and execution reasoning, with very strong correlations that remain after accounting for code length. The paper reports that LM-CC tracks performance better than traditional metrics such as cyclomatic complexity, cognitive complexity and Halstead's measures. Second, prompting an LLM to rewrite code so that its LM-CC drops raises task success by a few percentage points. Together, these claims make LM-CC a natural training target: if lowering the score makes code easier, a model can be trained to lower it automatically, with no LLM in the loop during training. FIXI is built on these two claims, and Section~\ref{sec:lmcc} tests them.
 
 \subsection{Learning to rewrite code}
-Rewriting code automatically is an old idea in software engineering, and LLMs have made it far more flexible. Models have been trained to rewrite programs to run faster~\citep{shypula2024} and to perform specific refactorings such as extracting a method~\citep{palit2024}. Asking an LLM to make code more readable, however, gives unstable results: repeated rewriting keeps changing the code without converging~\citep{peitek2026}, and AI agents' readability edits do not consistently improve readability~\citep{horikawa2026}. LLMs also tend to change more than they are asked to~\citep{zhu2026}, which motivated the preference-training stage in our proposal.
+Rewriting code automatically is an old idea in software engineering, and LLMs have made it far more flexible. Models have been trained to rewrite programs to run faster~\citep{shypula2024} and to perform specific refactorings such as extracting a method~\citep{palit2024}. Prompting can lower the cyclomatic complexity of student programs~\citep{shirafuji2023}, and StarCoder2 removes more code smells than developers do~\citep{cordeiro2024}. Asking an LLM to make code more readable, however, gives unstable results: repeated rewriting keeps changing the code without converging~\citep{peitek2026}, and AI agents' readability edits do not consistently improve readability~\citep{horikawa2026}. LLMs also tend to change more than they are asked to~\citep{zhu2026}, which motivated the preference-training stage in our proposal.
 
 A rewriter is only useful if it keeps the code's behaviour. Proving that two programs are equivalent is impossible in general, so practical systems rely on testing: running both versions on the same inputs and comparing results. Comparing two implementations on many inputs, known as differential testing~\citep{mckeeman1998}, catches many changes that a fixed test suite misses. Our behaviour check combines the original tests with such comparisons.
 
@@ -75,28 +75,16 @@ A rewriter is only useful if it keeps the code's behaviour. Proving that two pro
 \]
 where $\pi_{\mathrm{ref}}$ is the starting model (here, the SFT model), $\sigma$ is the logistic function and $\beta$ controls how far the model may move from $\pi_{\mathrm{ref}}$. DPO makes the preferred answer more likely relative to the rejected one. It learns only what distinguishes the two answers in each pair, a property that turns out to matter for our results.
 
-\textbf{Measuring whether an LLM understands code.} Output prediction, as in CRUXEval~\citep{gu2024}, asks a model what a program produces for a given input. It is a direct and automatically checkable test of understanding: the model must trace what the code does. Bug fixing and feature addition, checked by tests, measure whether the model can also change code correctly. A known risk in all such evaluations is memorization: a model may have seen the test code or problem during training~\citep{chen2026a}, which is why benchmarks such as LiveCodeBench use problems released after a model's training~\citep{jain2025}. Comparing versions of the same program, as we do throughout, limits this risk, because any memorization affects every version of a program equally. Finally, \emph{reasoning} models such as DeepSeek-R1~\citep{deepseek2025} and Qwen3~\citep{yang2025} write out a chain of reasoning before answering. The length of this reasoning is a natural measure of how much effort a piece of code demands, and of its cost.
+\textbf{Measuring whether an LLM understands code.} Output prediction, as in CRUXEval~\citep{gu2024}, asks a model what a program produces for a given input. It is a direct and automatically checkable test of understanding: the model must trace what the code does. Bug fixing and feature addition, checked by tests~\citep{muennighoff2024}, measure whether the model can also change code correctly; bug-repair success is not correlated with execution reasoning for most models~\citep{liu2024}, so we report the tasks separately. A known risk in all such evaluations is memorization: a model may have seen the test code or problem during training~\citep{chen2026a}, which is why benchmarks such as LiveCodeBench use problems released after a model's training~\citep{jain2025}. Comparing versions of the same program, as we do throughout, limits this risk, because any memorization affects every version of a program equally. Finally, \emph{reasoning} models such as DeepSeek-R1~\citep{deepseek2025} and Qwen3~\citep{yang2025} write out a chain of reasoning before answering. The length of this reasoning is a natural measure of how much effort a piece of code demands, and of its cost.
 
-\section{Method}
+\section{Method}\label{sec:method}
 \subsection{Overview}
 Figure~\ref{fig:pipeline} shows the FIXI pipeline. Larger LLMs propose candidate rewrites of training programs. A behaviour check discards every candidate that does not do exactly what the original does, and LM-CC scores the rest. The surviving versions, ranked by LM-CC, become training data for a small rewriter. At test time the rewriter sees only the code of an unseen program. Frozen reader LLMs then work with both the original and the rewritten code, which tells us whether the rewrite helped.
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[node distance=0.45cm, every node/.style={font=\small}, box/.style={draw, rounded corners=3pt, align=center, minimum height=1.0cm, text width=2.05cm, fill=gray!8}, arr/.style={-{Stealth[length=2mm]}, thick}]
-\node[box] (orig) {Original\\program};
-\node[box, right=of orig] (cand) {Candidate\\rewrites\\(larger LLMs)};
-\node[box, right=of cand] (check) {Behaviour\\check};
-\node[box, right=of check] (score) {LM-CC\\score};
-\node[box, right=of score] (train) {Train rewriter\\SFT, then DPO};
-\node[box, below=0.9cm of train] (fixi) {FIXI rewrites\\unseen code};
-\node[box, left=of fixi] (gate) {Check again;\\keep original\\if it fails};
-\node[box, left=of gate, text width=3.2cm] (read) {Reader LLMs: output\\prediction, bug fixing,\\feature addition};
-\node[box, left=of read, text width=2.1cm] (cmp) {Compare with\\original code};
-\draw[arr] (orig) -- (cand); \draw[arr] (cand) -- (check); \draw[arr] (check) -- (score); \draw[arr] (score) -- (train);
-\draw[arr] (train) -- (fixi); \draw[arr] (fixi) -- (gate); \draw[arr] (gate) -- (read); \draw[arr] (read) -- (cmp);
-\end{tikzpicture}
-\caption{The FIXI pipeline. Top: building training data and training the rewriter. Bottom: evaluating its rewrites on unseen programs with frozen reader LLMs.}
+\includegraphics[width=\linewidth]{figures/method_overview.pdf}
+\caption{The FIXI pipeline. (a) Larger LLMs write candidate rewrites of each training program; the behaviour check drops any that change behaviour, and LM-CC scores the rest, which gives the SFT targets and DPO pairs. (b) The 1.5B rewriter is trained by SFT, then DPO; both are evaluated. (c) Each method rewrites every unseen program once, and a rewrite that fails the check is replaced by the original. Reader LLMs are compared on the rewrite and the original, and, on competitive programming, on the lowest- and highest-LM-CC rewrite of each program.}
 \label{fig:pipeline}
 \end{figure}
 
@@ -137,7 +125,7 @@ On libraries the readers were Qwen2.5-Coder-7B and Granite 3.3 8B; on competitiv
 
 \textbf{Statistics.} Every comparison is paired: the same reader, task and program, original against rewrite. We report how much accuracy changes and whether the change could be due to chance, accounting for the fact that answers about the same program are related and, for the three readers of competitive programming, correcting for the number of comparisons. If FIXI works, readers should be clearly more accurate on its rewrites than on the original code.
 
-\section{Results}
+\section{Results}\label{sec:results}
 \subsection{RQ1: Can a trained model lower LM-CC while keeping behaviour?}
 Partly. Table~\ref{tab:rq1} shows the share of valid rewrites and the change in LM-CC on the test sets. On competitive-programming code, SFT produced valid rewrites twice as often as prompting, but it removed little LM-CC: about 1 point out of 33, or 3\%. On libraries, SFT mostly returned the code unchanged and lowered LM-CC by under 1\%. DPO broke the code on both datasets. It learned that shorter code scores lower, and since every pair it saw contained two correct programs, nothing taught it to keep the behaviour; it shortened programs by deleting or replacing their logic.
 
@@ -190,7 +178,7 @@ Figure~\ref{fig:bw} shows why. Across different programs, those with higher LM-C
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_cc_between_within.png}
+\includegraphics[width=\linewidth]{figures/fig_cc_between_within.pdf}
 \caption{LM-CC and output-prediction accuracy on competitive-programming code. Left: each point is a different program; higher LM-CC goes with lower accuracy. Right: each point is one rewrite of a program, compared with the average over that program's rewrites; LM-CC no longer predicts accuracy.}
 \label{fig:bw}
 \end{figure}
@@ -249,7 +237,7 @@ Our study is not a faithful reproduction of the LM-CC paper, and several differe
 \end{itemize}
 Our conclusions therefore apply to small open models, short programs and output prediction. They show that LM-CC is not a reliable target for rewriting in that setting, not that it fails everywhere.
 
-\section{Discussion}
+\section{Discussion}\label{sec:discussion}
 \textbf{What the rewriter learned.} Training did teach the rewriter something useful: on competitive programming, SFT doubled the share of rewrites that keep behaviour, compared with prompting the same model. It learned to make conservative edits that rarely break code. On libraries, where the training targets were often only slightly lower than the originals, it learned an even safer strategy: returning the input almost unchanged. When the best available rewrite differs little from the original, copying is close to optimal for imitation learning, so this is the expected outcome of SFT with a weak signal, not a training failure.
 
 \textbf{Why preference training broke the code.} DPO only ever compared two correct programs, so it learned which features separate lower-LM-CC code from higher-LM-CC code, and the strongest such feature is length. Nothing in its data showed what happens when a shorter program is wrong, so it learned to shorten code at any cost. Two changes would address this: adding broken rewrites as rejected examples in the pairs, or rewarding the model during training only when the behaviour check passes. Both would make preservation part of what the model optimizes, instead of a filter applied afterwards.
@@ -265,75 +253,94 @@ Our conclusions therefore apply to small open models, short programs and output 
 \section{Conclusion}
 We built FIXI, a trained rewriter that lowers an LLM-oriented difficulty score while keeping behaviour, and tested it on two kinds of code with four reader LLMs. The rewriter learned to rewrite code safely but lowered the score only slightly, and its rewrites did not help any reader. Testing the score itself suggests why: for the small models and short programs we studied, LM-CC tracked code length rather than difficulty, and lowering it did not make code easier. Larger models and other tasks may behave differently. Code can still be made easier for LLMs, but our results suggest optimizing what the target LLMs themselves find easy rather than LM-CC.
 
+\section*{Reproducibility Statement}
+All code, data and model outputs are available at \url{https://github.com/qvo-wm/FIXI}. All models we use are publicly available, and all training settings were fixed before training. The repository includes step-by-step instructions for every experiment; the statistical analyses can be rerun on a CPU in minutes from the saved model outputs.
+
 \begin{thebibliography}{99}
 \bibitem[Buse \& Weimer(2010)]{buse2010}
 Raymond P.~L. Buse and Westley R. Weimer. Learning a metric for code readability. \emph{IEEE Transactions on Software Engineering}, 36(4):546--558, 2010.
-
 \bibitem[Campbell(2018)]{campbell2018}
 G.~Ann Campbell. Cognitive complexity: An overview and evaluation. In \emph{Proceedings of the International Conference on Technical Debt}, 2018.
-
 \bibitem[Chen et al.(2026a)]{chen2026a}
 Silin Chen, Yufei Yang, Xiaodong Gu, et al. Schr\"odinger's code repository: Have LLMs learned SWE-bench or memorized it? \emph{arXiv preprint arXiv:2609.27891}, 2026a.
-
 \bibitem[Chen et al.(2026b)]{chen2026b}
-Yang Chen, Shuyang Liu, and Reyhaneh Jabbarvand. Narrowing the complexity gap in the evaluation of large language models. \emph{arXiv preprint arXiv:2602.18928}, 2026.
+Yang Chen, Shuyang Liu, and Reyhaneh Jabbarvand. Narrowing the complexity gap in the evaluation of large language models. \emph{arXiv preprint arXiv:2602.18928}, 2026b.
+\bibitem[Cordeiro et al.(2024)]{cordeiro2024}
+Jonathan Cordeiro, Shayan Noei, and Ying Zou. An empirical study on the code refactoring capability of large language models. \emph{arXiv preprint arXiv:2411.02320}, 2024.
 \bibitem[DeepSeek-AI(2025)]{deepseek2025}
 DeepSeek-AI. DeepSeek-R1: Incentivizing reasoning capability in LLMs via reinforcement learning. \emph{arXiv preprint arXiv:2501.12948}, 2025.
 \bibitem[Dettmers et al.(2023)]{dettmers2023}
 Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, and Luke Zettlemoyer. QLoRA: Efficient finetuning of quantized LLMs. In \emph{Advances in Neural Information Processing Systems}, 2023.
+\bibitem[El Emam et al.(2001)]{elemam2001}
+Khaled El Emam, Sa\"ida Benlarbi, Nishith Goel, and Shesh N. Rai. The confounding effect of class size on the validity of object-oriented metrics. \emph{IEEE Transactions on Software Engineering}, 27(7):630--650, 2001.
 \bibitem[Grattafiori et al.(2024)]{grattafiori2024}
 Aaron Grattafiori, Abhimanyu Dubey, Abhinav Jauhri, et al. The Llama 3 herd of models. \emph{arXiv preprint arXiv:2407.21783}, 2024.
 \bibitem[Gu et al.(2024)]{gu2024}
 Alex Gu, Baptiste Rozi\`ere, Hugh Leather, Armando Solar-Lezama, Gabriel Synnaeve, and Sida I. Wang. CRUXEval: A benchmark for code reasoning, understanding and execution. In \emph{International Conference on Machine Learning}, 2024.
 \bibitem[Halstead(1977)]{halstead1977}
 Maurice H. Halstead. \emph{Elements of Software Science}. Elsevier, 1977.
-
+\bibitem[Haroon et al.(2025)]{haroon2025}
+Sabaat Haroon, Ahmad Faraz Khan, Ahmad Humayun, et al. Assessing the impact of code changes on the fault localizability of large language models. \emph{arXiv preprint arXiv:2504.04372}, 2025.
 \bibitem[Hindle et al.(2012)]{hindle2012}
-Abram Hindle, Earl T. Barr, Zhendong Su, Mark Gabel, and Premkumar Devanbu. On the naturalness of software. In \emph{Proceedings of the International Conference on Software Engineering}, 2012.
-
+Abram Hindle, Earl T. Barr, Zhendong Su, Mark Gabel, and Premkumar Devanbu. On the naturalness of software. In \emph{Proceedings of the 34th International Conference on Software Engineering}, pp.\ 837--847, 2012.
 \bibitem[Horikawa et al.(2026)]{horikawa2026}
 Kyogo Horikawa, Kosei Horikawa, Yutaro Kashiwa, et al. Do AI agents really improve code readability? In \emph{Proceedings of the 23rd International Conference on Mining Software Repositories}, 2026.
 \bibitem[Hu et al.(2022)]{hu2022}
-Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang, and Weizhu Chen. LoRA: Low-rank adaptation of large language models. In \emph{International Conference on Learning Representations}, 2022.
-
+Edward J. Hu, Yelong Shen, Phillip Wallis, et al. LoRA: Low-rank adaptation of large language models. In \emph{International Conference on Learning Representations}, 2022.
 \bibitem[Hui et al.(2024)]{hui2024}
 Binyuan Hui et al. Qwen2.5-Coder technical report. \emph{arXiv preprint arXiv:2409.12186}, 2024.
 \bibitem[Jain et al.(2025)]{jain2025}
 Naman Jain, King Han, Alex Gu, et al. LiveCodeBench: Holistic and contamination free evaluation of large language models for code. In \emph{International Conference on Learning Representations}, 2025.
-
 \bibitem[Le et al.(2025)]{le2025}
 Cuong Chi Le, Minh V.~T. Pham, Cuong Duc Van, et al. When names disappear: Revealing what LLMs actually understand about code. \emph{arXiv preprint arXiv:2510.03178}, 2025.
+\bibitem[Le et al.(2026)]{le2026}
+Jack Le, Anh H.~N. Nguyen, and Tien N. Nguyen. Do machines struggle where humans do? LLM and human comprehension of obfuscated code. \emph{arXiv preprint arXiv:2606.31725}, 2026.
 \bibitem[Li et al.(2022)]{li2022}
 Yujia Li et al. Competition-level code generation with AlphaCode. \emph{Science}, 378(6624):1092--1097, 2022.
+\bibitem[Li et al.(2025)]{li2025}
+Yinxi Li, Yuntian Deng, and Pengyu Nie. TokDrift: When LLM speaks in subwords but code speaks in grammar. \emph{arXiv preprint arXiv:2510.14972}, 2025.
+\bibitem[Liu et al.(2024)]{liu2024}
+Changshu Liu, Yang Chen, and Reyhaneh Jabbarvand. CodeMind: Evaluating large language models for code reasoning. \emph{arXiv preprint arXiv:2402.09664}, 2024.
 \bibitem[Mahmud et al.(2026)]{mahmud2026}
 Hasan Najib Mahmud, Shreya Gupta, Isha Chaudhary, et al. A jagged frontier: Evaluating robustness of code agents to semantics-preserving transformations. \emph{arXiv preprint arXiv:2608.18389}, 2026.
 \bibitem[McCabe(1976)]{mccabe1976}
 Thomas J. McCabe. A complexity measure. \emph{IEEE Transactions on Software Engineering}, SE-2(4):308--320, 1976.
-
 \bibitem[McKeeman(1998)]{mckeeman1998}
 William M. McKeeman. Differential testing for software. \emph{Digital Technical Journal}, 10(1):100--107, 1998.
-
+\bibitem[Muennighoff et al.(2024)]{muennighoff2024}
+Niklas Muennighoff, Qian Liu, Armel Zebaze, et al. OctoPack: Instruction tuning code large language models. In \emph{International Conference on Learning Representations}, 2024.
 \bibitem[Orvalho \& Kwiatkowska(2025)]{orvalho2025}
 Pedro Orvalho and Marta Kwiatkowska. Are large language models robust in understanding code against semantics-preserving mutations? \emph{arXiv preprint arXiv:2505.10443}, 2025.
+\bibitem[Ou\'edraogo et al.(2025)]{ouedraogo2025}
+Wendk\^uuni C. Ou\'edraogo, Yinghua Li, Xueqi Dang, et al. Human-aligned code readability assessment with large language models. \emph{arXiv preprint arXiv:2510.16579}, 2025.
 \bibitem[Palit \& Sharma(2024)]{palit2024}
 Indranil Palit and Tushar Sharma. Generating refactored code accurately using reinforcement learning. \emph{arXiv preprint arXiv:2412.18035}, 2024.
 \bibitem[Peitek et al.(2026)]{peitek2026}
 Norman Peitek, Julia Hess, and Sven Apel. From restructuring to stabilization: A large-scale experiment on iterative code readability refactoring with large language models. \emph{arXiv preprint arXiv:2602.21833}, 2026.
 \bibitem[Rafailov et al.(2023)]{rafailov2023}
 Rafael Rafailov, Archit Sharma, Eric Mitchell, Stefano Ermon, Christopher D. Manning, and Chelsea Finn. Direct preference optimization: Your language model is secretly a reward model. In \emph{Advances in Neural Information Processing Systems}, 2023.
+\bibitem[Raubitzek et al.(2026)]{raubitzek2026}
+Sebastian Raubitzek, Ammara Zamir, David Schmidt, et al. Predicting LLM deobfuscation failure from structural code complexity. \emph{arXiv preprint arXiv:2612.19865}, 2026.
 \bibitem[Rozi\`ere et al.(2023)]{roziere2023}
 Baptiste Rozi\`ere, Jonas Gehring, Fabian Gloeckle, et al. Code Llama: Open foundation models for code. \emph{arXiv preprint arXiv:2308.12950}, 2023.
+\bibitem[Scalabrino et al.(2018)]{scalabrino2018}
+Simone Scalabrino, Mario Linares-V\'asquez, Rocco Oliveto, and Denys Poshyvanyk. A comprehensive model for code readability. \emph{Journal of Software: Evolution and Process}, 30(6):e1958, 2018.
+\bibitem[Shirafuji et al.(2023)]{shirafuji2023}
+Atsushi Shirafuji, Yusuke Oda, Jun Suzuki, Makoto Morishita, and Yutaka Watanobe. Refactoring programs using large language models with few-shot examples. In \emph{Asia-Pacific Software Engineering Conference}, 2023.
 \bibitem[Shypula et al.(2024)]{shypula2024}
 Alexander Shypula, Aman Madaan, Yimeng Zeng, et al. Learning performance-improving code edits. In \emph{International Conference on Learning Representations}, 2024.
+\bibitem[Sun et al.(2024)]{sun2024}
+Zhensu Sun, Xiaoning Du, Zhou Yang, Li Li, and David Lo. AI coders are among us: Rethinking programming language grammar towards efficient code generation. In \emph{Proceedings of the ACM SIGSOFT International Symposium on Software Testing and Analysis}, 2024.
 \bibitem[Trivedi \& Schmitt(2026)]{trivedi2026}
 Priyansh Trivedi and Olivier Schmitt. Does code cleanliness affect coding agents? A controlled minimal-pair study. \emph{arXiv preprint arXiv:2605.20049}, 2026.
+\bibitem[Wang et al.(2023)]{wang2023}
+Shiqi Wang, Zheng Li, Haifeng Qian, et al. ReCode: Robustness evaluation of code generation models. In \emph{Proceedings of the Annual Meeting of the Association for Computational Linguistics}, 2023.
 \bibitem[Xie et al.(2026)]{xie2026}
 Chen Xie, Xiaodong Gu, Yuling Shi, and Beijun Shen. Rethinking code complexity through the lens of large language models. \emph{arXiv preprint arXiv:2602.07882}, 2026.
 \bibitem[Yang et al.(2025)]{yang2025}
 An Yang et al. Qwen3 technical report. \emph{arXiv preprint arXiv:2505.09388}, 2025.
 \bibitem[Zhu et al.(2026)]{zhu2026}
 Tongyao Zhu, Wei Hern Lim, and Min-Yen Kan. When models edit too much: On the fidelity of minimal code edits. In \emph{Proceedings of the Conference on Empirical Methods in Natural Language Processing}, 2026.
-
 \end{thebibliography}
 
 \end{document}
