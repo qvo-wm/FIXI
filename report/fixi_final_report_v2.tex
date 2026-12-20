@@ -20,7 +20,7 @@
 \lhead{Deep Learning Project Report -- Fall 2026}
 
 \begin{abstract}
-Can we make code easier for large language models (LLMs) by rewriting it? FIXI trains a small model to rewrite code so that LM-CC, a published measure of how hard code is for LLMs, goes down while the code keeps doing exactly the same thing. We built FIXI on two datasets, Python libraries and competitive-programming solutions, and tested whether its rewrites help other LLMs read, fix and extend the code. They do not. The trained rewriter learned to keep code correct, but it lowered LM-CC only slightly, and no rewrite, not even the lowest-scoring one available, made code measurably easier for any of four other LLMs. To understand why, we tested LM-CC itself. Its published results do not fully reproduce from the authors' own data, and in a controlled experiment with small models LM-CC predicted difficulty only as far as code length does. In our setting, lowering LM-CC is not a way to make code easier for LLMs, although our test differs from the original paper in ways that may understate LM-CC. Code and data are available at \url{https://github.com/qvo-wm/FIXI}.
+Can we make code easier for large language models (LLMs) by rewriting it? FIXI trains a small model to rewrite code so that LM-CC, a published measure of how hard code is for LLMs, goes down while the code keeps doing exactly the same thing. We built FIXI on two datasets, Python libraries and competitive-programming solutions, and tested whether its rewrites help other LLMs read, fix and extend the code. We find that they do not. The trained rewriter learned to keep code correct, but it lowered LM-CC only slightly, and no rewrite, not even the lowest-scoring one available, made code measurably easier for any of four other LLMs. To understand why, we tested LM-CC itself. Its published results do not fully reproduce from the authors' own data, and in a controlled experiment with small models LM-CC predicted difficulty only as far as code length does. In our setting, lowering LM-CC is not a way to make code easier for LLMs, although our test differs from the original paper in ways that may understate LM-CC. Code and data are available at \url{https://github.com/qvo-wm/FIXI}.
 \end{abstract}
 
 \section{Introduction}
@@ -260,15 +260,13 @@ All code, data and model outputs are available at \url{https://github.com/qvo-wm
 \bibitem[Buse \& Weimer(2010)]{buse2010}
 Raymond P.~L. Buse and Westley R. Weimer. Learning a metric for code readability. \emph{IEEE Transactions on Software Engineering}, 36(4):546--558, 2010.
 \bibitem[Campbell(2018)]{campbell2018}
-G.~Ann Campbell. Cognitive complexity: An overview and evaluation. In \emph{Proceedings of the International Conference on Technical Debt}, 2018.
+G.~Ann Campbell. Cognitive complexity: An overview and evaluation. In \emph{Proceedings of the 2018 International Conference on Technical Debt}, pp.\ 57--58, 2018.
 \bibitem[Chen et al.(2026a)]{chen2026a}
 Silin Chen, Yufei Yang, Xiaodong Gu, et al. Schr\"odinger's code repository: Have LLMs learned SWE-bench or memorized it? \emph{arXiv preprint arXiv:2609.27891}, 2026a.
 \bibitem[Chen et al.(2026b)]{chen2026b}
 Yang Chen, Shuyang Liu, and Reyhaneh Jabbarvand. Narrowing the complexity gap in the evaluation of large language models. \emph{arXiv preprint arXiv:2602.18928}, 2026b.
 \bibitem[Cordeiro et al.(2024)]{cordeiro2024}
 Jonathan Cordeiro, Shayan Noei, and Ying Zou. An empirical study on the code refactoring capability of large language models. \emph{arXiv preprint arXiv:2411.02320}, 2024.
-\bibitem[DeepSeek-AI(2025)]{deepseek2025}
-DeepSeek-AI. DeepSeek-R1: Incentivizing reasoning capability in LLMs via reinforcement learning. \emph{arXiv preprint arXiv:2501.12948}, 2025.
 \bibitem[Dettmers et al.(2023)]{dettmers2023}
 Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, and Luke Zettlemoyer. QLoRA: Efficient finetuning of quantized LLMs. In \emph{Advances in Neural Information Processing Systems}, 2023.
 \bibitem[El Emam et al.(2001)]{elemam2001}
@@ -277,8 +275,10 @@ Khaled El Emam, Sa\"ida Benlarbi, Nishith Goel, and Shesh N. Rai. The confoundin
 Aaron Grattafiori, Abhimanyu Dubey, Abhinav Jauhri, et al. The Llama 3 herd of models. \emph{arXiv preprint arXiv:2407.21783}, 2024.
 \bibitem[Gu et al.(2024)]{gu2024}
 Alex Gu, Baptiste Rozi\`ere, Hugh Leather, Armando Solar-Lezama, Gabriel Synnaeve, and Sida I. Wang. CRUXEval: A benchmark for code reasoning, understanding and execution. In \emph{International Conference on Machine Learning}, 2024.
+\bibitem[Guo et al.(2025)]{deepseek2025}
+Daya Guo, Dejian Yang, Haowei Zhang, et al. DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning. \emph{Nature}, 645:633--638, 2025.
 \bibitem[Halstead(1977)]{halstead1977}
-Maurice H. Halstead. \emph{Elements of Software Science}. Elsevier, 1977.
+Maurice H. Halstead. \emph{Elements of Software Science}. Elsevier North-Holland, 1977.
 \bibitem[Haroon et al.(2025)]{haroon2025}
 Sabaat Haroon, Ahmad Faraz Khan, Ahmad Humayun, et al. Assessing the impact of code changes on the fault localizability of large language models. \emph{arXiv preprint arXiv:2504.04372}, 2025.
 \bibitem[Hindle et al.(2012)]{hindle2012}
@@ -288,7 +288,7 @@ Kyogo Horikawa, Kosei Horikawa, Yutaro Kashiwa, et al. Do AI agents really impro
 \bibitem[Hu et al.(2022)]{hu2022}
 Edward J. Hu, Yelong Shen, Phillip Wallis, et al. LoRA: Low-rank adaptation of large language models. In \emph{International Conference on Learning Representations}, 2022.
 \bibitem[Hui et al.(2024)]{hui2024}
-Binyuan Hui et al. Qwen2.5-Coder technical report. \emph{arXiv preprint arXiv:2409.12186}, 2024.
+Binyuan Hui, Jian Yang, Zeyu Cui, et al. Qwen2.5-Coder technical report. \emph{arXiv preprint arXiv:2409.12186}, 2024.
 \bibitem[Jain et al.(2025)]{jain2025}
 Naman Jain, King Han, Alex Gu, et al. LiveCodeBench: Holistic and contamination free evaluation of large language models for code. In \emph{International Conference on Learning Representations}, 2025.
 \bibitem[Le et al.(2025)]{le2025}
@@ -296,13 +296,13 @@ Cuong Chi Le, Minh V.~T. Pham, Cuong Duc Van, et al. When names disappear: Revea
 \bibitem[Le et al.(2026)]{le2026}
 Jack Le, Anh H.~N. Nguyen, and Tien N. Nguyen. Do machines struggle where humans do? LLM and human comprehension of obfuscated code. \emph{arXiv preprint arXiv:2606.31725}, 2026.
 \bibitem[Li et al.(2022)]{li2022}
-Yujia Li et al. Competition-level code generation with AlphaCode. \emph{Science}, 378(6624):1092--1097, 2022.
+Yujia Li, David Choi, Junyoung Chung, et al. Competition-level code generation with AlphaCode. \emph{Science}, 378(6624):1092--1097, 2022.
 \bibitem[Li et al.(2025)]{li2025}
 Yinxi Li, Yuntian Deng, and Pengyu Nie. TokDrift: When LLM speaks in subwords but code speaks in grammar. \emph{arXiv preprint arXiv:2510.14972}, 2025.
 \bibitem[Liu et al.(2024)]{liu2024}
 Changshu Liu, Yang Chen, and Reyhaneh Jabbarvand. CodeMind: Evaluating large language models for code reasoning. \emph{arXiv preprint arXiv:2402.09664}, 2024.
 \bibitem[Mahmud et al.(2026)]{mahmud2026}
-Hasan Najib Mahmud, Shreya Gupta, Isha Chaudhary, et al. A jagged frontier: Evaluating robustness of code agents to semantics-preserving transformations. \emph{arXiv preprint arXiv:2608.18389}, 2026.
+Hasan Najib Mahmud, Shreya Gupta, Isha Chaudhary, et al. Programmable distributions of semantics-preserving variants for evaluating code agents. \emph{arXiv preprint arXiv:2608.18389}, 2026.
 \bibitem[McCabe(1976)]{mccabe1976}
 Thomas J. McCabe. A complexity measure. \emph{IEEE Transactions on Software Engineering}, SE-2(4):308--320, 1976.
 \bibitem[McKeeman(1998)]{mckeeman1998}
@@ -326,19 +326,19 @@ Baptiste Rozi\`ere, Jonas Gehring, Fabian Gloeckle, et al. Code Llama: Open foun
 \bibitem[Scalabrino et al.(2018)]{scalabrino2018}
 Simone Scalabrino, Mario Linares-V\'asquez, Rocco Oliveto, and Denys Poshyvanyk. A comprehensive model for code readability. \emph{Journal of Software: Evolution and Process}, 30(6):e1958, 2018.
 \bibitem[Shirafuji et al.(2023)]{shirafuji2023}
-Atsushi Shirafuji, Yusuke Oda, Jun Suzuki, Makoto Morishita, and Yutaka Watanobe. Refactoring programs using large language models with few-shot examples. In \emph{Asia-Pacific Software Engineering Conference}, 2023.
+Atsushi Shirafuji, Yusuke Oda, Jun Suzuki, Makoto Morishita, and Yutaka Watanobe. Refactoring programs using large language models with few-shot examples. In \emph{Proceedings of the 30th Asia-Pacific Software Engineering Conference}, pp.\ 151--160, 2023.
 \bibitem[Shypula et al.(2024)]{shypula2024}
 Alexander Shypula, Aman Madaan, Yimeng Zeng, et al. Learning performance-improving code edits. In \emph{International Conference on Learning Representations}, 2024.
 \bibitem[Sun et al.(2024)]{sun2024}
-Zhensu Sun, Xiaoning Du, Zhou Yang, Li Li, and David Lo. AI coders are among us: Rethinking programming language grammar towards efficient code generation. In \emph{Proceedings of the ACM SIGSOFT International Symposium on Software Testing and Analysis}, 2024.
+Zhensu Sun, Xiaoning Du, Zhou Yang, Li Li, and David Lo. AI coders are among us: Rethinking programming language grammar towards efficient code generation. In \emph{Proceedings of the 33rd ACM SIGSOFT International Symposium on Software Testing and Analysis}, pp.\ 1124--1136, 2024.
 \bibitem[Trivedi \& Schmitt(2026)]{trivedi2026}
 Priyansh Trivedi and Olivier Schmitt. Does code cleanliness affect coding agents? A controlled minimal-pair study. \emph{arXiv preprint arXiv:2605.20049}, 2026.
 \bibitem[Wang et al.(2023)]{wang2023}
-Shiqi Wang, Zheng Li, Haifeng Qian, et al. ReCode: Robustness evaluation of code generation models. In \emph{Proceedings of the Annual Meeting of the Association for Computational Linguistics}, 2023.
+Shiqi Wang, Zheng Li, Haifeng Qian, et al. ReCode: Robustness evaluation of code generation models. In \emph{Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics}, 2023.
 \bibitem[Xie et al.(2026)]{xie2026}
-Chen Xie, Xiaodong Gu, Yuling Shi, and Beijun Shen. Rethinking code complexity through the lens of large language models. \emph{arXiv preprint arXiv:2602.07882}, 2026.
+Chen Xie, Xiaodong Gu, Yuling Shi, and Beijun Shen. Rethinking code complexity through the lens of large language models. In \emph{International Conference on Machine Learning}, 2026.
 \bibitem[Yang et al.(2025)]{yang2025}
-An Yang et al. Qwen3 technical report. \emph{arXiv preprint arXiv:2505.09388}, 2025.
+An Yang, Anfeng Li, Baosong Yang, et al. Qwen3 technical report. \emph{arXiv preprint arXiv:2505.09388}, 2025.
 \bibitem[Zhu et al.(2026)]{zhu2026}
 Tongyao Zhu, Wei Hern Lim, and Min-Yen Kan. When models edit too much: On the fidelity of minimal code edits. In \emph{Proceedings of the Conference on Empirical Methods in Natural Language Processing}, 2026.
 \end{thebibliography}
