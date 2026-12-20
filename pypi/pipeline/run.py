@@ -73,7 +73,7 @@ def sources(cfg): return cfg["rewrite"]["prompt_sets"] + [f"extra{k + 1}" for k 
 
 def score(cfg, P):
     for s in sources(cfg):
-        if not os.path.exists(P(f"scores_{s}.json")): gpu(cfg, "score", P(f"rewrites_{s}.json"), P(f"scores_{s}.json"))
+        if not CF.exists(P(f"scores_{s}.json")): gpu(cfg, "score", P(f"rewrites_{s}.json"), P(f"scores_{s}.json"))
     return [f"scored {s}" for s in sources(cfg)]
 
 def pairs(cfg, P):
@@ -86,14 +86,14 @@ def train(cfg, P):
     order = [m for m in ("sft", "sft_ext", "sft_dpo") if m in cfg["train"]["models"]]
     if "sft_dpo" in order and "sft" not in order: order.insert(0, "sft")
     for m in order:
-        if not os.path.exists(P("models", m, "adapter_config.json")): gpu(cfg, "train", m)
+        if not CF.exists(P("models", m, "adapter_config.json")): gpu(cfg, "train", m)
     return [f"trained {', '.join(order)}"]
 
 def methods(cfg): return cfg["eval"]["baselines"] + cfg["train"]["models"]
 
 def generate(cfg, P):
     for m in methods(cfg):
-        if not os.path.exists(P(f"gen_{m}.json")): gpu(cfg, "generate", m)
+        if not CF.exists(P(f"gen_{m}.json")): gpu(cfg, "generate", m)
     return [f"generated {', '.join(methods(cfg))}"]
 
 def check(cfg, P):
@@ -142,10 +142,10 @@ def main(argv):
     if bad: sys.exit(f"unknown step(s) {bad}; steps are {list(STEPS)}")
     sys.path.insert(0, cfg["models"]["lmcc_code"])
     if "--list" in argv:
-        for s in STEPS: print(f"{s:9s} {'done' if all(os.path.exists(P(o)) for o in outputs(cfg, s)) else '-'}")
+        for s in STEPS: print(f"{s:9s} {'done' if all(CF.exists(P(o)) for o in outputs(cfg, s)) else '-'}")
         return
     for s in want:
-        if not force and all(os.path.exists(P(o)) for o in outputs(cfg, s)): print(f"[{s}] already done"); continue
+        if not force and all(CF.exists(P(o)) for o in outputs(cfg, s)): print(f"[{s}] already done"); continue
         t0 = time.time(); print(f"[{s}] running", flush=True); rep = STEPS[s][0](cfg, P)
         with open(P("logs", "steps.log"), "a") as f: f.write(f"{time.strftime('%F %T')} {s} {time.time() - t0:.0f}s\n" + "".join(f"  {l}\n" for l in rep))
         print("".join(f"  {l}\n" for l in rep) + f"[{s}] done in {time.time() - t0:.0f}s", flush=True)

@@ -1,5 +1,5 @@
 """Run settings: one TOML file per run. Only [data] has to change for new data; every other value has a default here."""
-import os, json, copy, tomllib
+import os, json, gzip, copy, tomllib
 
 DEFAULTS = {
     "data": {
@@ -22,7 +22,7 @@ DEFAULTS = {
     "rewrite": {
         "prompt_sets": ["proposal", "lmcc"],   # proposal: the proposal's edit kinds; lmcc: prompts that aim at a lower LM-CC
         "tries": 4, "temperature": 0.8,
-        "extra": [],              # rewrites made elsewhere, e.g. ChatGPT kits: [{results = "x.zip", ids = "x.ids.json"}]
+        "extra": [],              # rewrites made by another model, checked with the same rules: [{results = "folder or .zip", ids = "optional .ids.json"}]
         "exclude": [],            # [[codebase id, version key, source]] versions found wrong by hand
     },
     "pairs": {"gap": 0.05, "cap": 10},
@@ -63,6 +63,11 @@ class Paths:
     def __init__(self, cfg): self.w = cfg["run"]["workdir"]; os.makedirs(self.w, exist_ok=True)
     def __call__(self, *p): return os.path.join(self.w, *p)
 
-def jload(p): return json.load(open(p))
+def exists(p): return os.path.exists(p) or os.path.exists(p + ".gz")
+def jopen(p):
+    """Open a JSON file, or its gzipped copy (saved runs keep large files as .json.gz)."""
+    return open(p) if os.path.exists(p) or not os.path.exists(p + ".gz") else gzip.open(p + ".gz", "rt")
+def jload(p):
+    with jopen(p) as f: return json.load(f)
 def jsave(o, p):
     tmp = p + ".tmp"; json.dump(o, open(tmp, "w")); os.replace(tmp, p)    # a crashed step leaves no half-written output

@@ -7,16 +7,31 @@ for LLMs, goes down while the code keeps its behaviour. Frozen reader LLMs then 
 predict outputs, fix bugs and add features. A third study tests whether LM-CC tracks difficulty for LLMs at all.
 The report is [`report/fixi_final_report.pdf`](report/fixi_final_report.pdf).
 
-This repository holds only the code needed to run every experiment again.
+This repository holds the code needed to run every experiment again, and the data and model outputs of the runs in the
+report, so that every number in it can be recomputed on a laptop.
 
 | Folder | Study |
 |---|---|
-| `codecontests/` | FIXI on competitive-programming solutions from CodeContests |
-| `lmcc_validity/` | Does LM-CC reflect how hard code is for an LLM? |
-| `pypi/` | FIXI on 244 small Python libraries from PyPI |
+| `codecontests/` | FIXI on competitive-programming solutions from CodeContests; saved run in `data/` |
+| `lmcc_validity/` | Does LM-CC reflect how hard code is for an LLM? Saved outputs in `data/outputs/` |
+| `pypi/` | FIXI on 244 small Python libraries from PyPI; saved run in `data/` |
 | `report/` | The report (LaTeX and PDF) and the scripts that draw its figures |
 
-## Requirements
+## Recompute the report's numbers from the saved outputs (no GPU, a few minutes)
+
+```bash
+export FIXI_HOME=/tmp/fixi              # where the outputs are unpacked and the results written (default: ~/fixi)
+bash codecontests/analyze.sh            # Tables 1-2 (competitive programming)
+bash lmcc_validity/analyze.sh           # Section 5 and Table 3; downloads the LM-CC authors' code with git
+bash pypi/analyze.sh                    # Table 1 (libraries), RQ2 and RQ3 on libraries
+```
+
+Needs Python 3.11 or newer with numpy, scipy, pandas, statsmodels and matplotlib. The saved files are the inputs and
+outputs of every step: programs and libraries, their recorded behaviour, every candidate rewrite with its LM-CC score,
+the training sets, the rewriters' outputs on the test sets, and every answer of every reader model. The trained
+adapters are not included; `run_all.sh` trains them again.
+
+## Requirements for a full run
 
 - Linux with one NVIDIA GPU with 48 GB of memory.
 - conda (or mamba), [uv](https://docs.astral.sh/uv/), git, and [bubblewrap](https://github.com/containers/bubblewrap)
@@ -51,10 +66,13 @@ checker only limits CPU time, memory, file size and processes, so run it on a ma
 |---|---|
 | Table 1 and Table 2 (competitive programming) | `$FIXI_HOME/data_heldout/analysis.md` and `results.md` |
 | Table 2, lowest vs highest LM-CC rewrite | `$FIXI_HOME/low_high.md` |
-| Table 1 (libraries), RQ2 and RQ3 on libraries | `pypi/runs/dec2026_fresh/report.txt` |
+| Table 1 (libraries), RQ2 and RQ3 on libraries | `pypi/runs/fresh/report.txt` (saved run: `pypi/data/run/report.txt`) |
 | Table 3 (the LM-CC paper's own data) | `$FIXI_HOME/lmcc/results/step0/step0_paper_check.md` |
 | Section 5, controlled experiment | `$FIXI_HOME/lmcc/results/analysis.md` and `analysis.json` |
 | Section 5, easy- vs hard-to-follow rewrites | `$FIXI_HOME/lmcc/results/x1_llm_rewrite_pairs.txt` |
+
+A full run writes to the same places as `analyze.sh`, except for `pypi`, so run one or the other into a given
+`FIXI_HOME`. The `pypi` run starts from the saved libraries, recorded behaviour, split and feature tasks.
 
 ## Rebuild the report
 

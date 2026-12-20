@@ -7,8 +7,9 @@ venv/
 .venv/
 *.log
 
-# Everything a run creates stays local: environments, downloaded code and data, models, outputs, results
-/pypi/data/
+# Everything a run creates stays local: environments, downloaded code, models, new outputs, results
+/pypi/data/run/report.txt
+/pypi/data/run/logs/
 /pypi/runs/
 /pypi/work/
 /pypi/lm-cc/

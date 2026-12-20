@@ -1,0 +1,17 @@
+# The run reported in the paper, saved in ../data/run/ (every step's output, so no step needs to run again).
+#   python -m pipeline.run configs/saved.toml --list     every step shows as done except train (the adapters are not saved)
+#   python -m pipeline.run configs/saved.toml report     recomputes the tables from the saved outputs (no GPU; analyze.sh does this)
+[data]
+codebases = ["../data/run/codebases.json"]
+split_file = "../data/run/split.json"
+feature_tasks = ["../data/run/feature_tasks.json"]
+
+[run]
+workdir = "../data/run"
+
+[models]
+lmcc_code = "../lm-cc/scripts"
+
+[rewrite]
+extra = [{results = "../data/extra_rewrites"}]                 # rewrites of the training code by a second model
+exclude = [["31e030986744ba64", "control#0", "lmcc"]]          # passed every check but changes behaviour (found by reading)

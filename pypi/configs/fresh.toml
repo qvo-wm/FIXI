@@ -1,0 +1,15 @@
+# The whole method again, from the same 244 codebases, recorded behaviour, split and feature tasks as the paper.
+# Rewrites, training and solver attempts are sampled again, so numbers will be close to, not identical with, the paper.
+[data]
+codebases = ["../data/run/codebases.json"]
+split_file = "../data/run/split.json"
+feature_tasks = ["../data/run/feature_tasks.json"]
+
+[run]
+workdir = "../runs/fresh"
+
+[models]
+lmcc_code = "../lm-cc/scripts"
+
+[rewrite]
+extra = [{results = "../data/extra_rewrites"}]                 # rewrites of the training code by a second model

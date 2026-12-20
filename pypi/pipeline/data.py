@@ -25,7 +25,8 @@ def from_folder(root):
     return out
 
 def from_file(path):
-    R = [json.loads(l) for l in open(path) if l.strip()] if path.endswith(".jsonl") else json.load(open(path))
+    from pipeline.config import jopen
+    with jopen(path) as fh: R = [json.loads(l) for l in fh if l.strip()] if path.endswith(".jsonl") else json.load(fh)
     for r in R:
         if not isinstance(r.get("files"), dict): raise ValueError(f"{path}: every record needs 'files': {{path: source}}")
         r.setdefault("id", _id(r["files"]))
@@ -77,7 +78,7 @@ def split(cfg, ids):
     """{train, val, test: [ids]} from split_file, or a seeded random split (counts or fractions)."""
     d = cfg["data"]
     if d["split_file"]:
-        S = json.load(open(d["split_file"])); S = {k: [i for i in S.get(k, []) if i in set(ids)] for k in ("train", "val", "test")}
+        from pipeline.config import jload; S = jload(d["split_file"]); S = {k: [i for i in S.get(k, []) if i in set(ids)] for k in ("train", "val", "test")}
         if set().union(*map(set, S.values())) != set(ids): print(f"note: {len(set(ids) - set().union(*map(set, S.values())))} codebases are not in the split file and are left out")
         return S
     ids = sorted(ids); random.Random(d["seed"]).shuffle(ids); n = lambda x: int(x) if x >= 1 else round(x * len(ids))
@@ -86,7 +87,7 @@ def split(cfg, ids):
     return {"test": ids[:t], "val": ids[t:t + v], "train": ids[t + v:]}
 
 def read_extra(results, ids_file=""):
-    """Rewrites made elsewhere (a zip or folder with output/<name>/<files>, as the ChatGPT kits return) -> {codebase id: files}.
+    """Rewrites made elsewhere (a zip or folder with output/<name>/<files>) -> {codebase id: files}.
     ids_file maps each <name> to a codebase id (the kit's NAME.ids.json); without it <name> is the id."""
     import zipfile
     ids = json.load(open(ids_file)) if ids_file else None; out = {}
