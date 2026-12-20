@@ -1,0 +1,12 @@
+# The PyPI study: the report's 244 codebases and train/val/test split, rebuilt from PyPI by scripts/refetch.py.
+# Probes, feature tasks, rewrites and solver attempts are sampled again by the same pinned models, so numbers will be
+# close to, not identical with, the report.
+[data]
+codebases = ["../data/dec2026/codebases.jsonl"]
+split_file = "../data/dec2026/split.json"
+
+[run]
+workdir = "../runs/dec2026_fresh"
+
+[models]
+lmcc_code = "../lm-cc/scripts"     # the folder holding lm_cc/ in the clone of the LM-CC authors' code made by run_all.sh

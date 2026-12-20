@@ -1,12 +1,13 @@
 """Redraw the competitive-programming between/within figure as a vector PDF in the report's style.
 
-    python make_fig_cc.py      (needs matplotlib, numpy, scipy; run from anywhere)
+    python make_fig_cc.py [DATA_DIR]      (needs matplotlib, numpy, scipy; run from anywhere)
 
-fig_cc_between_within.pdf  from final/codecontests/data/rerun/heldout/ (rerun with SFT + DPO, 300 held-out programs):
+fig_cc_between_within.pdf  from the held-out run of codecontests/run_all.sh (300 held-out programs, SFT + DPO);
+                           DATA_DIR defaults to $FIXI_HOME/data_heldout (FIXI_HOME defaults to ~/fixi):
                            output-prediction accuracy averaged over the three readers; the same computation as
                            src/s11_analysis.py, which made the original PNG.
 """
-import gzip, json, os
+import gzip, json, os, sys
 from collections import defaultdict
 import numpy as np
 import matplotlib
@@ -15,17 +16,19 @@ import matplotlib.pyplot as plt
 from scipy.stats import spearmanr
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-D = os.path.join(HERE, "..", "..", "final", "codecontests", "data", "rerun", "heldout")
+D = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.environ.get("FIXI_HOME", os.path.expanduser("~/fixi")), "data_heldout")
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 7.5, "axes.titlesize": 8, "axes.labelsize": 7.5,
                      "xtick.labelsize": 7, "ytick.labelsize": 7, "axes.spines.top": False, "axes.spines.right": False,
                      "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6, "pdf.fonttype": 42})
 
-rd = lambda f: [json.loads(x) for x in gzip.open(os.path.join(D, f), "rt")]
-V = {(v["id"], v["method"]): v["lmcc"] for v in rd("versions_test.jsonl.gz")}
+def rd(f):  # plain .jsonl as the pipeline writes it, or a gzipped copy
+    p = os.path.join(D, f)
+    return [json.loads(x) for x in (open(p) if os.path.exists(p) else gzip.open(p + ".gz", "rt"))]
+V = {(v["id"], v["method"]): v["lmcc"] for v in rd("versions_test.jsonl")}
 progs = sorted({p for p, m in V if m == "orig"})
 ok = defaultdict(list)
 for reader in ("qwen7b", "llama8b", "deepseek67b"):
-    for r in rd(f"reader_{reader}.jsonl.gz"):
+    for r in rd(f"reader_{reader}.jsonl"):
         if r["task"] == "op":
             ok[(r["id"], r["method"])].append(int(r["ok"]))
 acc = {k: float(np.mean(v)) for k, v in ok.items()}

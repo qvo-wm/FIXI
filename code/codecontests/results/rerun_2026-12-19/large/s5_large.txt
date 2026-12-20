@@ -1,3 +1,0 @@
-train programs: 1500, with >=1 valid scored variant: 1481
-gap (orig - best) median 1.60, mean 3.18, share > 0: 65%
-DELTA = 1.0: 888 SFT examples; winning styles {'names': 159, 'control': 564, 'combined': 156, 'helper': 9}

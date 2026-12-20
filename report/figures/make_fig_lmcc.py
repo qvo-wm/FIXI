@@ -1,9 +1,10 @@
 """Figure for the final report: LM-CC validity study, CodeContests, effect of 1 SD more LM-CC (16.9 points).
-Reads final/lmcc_validity/results/final/analysis.json.  python report/figures/make_fig_lmcc.py  (from the repository root)"""
-import json, os, numpy as np, matplotlib
+Reads the analysis.json written by lmcc_validity/run_all.sh.
+    python make_fig_lmcc.py [ANALYSIS_JSON]      (default: $FIXI_HOME/lmcc/results/analysis.json; FIXI_HOME defaults to ~/fixi)"""
+import json, os, sys, numpy as np, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt
 HERE = os.path.dirname(os.path.abspath(__file__))
-A = json.load(open(os.path.join(HERE, "../../final/lmcc_validity/results/final/analysis.json")))
+A = json.load(open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.environ.get("FIXI_HOME", os.path.expanduser("~/fixi")), "lmcc", "results", "analysis.json")))
 MODELS = [("cc/qwen25c_7b", "Qwen2.5-Coder-7B"), ("cc/r1_7b", "R1-Distill-Qwen-7B"), ("cc/qwen3_8b", "Qwen3-8B")]
 EST = [("different programs", lambda m: A["between"][m]["per_sd_raw"], "#257de0", "o"),
        ("different programs, same length", lambda m: A["between"][m]["per_sd_given_length"], "#f47230", "s"),
@@ -28,4 +29,4 @@ for ax, key, xl in ((axes[0], "acc", "change in accuracy (points)"), (axes[1], "
 h, l = axes[0].get_legend_handles_labels()
 fig.legend(h, l, loc="upper center", ncol=3, frameon=False, fontsize=8.5, bbox_to_anchor=(0.5, 1.02))
 fig.tight_layout(rect=(0, 0, 1, 0.9))
-fig.savefig(os.path.join(HERE, "fig_lmcc_effects.pdf")); fig.savefig(os.path.join(HERE, "fig_lmcc_effects.png"), dpi=200)
+fig.savefig(os.path.join(HERE, "fig_lmcc_effects.pdf"))

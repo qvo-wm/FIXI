@@ -1,7 +1,0 @@
-# The repository's top-level .gitignore excludes every data/ folder and *.log file.
-# This study ships its (small, gzipped) data on purpose, so re-include it here.
-!data/
-__pycache__/
-*.pyc
-# The trained adapter (74 MB) is kept out of git; see README
-model/
