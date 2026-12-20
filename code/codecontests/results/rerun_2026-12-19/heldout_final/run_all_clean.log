@@ -1,0 +1,866 @@
+== main s1 select (Sat Dec 19 01:47:16 AM EST 2026)
+train exists or not wanted, skipping
+val exists or not wanted, skipping
+test exists or not wanted, skipping
+== main s2 generate (Sat Dec 19 01:47:16 AM EST 2026)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+0 generations to do (6288 already done)
+== main s3 check (Sat Dec 19 01:47:24 AM EST 2026)
+0 variants to check
+reasons: Counter({'ok': 4768, 'tests': 1097, 'unchanged': 338, 'differential': 46, 'slow': 36, 'parse': 3})
+valid by style: {'combined': '1121/1572', 'control': '1114/1572', 'helper': '1196/1572', 'names': '1337/1572'}
+== main s4 LM-CC (Sat Dec 19 01:47:24 AM EST 2026)
+0 programs to score
+== s5 build SFT (Sat Dec 19 01:47:28 AM EST 2026)
+train programs: 1500, with >=1 valid scored variant: 1481
+gap (orig - best) median 1.60, mean 3.18, share > 0: 65%
+DELTA = 1.0: 888 SFT examples; winning styles {'names': 159, 'control': 564, 'combined': 156, 'helper': 9}
+== s6 train (Sat Dec 19 01:47:28 AM EST 2026)
+/scratch/qvo/fixi/cc/envs/fixi/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.1. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+888 examples (0 dropped as too long), up to 10 epochs
+early stopping on: 800 train / 88 held-out examples, patience 2 epochs
+The model is already on multiple devices. Skipping the move to device specified in `args`.
+trainable params: 18,464,768 || all params: 1,562,179,072 || trainable%: 1.1820
+In file included from /home/qvo/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/include/python3.11/Python.h:12,
+                 from /scratch/qvo/fixi/cc/envs/fixi/lib/python3.11/site-packages/triton/backends/nvidia/driver.c:9:
+/home/qvo/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/include/python3.11/pyconfig.h:1796:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1796 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /scratch/qvo/fixi/cc/envs/fixi/lib/python3.11/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /scratch/qvo/fixi/cc/envs/fixi/lib/python3.11/site-packages/triton/backends/nvidia/driver.c:1:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+{'loss': 0.1266, 'grad_norm': 0.27864694595336914, 'learning_rate': 6e-05, 'epoch': 0.1}
+{'loss': 0.1358, 'grad_norm': 0.24801500141620636, 'learning_rate': 9.333333333333334e-05, 'epoch': 0.15}
+{'loss': 0.1287, 'grad_norm': 0.2874632477760315, 'learning_rate': 0.00012666666666666666, 'epoch': 0.2}
+{'loss': 0.0931, 'grad_norm': 0.2254902720451355, 'learning_rate': 0.00016, 'epoch': 0.25}
+{'loss': 0.0945, 'grad_norm': 0.2627052664756775, 'learning_rate': 0.00019333333333333333, 'epoch': 0.3}
+{'loss': 0.1115, 'grad_norm': 0.3848631978034973, 'learning_rate': 0.0001999916084885832, 'epoch': 0.35}
+{'loss': 0.0945, 'grad_norm': 0.197770357131958, 'learning_rate': 0.00019995752038716168, 'epoch': 0.4}
+{'loss': 0.1036, 'grad_norm': 0.27443137764930725, 'learning_rate': 0.0001998972201584088, 'epoch': 0.45}
+{'loss': 0.0929, 'grad_norm': 0.20368345081806183, 'learning_rate': 0.0001998107236150145, 'epoch': 0.5}
+{'loss': 0.0832, 'grad_norm': 0.16671518981456757, 'learning_rate': 0.00019969805343919821, 'epoch': 0.55}
+{'loss': 0.1079, 'grad_norm': 0.2700340449810028, 'learning_rate': 0.0001995592391767608, 'epoch': 0.6}
+{'loss': 0.0799, 'grad_norm': 0.2942825257778168, 'learning_rate': 0.0001993943172293368, 'epoch': 0.65}
+{'loss': 0.0935, 'grad_norm': 0.21689534187316895, 'learning_rate': 0.00019920333084484857, 'epoch': 0.7}
+{'loss': 0.08, 'grad_norm': 0.24871046841144562, 'learning_rate': 0.00019898633010616542, 'epoch': 0.75}
+{'loss': 0.0968, 'grad_norm': 0.29194968938827515, 'learning_rate': 0.0001987433719179702, 'epoch': 0.8}
+{'loss': 0.0836, 'grad_norm': 0.19135552644729614, 'learning_rate': 0.00019847451999183694, 'epoch': 0.85}
+{'loss': 0.0833, 'grad_norm': 0.1863674819469452, 'learning_rate': 0.00019817984482952376, 'epoch': 0.9}
+{'loss': 0.0773, 'grad_norm': 0.24239659309387207, 'learning_rate': 0.0001978594237044849, 'epoch': 0.95}
+{'loss': 0.0702, 'grad_norm': 0.12266785651445389, 'learning_rate': 0.00019751334064160706, 'epoch': 1.0}
+[A
+                                               [A
+{'loss': 0.0508, 'grad_norm': 0.14312852919101715, 'learning_rate': 0.00019714168639517544, 'epoch': 1.05}
+{'loss': 0.052, 'grad_norm': 0.0987323597073555, 'learning_rate': 0.00019674455842507492, 'epoch': 1.1}
+{'loss': 0.0477, 'grad_norm': 0.20641008019447327, 'learning_rate': 0.00019632206087123296, 'epoch': 1.15}
+{'loss': 0.0481, 'grad_norm': 0.14187131822109222, 'learning_rate': 0.0001958743045263106, 'epoch': 1.2}
+{'loss': 0.0444, 'grad_norm': 0.1532829850912094, 'learning_rate': 0.00019540140680664913, 'epoch': 1.25}
+{'loss': 0.0526, 'grad_norm': 0.27588945627212524, 'learning_rate': 0.00019490349172147963, 'epoch': 1.3}
+{'loss': 0.0411, 'grad_norm': 0.17109309136867523, 'learning_rate': 0.00019438068984040365, 'epoch': 1.35}
+{'loss': 0.0482, 'grad_norm': 0.2368210107088089, 'learning_rate': 0.0001938331382591537, 'epoch': 1.4}
+{'loss': 0.0468, 'grad_norm': 0.2688215970993042, 'learning_rate': 0.00019326098056364222, 'epoch': 1.45}
+{'loss': 0.0498, 'grad_norm': 0.2514894902706146, 'learning_rate': 0.00019266436679230865, 'epoch': 1.5}
+{'loss': 0.0457, 'grad_norm': 0.34602516889572144, 'learning_rate': 0.00019204345339677442, 'epoch': 1.55}
+{'loss': 0.0522, 'grad_norm': 0.43184444308280945, 'learning_rate': 0.0001913984032008163, 'epoch': 1.6}
+{'loss': 0.0668, 'grad_norm': 0.4489949345588684, 'learning_rate': 0.00019072938535766865, 'epoch': 1.65}
+{'loss': 0.0541, 'grad_norm': 0.26232394576072693, 'learning_rate': 0.0001900365753056659, 'epoch': 1.7}
+{'loss': 0.0562, 'grad_norm': 0.28434476256370544, 'learning_rate': 0.00018932015472223693, 'epoch': 1.75}
+{'loss': 0.0437, 'grad_norm': 0.20400582253932953, 'learning_rate': 0.00018858031147626325, 'epoch': 1.8}
+{'loss': 0.0606, 'grad_norm': 0.21684254705905914, 'learning_rate': 0.00018781723957881372, 'epoch': 1.85}
+{'loss': 0.0517, 'grad_norm': 0.19573889672756195, 'learning_rate': 0.00018703113913226847, 'epoch': 1.9}
+{'loss': 0.0598, 'grad_norm': 0.2616021931171417, 'learning_rate': 0.0001862222162778454, 'epoch': 1.95}
+{'loss': 0.0666, 'grad_norm': 0.3956543505191803, 'learning_rate': 0.00018539068314154354, 'epoch': 2.0}
+[A
+                                               [A
+{'loss': 0.0268, 'grad_norm': 0.17731565237045288, 'learning_rate': 0.00018453675777851627, 'epoch': 2.05}
+{'loss': 0.0183, 'grad_norm': 0.1412450224161148, 'learning_rate': 0.0001836606641158905, 'epoch': 2.1}
+{'loss': 0.018, 'grad_norm': 0.2969824969768524, 'learning_rate': 0.0001827626318940454, 'epoch': 2.15}
+{'loss': 0.0208, 'grad_norm': 0.2884790599346161, 'learning_rate': 0.00018184289660636715, 'epoch': 2.2}
+{'loss': 0.0224, 'grad_norm': 0.5510502457618713, 'learning_rate': 0.00018090169943749476, 'epoch': 2.25}
+{'loss': 0.0187, 'grad_norm': 0.14394889771938324, 'learning_rate': 0.0001799392872000736, 'epoch': 2.3}
+{'loss': 0.0254, 'grad_norm': 0.2394668459892273, 'learning_rate': 0.00017895591227003315, 'epoch': 2.35}
+{'loss': 0.02, 'grad_norm': 0.15327081084251404, 'learning_rate': 0.00017795183252040567, 'epoch': 2.4}
+{'loss': 0.0235, 'grad_norm': 0.35071414709091187, 'learning_rate': 0.00017692731125370354, 'epoch': 2.45}
+{'loss': 0.0201, 'grad_norm': 0.13884314894676208, 'learning_rate': 0.00017588261713287267, 'epoch': 2.5}
+{'loss': 0.0186, 'grad_norm': 0.1818792223930359, 'learning_rate': 0.00017481802411084042, 'epoch': 2.55}
+{'loss': 0.022, 'grad_norm': 0.3227253258228302, 'learning_rate': 0.00017373381135867604, 'epoch': 2.6}
+{'loss': 0.0193, 'grad_norm': 0.26319169998168945, 'learning_rate': 0.00017263026319238301, 'epoch': 2.65}
+{'loss': 0.0219, 'grad_norm': 0.21775342524051666, 'learning_rate': 0.00017150766899834204, 'epoch': 2.7}
+{'loss': 0.0173, 'grad_norm': 0.16988413035869598, 'learning_rate': 0.00017036632315742462, 'epoch': 2.75}
+{'loss': 0.0265, 'grad_norm': 0.17649337649345398, 'learning_rate': 0.0001692065249677965, 'epoch': 2.8}
+{'loss': 0.0217, 'grad_norm': 0.2426401525735855, 'learning_rate': 0.00016802857856643215, 'epoch': 2.85}
+{'loss': 0.0285, 'grad_norm': 0.32956692576408386, 'learning_rate': 0.00016683279284936004, 'epoch': 2.9}
+{'loss': 0.0221, 'grad_norm': 0.25312817096710205, 'learning_rate': 0.00016561948139065996, 'epoch': 2.95}
+{'loss': 0.013, 'grad_norm': 0.202078714966774, 'learning_rate': 0.00016438896236023375, 'epoch': 3.0}
+[A
+                                               [A
+{'eval_loss': 0.14487908780574799, 'eval_runtime': 3.1272, 'eval_samples_per_second': 28.141, 'eval_steps_per_second': 28.141, 'epoch': 3.0}
+{'train_runtime': 313.8205, 'train_samples_per_second': 25.492, 'train_steps_per_second': 3.187, 'train_loss': 0.05720792263746262, 'epoch': 3.0}
+TRAINING DONE
+== s7 select (Sat Dec 19 01:52:47 AM EST 2026)
+/scratch/qvo/fixi/cc/envs/fixi/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.1. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+base {"valid_rate": 0.24, "mean_orig_lmcc": 39.212, "mean_gated_lmcc": 38.756, "share_improved": 0.14}
+checkpoint-100 {"valid_rate": 0.54, "mean_orig_lmcc": 39.212, "mean_gated_lmcc": 38.092000000000006, "share_improved": 0.34}
+checkpoint-200 {"valid_rate": 0.48, "mean_orig_lmcc": 39.212, "mean_gated_lmcc": 37.92, "share_improved": 0.22}
+checkpoint-300 {"valid_rate": 0.36, "mean_orig_lmcc": 39.212, "mean_gated_lmcc": 37.931999999999995, "share_improved": 0.22}
+BEST CHECKPOINT: checkpoint-200
+test rewrites: {'fixi_sft': '30/72 valid', 'base': '15/72 valid'}
+== s6b DPO (Sat Dec 19 02:04:36 AM EST 2026)
+8349 DPO pairs from 1430 train programs, median gap 7.80
+/scratch/qvo/fixi/cc/envs/fixi/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.1. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+DPO on 8349 of 8349 pairs (longer ones dropped); start and reference = /scratch/qvo/fixi/cc/runs/large/fixi-sft/checkpoint-200
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+epoch 1 step 10/1044 pair accuracy 0.51 margin +0.005 23s
+epoch 1 step 20/1044 pair accuracy 0.78 margin +0.105 47s
+epoch 1 step 30/1044 pair accuracy 0.85 margin +0.326 71s
+epoch 1 step 40/1044 pair accuracy 0.76 margin +0.548 94s
+epoch 1 step 50/1044 pair accuracy 0.89 margin +1.073 117s
+epoch 1 step 60/1044 pair accuracy 0.88 margin +1.606 142s
+epoch 1 step 70/1044 pair accuracy 0.90 margin +2.525 166s
+epoch 1 step 80/1044 pair accuracy 0.88 margin +3.056 190s
+epoch 1 step 90/1044 pair accuracy 0.90 margin +4.184 214s
+epoch 1 step 100/1044 pair accuracy 0.91 margin +4.024 237s
+epoch 1 step 110/1044 pair accuracy 0.94 margin +5.128 260s
+epoch 1 step 120/1044 pair accuracy 0.88 margin +4.877 284s
+epoch 1 step 130/1044 pair accuracy 0.91 margin +5.531 308s
+epoch 1 step 140/1044 pair accuracy 0.85 margin +4.841 332s
+epoch 1 step 150/1044 pair accuracy 0.95 margin +5.259 356s
+epoch 1 step 160/1044 pair accuracy 0.89 margin +5.790 380s
+epoch 1 step 170/1044 pair accuracy 0.91 margin +5.770 403s
+epoch 1 step 180/1044 pair accuracy 0.93 margin +6.372 427s
+epoch 1 step 190/1044 pair accuracy 0.90 margin +6.108 450s
+epoch 1 step 200/1044 pair accuracy 0.94 margin +7.580 474s
+epoch 1 step 210/1044 pair accuracy 0.93 margin +6.473 499s
+epoch 1 step 220/1044 pair accuracy 0.86 margin +5.293 523s
+epoch 1 step 230/1044 pair accuracy 0.90 margin +7.205 546s
+epoch 1 step 240/1044 pair accuracy 0.94 margin +7.390 571s
+epoch 1 step 250/1044 pair accuracy 0.90 margin +7.369 594s
+epoch 1 step 260/1044 pair accuracy 0.89 margin +8.039 618s
+epoch 1 step 270/1044 pair accuracy 0.90 margin +6.622 641s
+epoch 1 step 280/1044 pair accuracy 0.91 margin +7.199 665s
+epoch 1 step 290/1044 pair accuracy 0.93 margin +8.545 688s
+epoch 1 step 300/1044 pair accuracy 0.94 margin +8.912 711s
+epoch 1 step 310/1044 pair accuracy 0.97 margin +9.935 734s
+epoch 1 step 320/1044 pair accuracy 0.90 margin +8.642 757s
+epoch 1 step 330/1044 pair accuracy 0.99 margin +10.063 780s
+epoch 1 step 340/1044 pair accuracy 0.90 margin +8.235 803s
+epoch 1 step 350/1044 pair accuracy 0.89 margin +9.565 827s
+epoch 1 step 360/1044 pair accuracy 0.90 margin +8.785 850s
+epoch 1 step 370/1044 pair accuracy 0.93 margin +9.757 873s
+epoch 1 step 380/1044 pair accuracy 0.88 margin +9.370 897s
+epoch 1 step 390/1044 pair accuracy 0.94 margin +8.614 919s
+epoch 1 step 400/1044 pair accuracy 0.93 margin +7.676 943s
+epoch 1 step 410/1044 pair accuracy 0.93 margin +8.181 966s
+epoch 1 step 420/1044 pair accuracy 0.89 margin +8.933 990s
+epoch 1 step 430/1044 pair accuracy 0.89 margin +7.935 1013s
+epoch 1 step 440/1044 pair accuracy 0.96 margin +8.406 1036s
+epoch 1 step 450/1044 pair accuracy 0.89 margin +8.169 1059s
+epoch 1 step 460/1044 pair accuracy 0.91 margin +8.647 1083s
+epoch 1 step 470/1044 pair accuracy 0.95 margin +9.344 1106s
+epoch 1 step 480/1044 pair accuracy 0.90 margin +8.038 1129s
+epoch 1 step 490/1044 pair accuracy 0.94 margin +9.066 1154s
+epoch 1 step 500/1044 pair accuracy 0.95 margin +8.007 1176s
+epoch 1 step 510/1044 pair accuracy 0.93 margin +9.807 1201s
+epoch 1 step 520/1044 pair accuracy 0.95 margin +9.634 1224s
+epoch 1 step 530/1044 pair accuracy 0.86 margin +7.952 1248s
+epoch 1 step 540/1044 pair accuracy 0.94 margin +8.685 1271s
+epoch 1 step 550/1044 pair accuracy 0.93 margin +9.950 1295s
+epoch 1 step 560/1044 pair accuracy 0.94 margin +9.192 1319s
+epoch 1 step 570/1044 pair accuracy 0.90 margin +9.409 1341s
+epoch 1 step 580/1044 pair accuracy 0.95 margin +9.411 1363s
+epoch 1 step 590/1044 pair accuracy 0.93 margin +10.853 1385s
+epoch 1 step 600/1044 pair accuracy 0.95 margin +11.619 1408s
+epoch 1 step 610/1044 pair accuracy 0.88 margin +10.674 1430s
+epoch 1 step 620/1044 pair accuracy 0.94 margin +12.273 1454s
+epoch 1 step 630/1044 pair accuracy 0.91 margin +9.451 1477s
+epoch 1 step 640/1044 pair accuracy 0.99 margin +11.451 1502s
+epoch 1 step 650/1044 pair accuracy 0.91 margin +10.329 1527s
+epoch 1 step 660/1044 pair accuracy 0.93 margin +9.895 1549s
+epoch 1 step 670/1044 pair accuracy 0.91 margin +10.264 1572s
+epoch 1 step 680/1044 pair accuracy 0.94 margin +10.500 1595s
+epoch 1 step 690/1044 pair accuracy 0.93 margin +10.951 1617s
+epoch 1 step 700/1044 pair accuracy 0.95 margin +8.830 1640s
+epoch 1 step 710/1044 pair accuracy 0.91 margin +9.867 1662s
+epoch 1 step 720/1044 pair accuracy 0.91 margin +9.279 1687s
+epoch 1 step 730/1044 pair accuracy 0.96 margin +10.944 1711s
+epoch 1 step 740/1044 pair accuracy 0.95 margin +11.795 1735s
+epoch 1 step 750/1044 pair accuracy 0.89 margin +10.156 1759s
+epoch 1 step 760/1044 pair accuracy 0.96 margin +11.771 1783s
+epoch 1 step 770/1044 pair accuracy 0.96 margin +11.213 1805s
+epoch 1 step 780/1044 pair accuracy 0.97 margin +11.536 1828s
+epoch 1 step 790/1044 pair accuracy 0.91 margin +11.359 1850s
+epoch 1 step 800/1044 pair accuracy 0.94 margin +9.462 1874s
+epoch 1 step 810/1044 pair accuracy 0.91 margin +10.881 1897s
+epoch 1 step 820/1044 pair accuracy 0.96 margin +11.239 1921s
+epoch 1 step 830/1044 pair accuracy 0.95 margin +11.033 1945s
+epoch 1 step 840/1044 pair accuracy 0.93 margin +9.959 1967s
+epoch 1 step 850/1044 pair accuracy 0.96 margin +10.262 1991s
+epoch 1 step 860/1044 pair accuracy 0.90 margin +11.184 2013s
+epoch 1 step 870/1044 pair accuracy 0.89 margin +9.458 2035s
+epoch 1 step 880/1044 pair accuracy 0.99 margin +10.896 2057s
+epoch 1 step 890/1044 pair accuracy 0.96 margin +12.106 2081s
+epoch 1 step 900/1044 pair accuracy 0.96 margin +10.633 2105s
+epoch 1 step 910/1044 pair accuracy 0.91 margin +11.837 2128s
+epoch 1 step 920/1044 pair accuracy 0.91 margin +12.377 2152s
+epoch 1 step 930/1044 pair accuracy 0.99 margin +12.458 2175s
+epoch 1 step 940/1044 pair accuracy 0.95 margin +12.333 2198s
+epoch 1 step 950/1044 pair accuracy 0.97 margin +10.784 2220s
+epoch 1 step 960/1044 pair accuracy 0.94 margin +12.404 2243s
+epoch 1 step 970/1044 pair accuracy 0.93 margin +10.813 2267s
+epoch 1 step 980/1044 pair accuracy 0.94 margin +12.285 2291s
+epoch 1 step 990/1044 pair accuracy 0.96 margin +10.778 2315s
+epoch 1 step 1000/1044 pair accuracy 0.95 margin +13.411 2338s
+epoch 1 step 1010/1044 pair accuracy 0.94 margin +11.852 2361s
+epoch 1 step 1020/1044 pair accuracy 0.90 margin +10.133 2385s
+epoch 1 step 1030/1044 pair accuracy 0.94 margin +11.088 2409s
+epoch 1 step 1040/1044 pair accuracy 0.96 margin +11.119 2433s
+epoch 1 step 1044/1044 pair accuracy 0.97 margin +13.134 2442s
+DPO DONE /scratch/qvo/fixi/cc/runs/large/fixi-dpo
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+val: {"start": "/scratch/qvo/fixi/cc/runs/large/fixi-sft/checkpoint-200", "valid_rate": 0.04, "mean_orig_lmcc": 39.212, "mean_gated_lmcc": 39.040000000000006, "share_improved": 0.04}
+test rewrites: fixi_dpo 7/72 valid
+== s8 versions (Sat Dec 19 02:58:40 AM EST 2026)
+/scratch/qvo/fixi/cc/envs/fixi/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.1. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+base_fixi    rewritten  15/72  mean LM-CC  39.80  mutants 171
+bon_high     rewritten  64/72  mean LM-CC  47.25  mutants 175
+bon_low      rewritten  72/72  mean LM-CC  35.03  mutants 173
+fixi_dpo     rewritten   7/72  mean LM-CC  38.97  mutants 170
+fixi_sft     rewritten  30/72  mean LM-CC  38.56  mutants 169
+m1_readable  rewritten  14/72  mean LM-CC  39.69  mutants 171
+m2_lmcc      rewritten  16/72  mean LM-CC  39.35  mutants 172
+orig         rewritten   0/72  mean LM-CC  39.57  mutants 172
+== s9 reader Qwen/Qwen2.5-Coder-7B-Instruct qwen7b (Sat Dec 19 03:11:42 AM EST 2026)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Qwen/Qwen2.5-Coder-7B-Instruct: 4181 prompts, 1995 distinct
+(MainProcess pid=3834653) INFO 12-19 03:11:48 [startup.py:96] non-default args: {'dtype': 'bfloat16', 'max_model_len': 8192, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.55, 'disable_log_stats': True, 'renderer_num_workers': 1, 'model': 'Qwen/Qwen2.5-Coder-7B-Instruct'}
+(MainProcess pid=3834653) INFO 12-19 03:11:55 [model.py:788] Resolved architecture: Qwen2ForCausalLM
+(MainProcess pid=3834653) INFO 12-19 03:11:55 [model.py:2434] Using max model len 8192
+(MainProcess pid=3834653) INFO 12-19 03:11:55 [scheduler.py:394] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(MainProcess pid=3834653) INFO 12-19 03:11:55 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(MainProcess pid=3834653) INFO 12-19 03:11:57 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+(EngineCore pid=3834808) INFO 12-19 03:11:57 [core.py:156] Initializing a V1 LLM engine (v0.35.0) with config: model='Qwen/Qwen2.5-Coder-7B-Instruct', speculative_config=None, tokenizer='Qwen/Qwen2.5-Coder-7B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=Qwen/Qwen2.5-Coder-7B-Instruct, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::qwen_gdn_attention_core_fused_norm_rocm', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::nemotron_shortcut_gdp', 'vllm::nemotron_shortcut_sdsa_indexer', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'max_prefill_cudagraph_capture_tokens': 512, 'decode_cudagraph_capture_request_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256], 'max_decode_cudagraph_capture_requests': 256, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native']), enable_flashinfer_autotune=True, enable_flashinfer_mm_encoder_autotune=False, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', step5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)
+(EngineCore pid=3834808) INFO 12-19 03:11:57 [parallel_state.py:1981] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_615078a7c6e349d5bb5d73a9ad52f57f backend=nccl
+(EngineCore pid=3834808) INFO 12-19 03:11:57 [parallel_state.py:2461] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=3834808) WARNING 12-19 03:11:57 [flashinfer.py:151] FlashInfer's precompiled kernels are missing or do not match flashinfer-python 0.7.6.post1 (flashinfer-cubin not installed, flashinfer-jit-cache not installed). FlashInfer then downloads and compiles kernels at startup, which can take several minutes, or fails to import mismatched ones. Run `vllm download-kernels` in this Python environment to install them.
+(EngineCore pid=3834808) INFO 12-19 03:11:58 [cuda.py:240] NVIDIA Confidential Computing not detected via NVML
+(EngineCore pid=3834808) INFO 12-19 03:11:58 [model_runner.py:421] Loading model from scratch...
+(EngineCore pid=3834808) INFO 12-19 03:11:58 [base.py:189] Using Transformers modeling backend.
+(EngineCore pid=3834808) INFO 12-19 03:11:58 [base.py:789] Fused: q_proj + k_proj + v_proj (self_attn: Qwen2Attention) -> qkv_proj (QKVParallelLinear)
+(EngineCore pid=3834808) INFO 12-19 03:11:58 [base.py:789] Found: self_attn (Qwen2Attention) -> attention interface
+(EngineCore pid=3834808) INFO 12-19 03:11:58 [base.py:789] Fused: gate_proj + up_proj (mlp: Qwen2MLP) -> gate_up_proj (MergedColumnParallelLinear)
+(EngineCore pid=3834808) INFO 12-19 03:11:58 [base.py:789] Fused: input_layernorm (Qwen2RMSNorm) -> RMSNorm (CustomOp)
+(EngineCore pid=3834808) INFO 12-19 03:11:58 [base.py:789] Fused: post_attention_layernorm (Qwen2RMSNorm) -> RMSNorm (CustomOp)
+(EngineCore pid=3834808) INFO 12-19 03:11:58 [base.py:789] Fused: norm (Qwen2RMSNorm) -> RMSNorm (CustomOp)
+(EngineCore pid=3834808) INFO 12-19 03:11:58 [flash_attn.py:1201] Using FlashAttention version 2
+(EngineCore pid=3834808) INFO 12-19 03:11:58 [base_loader.py:149] Initializing model took 0.832093 seconds
+(EngineCore pid=3834808) INFO 12-19 03:11:59 [weight_utils.py:1090] Filesystem type for checkpoints: EXT4. Checkpoint size: 14.19 GiB. Available RAM: 116.64 GiB.
+(EngineCore pid=3834808) INFO 12-19 03:11:59 [weight_utils.py:1113] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(EngineCore pid=3834808) INFO 12-19 03:12:07 [default_loader.py:572] Loading weights took 8.14 seconds
+(EngineCore pid=3834808) INFO 12-19 03:12:07 [utils.py:415] Backends selected for TransformersForCausalLM (Qwen/Qwen2.5-Coder-7B-Instruct):
+(EngineCore pid=3834808) INFO 12-19 03:12:07 [utils.py:415]   layer     | count | backend                  | modules
+(EngineCore pid=3834808) INFO 12-19 03:12:07 [utils.py:415]   attention |    28 | FLASH_ATTN               | model.layers.[0-27].self_attn.attn
+(EngineCore pid=3834808) INFO 12-19 03:12:07 [utils.py:415]   linear    |   114 | unquantized [w=bfloat16] | model.embed_tokens, model.layers.[0-27].self_attn.{o_proj,qkv_proj}, model.layers.[0-27].mlp.{down_proj,gate_up_proj}, lm_head
+(EngineCore pid=3834808) INFO 12-19 03:12:07 [model_runner.py:461] Model loading took 14.28 GiB memory and 9.863283 seconds
+(EngineCore pid=3834808) INFO 12-19 03:12:08 [topk_topp_sampler.py:119] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=3834808) INFO 12-19 03:12:08 [torch_utils.py:302] Reducing Torch threads from 8 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=3834808) INFO 12-19 03:12:08 [utils.py:428] Using LBNHC KV cache layout.
+(EngineCore pid=3834808) INFO 12-19 03:12:08 [monitor.py:40] [backbone] Starting torch.compile
+(EngineCore pid=3834808) INFO 12-19 03:12:13 [backends.py:1065] [backbone] Using cache directory: /home/qvo/.cache/vllm/torch_compile_cache/f359b6c671/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=3834808) INFO 12-19 03:12:13 [backends.py:1122] [backbone] Dynamo bytecode transform time: 5.32 s
+In file included from /home/qvo/Fall2026/AI4SE/project/envs/.uv-python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /scratch/qvo/fixi/venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c:9:
+/home/qvo/Fall2026/AI4SE/project/envs/.uv-python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /scratch/qvo/fixi/venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /scratch/qvo/fixi/venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c:1:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+(EngineCore pid=3834808) INFO 12-19 03:12:20 [backends.py:378] [backbone] Compiling a graph for compile range (1, 8192) takes 6.36 s
+(EngineCore pid=3834808) INFO 12-19 03:12:20 [monitor.py:62] [backbone] torch.compile and initial profiling/warmup run together took 12.24 s in total
+(EngineCore pid=3834808) INFO 12-19 03:12:23 [gpu_worker.py:866] Available KV cache memory: 10.33 GiB
+(EngineCore pid=3834808) INFO 12-19 03:12:23 [kernel_warmup.py:298] JIT kernel warmup starting.
+(EngineCore pid=3834808) INFO 12-19 03:12:23 [kernel_warmup.py:308] JIT kernel warmup finished in 0.00s.
+(EngineCore pid=3834808) INFO 12-19 03:12:23 [kernel_warmup.py:656] Skipping FlashInfer autotuning for ops ('trtllm_batch_decode_mla',)
+(EngineCore pid=3834808) INFO 12-19 03:12:23 [kernel_warmup.py:669] Using FlashInfer managed autotune cache (root=flashinfer default). Pass --disable-flashinfer-autotune to skip autotuning.
+2026-12-19 03:12:23,396 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-19 03:12:23,516 - INFO - autotune_cache.py:616 - flashinfer.jit: [Autotuner]: Managed autotune cache attached for this process: ManagedAutotuneCache(env_dir='/home/qvo/.cache/flashinfer/autotune/v2/92a1e125edc69618', hits=0, misses=0)
+(EngineCore pid=3834808) INFO 12-19 03:12:23 [kernel_warmup.py:554] Running FlashInfer autotune with 8192 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096, 8192).
+2026-12-19 03:12:23,712 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(EngineCore pid=3834808) INFO 12-19 03:12:30 [model_runner.py:1247] Graph capturing finished in 4 secs, took 0.35 GiB
+(EngineCore pid=3834808) INFO 12-19 03:12:30 [gpu_worker.py:1237] Free memory on device (46.42/47.24 GiB) on startup. Desired GPU memory utilization is (0.55, 25.98 GiB). Actual usage is 14.52 GiB for consumed memory (weights + non-torch), 1.12 GiB for peak activation, and 0.35 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=10561375745` (9.84 GiB) to fit into requested memory, or `--kv-cache-memory=32510725632` (30.28 GiB) to fully utilize gpu memory. Current kv cache memory in use is 10.33 GiB.
+(EngineCore pid=3834808) INFO 12-19 03:12:33 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=3834808) INFO 12-19 03:12:34 [extensible_kv_cache.py:710] Memory after warmup: 31.43 GiB free, 0.05 GiB committed to the KV cache, 1.12 GiB kept for transient activations (1.12 GiB allocated at peak, 1.12 GiB of torch reservation growth); 2896 KV cache blocks (9.9 GiB) fit within the requested 25.98 GiB. Torch may reserve up to 35.77 GiB.
+(EngineCore pid=3834808) INFO 12-19 03:12:34 [kv_cache_utils.py:1218] GPU KV cache size: 185,344 tokens, Maximum concurrency for 8,192 tokens per request: 22.62x
+(EngineCore pid=3834808) INFO 12-19 03:12:34 [extensible_kv_cache.py:546] Extended KV cache to 2896 blocks (9.90 GiB).
+(EngineCore pid=3834808) INFO 12-19 03:12:34 [core.py:445] init engine (profile, create kv cache, warmup model) took 26.21 s (compilation: 12.24 s)
+(EngineCore pid=3834808) INFO 12-19 03:12:34 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(MainProcess pid=3834653) INFO 12-19 03:12:35 [hf.py:762] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+done 512/4181
+done 1024/4181
+done 1536/4181
+done 2048/4181
+done 2560/4181
+done 3072/4181
+done 3584/4181
+done 4096/4181
+done 4181/4181
+(MainProcess pid=3834653) INFO 12-19 03:19:03 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=3834808) INFO 12-19 03:19:03 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=3834808) INFO 12-19 03:19:03 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=3834808) INFO 12-19 03:19:03 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=3834808) INFO 12-19 03:19:03 [core.py:1797] [shutdown] EngineCore: exiting busy loop
+== s9 reader unsloth/Llama-3.1-8B-Instruct llama8b (Sat Dec 19 03:19:09 AM EST 2026)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+unsloth/Llama-3.1-8B-Instruct: 4181 prompts, 1995 distinct
+(MainProcess pid=3840505) INFO 12-19 03:19:17 [startup.py:96] non-default args: {'dtype': 'bfloat16', 'max_model_len': 8192, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.55, 'disable_log_stats': True, 'renderer_num_workers': 1, 'model': 'unsloth/Llama-3.1-8B-Instruct'}
+(MainProcess pid=3840505) INFO 12-19 03:19:17 [model.py:788] Resolved architecture: LlamaForCausalLM
+(MainProcess pid=3840505) INFO 12-19 03:19:17 [model.py:2434] Using max model len 8192
+(MainProcess pid=3840505) INFO 12-19 03:19:17 [scheduler.py:394] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(MainProcess pid=3840505) INFO 12-19 03:19:17 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(MainProcess pid=3840505) INFO 12-19 03:19:18 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+(EngineCore pid=3840628) INFO 12-19 03:19:19 [core.py:156] Initializing a V1 LLM engine (v0.35.0) with config: model='unsloth/Llama-3.1-8B-Instruct', speculative_config=None, tokenizer='unsloth/Llama-3.1-8B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=unsloth/Llama-3.1-8B-Instruct, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::qwen_gdn_attention_core_fused_norm_rocm', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::nemotron_shortcut_gdp', 'vllm::nemotron_shortcut_sdsa_indexer', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'max_prefill_cudagraph_capture_tokens': 512, 'decode_cudagraph_capture_request_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256], 'max_decode_cudagraph_capture_requests': 256, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native']), enable_flashinfer_autotune=True, enable_flashinfer_mm_encoder_autotune=False, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', step5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)
+(EngineCore pid=3840628) INFO 12-19 03:19:19 [parallel_state.py:1981] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_e0acabb9f08b424aacc5f15206e331a7 backend=nccl
+(EngineCore pid=3840628) INFO 12-19 03:19:19 [parallel_state.py:2461] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=3840628) WARNING 12-19 03:19:19 [flashinfer.py:151] FlashInfer's precompiled kernels are missing or do not match flashinfer-python 0.7.6.post1 (flashinfer-cubin not installed, flashinfer-jit-cache not installed). FlashInfer then downloads and compiles kernels at startup, which can take several minutes, or fails to import mismatched ones. Run `vllm download-kernels` in this Python environment to install them.
+(EngineCore pid=3840628) INFO 12-19 03:19:19 [cuda.py:240] NVIDIA Confidential Computing not detected via NVML
+(EngineCore pid=3840628) INFO 12-19 03:19:19 [model_runner.py:421] Loading model from scratch...
+(EngineCore pid=3840628) INFO 12-19 03:19:19 [base.py:189] Using Transformers modeling backend.
+(EngineCore pid=3840628) INFO 12-19 03:19:20 [base.py:789] Fused: q_proj + k_proj + v_proj (self_attn: LlamaAttention) -> qkv_proj (QKVParallelLinear)
+(EngineCore pid=3840628) INFO 12-19 03:19:20 [base.py:789] Found: self_attn (LlamaAttention) -> attention interface
+(EngineCore pid=3840628) INFO 12-19 03:19:20 [base.py:789] Fused: gate_proj + up_proj (mlp: LlamaMLP) -> gate_up_proj (MergedColumnParallelLinear)
+(EngineCore pid=3840628) INFO 12-19 03:19:20 [base.py:789] Fused: input_layernorm (LlamaRMSNorm) -> RMSNorm (CustomOp)
+(EngineCore pid=3840628) INFO 12-19 03:19:20 [base.py:789] Fused: post_attention_layernorm (LlamaRMSNorm) -> RMSNorm (CustomOp)
+(EngineCore pid=3840628) INFO 12-19 03:19:20 [base.py:789] Fused: norm (LlamaRMSNorm) -> RMSNorm (CustomOp)
+(EngineCore pid=3840628) INFO 12-19 03:19:20 [flash_attn.py:1201] Using FlashAttention version 2
+(EngineCore pid=3840628) INFO 12-19 03:19:20 [base_loader.py:149] Initializing model took 0.899062 seconds
+(EngineCore pid=3840628) INFO 12-19 03:19:35 [weight_utils.py:505] Time spent downloading weights for unsloth/Llama-3.1-8B-Instruct: 15.073828 seconds
+(EngineCore pid=3840628) INFO 12-19 03:19:35 [weight_utils.py:1090] Filesystem type for checkpoints: EXT4. Checkpoint size: 14.96 GiB. Available RAM: 116.32 GiB.
+(EngineCore pid=3840628) INFO 12-19 03:19:35 [weight_utils.py:1113] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(EngineCore pid=3840628) INFO 12-19 03:19:37 [default_loader.py:572] Loading weights took 2.08 seconds
+(EngineCore pid=3840628) INFO 12-19 03:19:38 [utils.py:415] Backends selected for TransformersForCausalLM (unsloth/Llama-3.1-8B-Instruct):
+(EngineCore pid=3840628) INFO 12-19 03:19:38 [utils.py:415]   layer     | count | backend                  | modules
+(EngineCore pid=3840628) INFO 12-19 03:19:38 [utils.py:415]   attention |    32 | FLASH_ATTN               | model.layers.[0-31].self_attn.attn
+(EngineCore pid=3840628) INFO 12-19 03:19:38 [utils.py:415]   linear    |   130 | unquantized [w=bfloat16] | model.embed_tokens, model.layers.[0-31].self_attn.{o_proj,qkv_proj}, model.layers.[0-31].mlp.{down_proj,gate_up_proj}, lm_head
+(EngineCore pid=3840628) INFO 12-19 03:19:38 [model_runner.py:461] Model loading took 14.96 GiB memory and 18.288030 seconds
+(EngineCore pid=3840628) INFO 12-19 03:19:38 [topk_topp_sampler.py:119] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=3840628) INFO 12-19 03:19:38 [torch_utils.py:302] Reducing Torch threads from 8 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=3840628) INFO 12-19 03:19:38 [utils.py:428] Using LBNHC KV cache layout.
+(EngineCore pid=3840628) INFO 12-19 03:19:38 [monitor.py:40] [backbone] Starting torch.compile
+(EngineCore pid=3840628) INFO 12-19 03:19:43 [backends.py:1065] [backbone] Using cache directory: /home/qvo/.cache/vllm/torch_compile_cache/e9e7a4fee7/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=3840628) INFO 12-19 03:19:43 [backends.py:1122] [backbone] Dynamo bytecode transform time: 5.30 s
+In file included from /home/qvo/Fall2026/AI4SE/project/envs/.uv-python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /scratch/qvo/fixi/venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c:9:
+/home/qvo/Fall2026/AI4SE/project/envs/.uv-python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /scratch/qvo/fixi/venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /scratch/qvo/fixi/venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c:1:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+(EngineCore pid=3840628) INFO 12-19 03:19:50 [backends.py:378] [backbone] Compiling a graph for compile range (1, 8192) takes 6.68 s
+(EngineCore pid=3840628) INFO 12-19 03:19:50 [monitor.py:62] [backbone] torch.compile and initial profiling/warmup run together took 12.65 s in total
+(EngineCore pid=3840628) INFO 12-19 03:19:53 [gpu_worker.py:866] Available KV cache memory: 9.7 GiB
+(EngineCore pid=3840628) INFO 12-19 03:19:53 [kernel_warmup.py:298] JIT kernel warmup starting.
+(EngineCore pid=3840628) INFO 12-19 03:19:53 [kernel_warmup.py:308] JIT kernel warmup finished in 0.00s.
+(EngineCore pid=3840628) INFO 12-19 03:19:53 [kernel_warmup.py:656] Skipping FlashInfer autotuning for ops ('trtllm_batch_decode_mla',)
+(EngineCore pid=3840628) INFO 12-19 03:19:53 [kernel_warmup.py:669] Using FlashInfer managed autotune cache (root=flashinfer default). Pass --disable-flashinfer-autotune to skip autotuning.
+2026-12-19 03:19:53,795 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-19 03:19:53,873 - INFO - autotune_cache.py:616 - flashinfer.jit: [Autotuner]: Managed autotune cache attached for this process: ManagedAutotuneCache(env_dir='/home/qvo/.cache/flashinfer/autotune/v2/92a1e125edc69618', hits=0, misses=0)
+(EngineCore pid=3840628) INFO 12-19 03:19:54 [kernel_warmup.py:554] Running FlashInfer autotune with 8192 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096, 8192).
+2026-12-19 03:19:54,080 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(EngineCore pid=3840628) INFO 12-19 03:20:00 [model_runner.py:1247] Graph capturing finished in 4 secs, took 0.36 GiB
+(EngineCore pid=3840628) INFO 12-19 03:20:00 [gpu_worker.py:1237] Free memory on device (46.42/47.24 GiB) on startup. Desired GPU memory utilization is (0.55, 25.98 GiB). Actual usage is 15.18 GiB for consumed memory (weights + non-torch), 1.1 GiB for peak activation, and 0.36 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=9875606017` (9.2 GiB) to fit into requested memory, or `--kv-cache-memory=31824955904` (29.64 GiB) to fully utilize gpu memory. Current kv cache memory in use is 9.7 GiB.
+(EngineCore pid=3840628) INFO 12-19 03:20:03 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=3840628) INFO 12-19 03:20:04 [extensible_kv_cache.py:710] Memory after warmup: 30.77 GiB free, 0.06 GiB committed to the KV cache, 1.1 GiB kept for transient activations (1.1 GiB allocated at peak, 0.96 GiB of torch reservation growth); 1184 KV cache blocks (9.25 GiB) fit within the requested 25.98 GiB. Torch may reserve up to 36.39 GiB.
+(EngineCore pid=3840628) INFO 12-19 03:20:04 [kv_cache_utils.py:1218] GPU KV cache size: 75,776 tokens, Maximum concurrency for 8,192 tokens per request: 9.25x
+(EngineCore pid=3840628) INFO 12-19 03:20:04 [extensible_kv_cache.py:546] Extended KV cache to 1184 blocks (9.25 GiB).
+(EngineCore pid=3840628) INFO 12-19 03:20:04 [core.py:445] init engine (profile, create kv cache, warmup model) took 26.10 s (compilation: 12.65 s)
+(EngineCore pid=3840628) INFO 12-19 03:20:04 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(MainProcess pid=3840505) INFO 12-19 03:20:04 [hf.py:762] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+done 512/4181
+done 1024/4181
+done 1536/4181
+done 2048/4181
+done 2560/4181
+done 3072/4181
+done 3584/4181
+done 4096/4181
+done 4181/4181
+(MainProcess pid=3840505) INFO 12-19 03:27:34 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=3840628) INFO 12-19 03:27:34 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=3840628) INFO 12-19 03:27:34 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=3840628) INFO 12-19 03:27:34 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=3840628) INFO 12-19 03:27:34 [core.py:1797] [shutdown] EngineCore: exiting busy loop
+== s9 reader deepseek-ai/deepseek-coder-6.7b-instruct deepseek67b (Sat Dec 19 03:27:37 AM EST 2026)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+deepseek-ai/deepseek-coder-6.7b-instruct: 4181 prompts, 1995 distinct
+(MainProcess pid=3846935) INFO 12-19 03:27:45 [startup.py:96] non-default args: {'dtype': 'bfloat16', 'max_model_len': 8192, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.55, 'disable_log_stats': True, 'renderer_num_workers': 1, 'model': 'deepseek-ai/deepseek-coder-6.7b-instruct'}
+(MainProcess pid=3846935) INFO 12-19 03:27:45 [model.py:788] Resolved architecture: LlamaForCausalLM
+(MainProcess pid=3846935) INFO 12-19 03:27:45 [model.py:2434] Using max model len 8192
+(MainProcess pid=3846935) INFO 12-19 03:27:45 [scheduler.py:394] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(MainProcess pid=3846935) INFO 12-19 03:27:45 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(MainProcess pid=3846935) INFO 12-19 03:27:45 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+(EngineCore pid=3847024) INFO 12-19 03:27:45 [core.py:156] Initializing a V1 LLM engine (v0.35.0) with config: model='deepseek-ai/deepseek-coder-6.7b-instruct', speculative_config=None, tokenizer='deepseek-ai/deepseek-coder-6.7b-instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=deepseek-ai/deepseek-coder-6.7b-instruct, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::qwen_gdn_attention_core_fused_norm_rocm', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::nemotron_shortcut_gdp', 'vllm::nemotron_shortcut_sdsa_indexer', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'max_prefill_cudagraph_capture_tokens': 512, 'decode_cudagraph_capture_request_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256], 'max_decode_cudagraph_capture_requests': 256, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native']), enable_flashinfer_autotune=True, enable_flashinfer_mm_encoder_autotune=False, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', step5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)
+(EngineCore pid=3847024) INFO 12-19 03:27:46 [parallel_state.py:1981] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_e526ff2f16c24d648c78448b5f624218 backend=nccl
+(EngineCore pid=3847024) INFO 12-19 03:27:46 [parallel_state.py:2461] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=3847024) WARNING 12-19 03:27:46 [flashinfer.py:151] FlashInfer's precompiled kernels are missing or do not match flashinfer-python 0.7.6.post1 (flashinfer-cubin not installed, flashinfer-jit-cache not installed). FlashInfer then downloads and compiles kernels at startup, which can take several minutes, or fails to import mismatched ones. Run `vllm download-kernels` in this Python environment to install them.
+(EngineCore pid=3847024) INFO 12-19 03:27:46 [cuda.py:240] NVIDIA Confidential Computing not detected via NVML
+(EngineCore pid=3847024) INFO 12-19 03:27:46 [model_runner.py:421] Loading model from scratch...
+(EngineCore pid=3847024) INFO 12-19 03:27:46 [base.py:189] Using Transformers modeling backend.
+(EngineCore pid=3847024) INFO 12-19 03:27:47 [base.py:789] Fused: q_proj + k_proj + v_proj (self_attn: LlamaAttention) -> qkv_proj (QKVParallelLinear)
+(EngineCore pid=3847024) INFO 12-19 03:27:47 [base.py:789] Found: self_attn (LlamaAttention) -> attention interface
+(EngineCore pid=3847024) INFO 12-19 03:27:47 [base.py:789] Fused: gate_proj + up_proj (mlp: LlamaMLP) -> gate_up_proj (MergedColumnParallelLinear)
+(EngineCore pid=3847024) INFO 12-19 03:27:47 [base.py:789] Fused: input_layernorm (LlamaRMSNorm) -> RMSNorm (CustomOp)
+(EngineCore pid=3847024) INFO 12-19 03:27:47 [base.py:789] Fused: post_attention_layernorm (LlamaRMSNorm) -> RMSNorm (CustomOp)
+(EngineCore pid=3847024) INFO 12-19 03:27:47 [base.py:789] Fused: norm (LlamaRMSNorm) -> RMSNorm (CustomOp)
+(EngineCore pid=3847024) INFO 12-19 03:27:47 [flash_attn.py:1201] Using FlashAttention version 2
+(EngineCore pid=3847024) INFO 12-19 03:27:47 [base_loader.py:149] Initializing model took 0.936286 seconds
+(EngineCore pid=3847024) INFO 12-19 03:27:47 [weight_utils.py:1090] Filesystem type for checkpoints: EXT4. Checkpoint size: 12.56 GiB. Available RAM: 116.39 GiB.
+(EngineCore pid=3847024) INFO 12-19 03:27:47 [weight_utils.py:1113] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(EngineCore pid=3847024) INFO 12-19 03:27:51 [default_loader.py:572] Loading weights took 3.93 seconds
+(EngineCore pid=3847024) INFO 12-19 03:27:51 [utils.py:415] Backends selected for TransformersForCausalLM (deepseek-ai/deepseek-coder-6.7b-instruct):
+(EngineCore pid=3847024) INFO 12-19 03:27:51 [utils.py:415]   layer     | count | backend                  | modules
+(EngineCore pid=3847024) INFO 12-19 03:27:51 [utils.py:415]   attention |    32 | FLASH_ATTN               | model.layers.[0-31].self_attn.attn
+(EngineCore pid=3847024) INFO 12-19 03:27:51 [utils.py:415]   linear    |   130 | unquantized [w=bfloat16] | model.embed_tokens, model.layers.[0-31].self_attn.{o_proj,qkv_proj}, model.layers.[0-31].mlp.{down_proj,gate_up_proj}, lm_head
+(EngineCore pid=3847024) INFO 12-19 03:27:51 [model_runner.py:461] Model loading took 12.56 GiB memory and 5.084692 seconds
+(EngineCore pid=3847024) INFO 12-19 03:27:51 [topk_topp_sampler.py:119] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=3847024) INFO 12-19 03:27:51 [torch_utils.py:302] Reducing Torch threads from 8 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=3847024) INFO 12-19 03:27:51 [utils.py:428] Using LBNHC KV cache layout.
+(EngineCore pid=3847024) INFO 12-19 03:27:51 [monitor.py:40] [backbone] Starting torch.compile
+(EngineCore pid=3847024) INFO 12-19 03:27:56 [backends.py:1065] [backbone] Using cache directory: /home/qvo/.cache/vllm/torch_compile_cache/2cbd86e7e4/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=3847024) INFO 12-19 03:27:56 [backends.py:1122] [backbone] Dynamo bytecode transform time: 4.93 s
+In file included from /home/qvo/Fall2026/AI4SE/project/envs/.uv-python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /scratch/qvo/fixi/venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c:9:
+/home/qvo/Fall2026/AI4SE/project/envs/.uv-python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /scratch/qvo/fixi/venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /scratch/qvo/fixi/venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c:1:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+(EngineCore pid=3847024) INFO 12-19 03:28:01 [backends.py:378] [backbone] Compiling a graph for compile range (1, 8192) takes 4.97 s
+(EngineCore pid=3847024) INFO 12-19 03:28:02 [monitor.py:62] [backbone] torch.compile and initial profiling/warmup run together took 10.38 s in total
+(EngineCore pid=3847024) INFO 12-19 03:28:04 [gpu_worker.py:866] Available KV cache memory: 12.62 GiB
+(EngineCore pid=3847024) INFO 12-19 03:28:04 [kernel_warmup.py:298] JIT kernel warmup starting.
+(EngineCore pid=3847024) INFO 12-19 03:28:04 [kernel_warmup.py:308] JIT kernel warmup finished in 0.00s.
+(EngineCore pid=3847024) INFO 12-19 03:28:05 [kernel_warmup.py:656] Skipping FlashInfer autotuning for ops ('trtllm_batch_decode_mla',)
+(EngineCore pid=3847024) INFO 12-19 03:28:05 [kernel_warmup.py:669] Using FlashInfer managed autotune cache (root=flashinfer default). Pass --disable-flashinfer-autotune to skip autotuning.
+2026-12-19 03:28:05,035 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-19 03:28:05,089 - INFO - autotune_cache.py:616 - flashinfer.jit: [Autotuner]: Managed autotune cache attached for this process: ManagedAutotuneCache(env_dir='/home/qvo/.cache/flashinfer/autotune/v2/92a1e125edc69618', hits=0, misses=0)
+(EngineCore pid=3847024) INFO 12-19 03:28:05 [kernel_warmup.py:554] Running FlashInfer autotune with 8192 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096, 8192).
+2026-12-19 03:28:05,233 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(EngineCore pid=3847024) INFO 12-19 03:28:11 [model_runner.py:1247] Graph capturing finished in 4 secs, took 0.35 GiB
+(EngineCore pid=3847024) INFO 12-19 03:28:11 [gpu_worker.py:1237] Free memory on device (46.42/47.24 GiB) on startup. Desired GPU memory utilization is (0.55, 25.98 GiB). Actual usage is 12.66 GiB for consumed memory (weights + non-torch), 0.69 GiB for peak activation, and 0.35 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=13019277825` (12.13 GiB) to fit into requested memory, or `--kv-cache-memory=34968627712` (32.57 GiB) to fully utilize gpu memory. Current kv cache memory in use is 12.62 GiB.
+(EngineCore pid=3847024) INFO 12-19 03:28:14 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=3847024) INFO 12-19 03:28:15 [extensible_kv_cache.py:710] Memory after warmup: 33.33 GiB free, 0.06 GiB committed to the KV cache, 0.96 GiB kept for transient activations (0.7 GiB allocated at peak, 0.96 GiB of torch reservation growth); 382 KV cache blocks (11.94 GiB) fit within the requested 25.98 GiB. Torch may reserve up to 33.71 GiB.
+(EngineCore pid=3847024) INFO 12-19 03:28:15 [kv_cache_utils.py:1218] GPU KV cache size: 24,448 tokens, Maximum concurrency for 8,192 tokens per request: 2.98x
+(EngineCore pid=3847024) INFO 12-19 03:28:15 [extensible_kv_cache.py:546] Extended KV cache to 382 blocks (11.94 GiB).
+(EngineCore pid=3847024) INFO 12-19 03:28:15 [core.py:445] init engine (profile, create kv cache, warmup model) took 23.43 s (compilation: 10.38 s)
+(EngineCore pid=3847024) INFO 12-19 03:28:15 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+[transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+(MainProcess pid=3846935) INFO 12-19 03:28:15 [hf.py:762] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+done 512/4181
+done 1024/4181
+done 1536/4181
+done 2048/4181
+done 2560/4181
+done 3072/4181
+done 3584/4181
+done 4096/4181
+done 4181/4181
+(MainProcess pid=3846935) INFO 12-19 03:38:29 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=3847024) INFO 12-19 03:38:29 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=3847024) INFO 12-19 03:38:29 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=3847024) INFO 12-19 03:38:29 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=3847024) INFO 12-19 03:38:29 [core.py:1797] [shutdown] EngineCore: exiting busy loop
+== s10 stats (Sat Dec 19 03:38:32 AM EST 2026)
+== s11 analysis (Sat Dec 19 03:38:34 AM EST 2026)
+== main run done: /scratch/qvo/fixi/cc/data_large/results.md, analysis.md (Sat Dec 19 03:38:38 AM EST 2026)
+== held-out s1 select (Sat Dec 19 03:38:38 AM EST 2026)
+train exists or not wanted, skipping
+val exists or not wanted, skipping
+test exists or not wanted, skipping
+== held-out s2 generate (Sat Dec 19 03:38:38 AM EST 2026)
+0 generations to do (1200 already done)
+== held-out s3 check (Sat Dec 19 03:38:46 AM EST 2026)
+0 variants to check
+reasons: Counter({'ok': 916, 'tests': 207, 'unchanged': 66, 'slow': 6, 'differential': 5})
+valid by style: {'combined': '223/300', 'control': '208/300', 'helper': '229/300', 'names': '256/300'}
+== held-out s4 LM-CC (Sat Dec 19 03:38:46 AM EST 2026)
+0 programs to score
+== held-out s7 rewrite with /scratch/qvo/fixi/cc/runs/large/fixi-sft/checkpoint-200 (Sat Dec 19 03:38:50 AM EST 2026)
+/scratch/qvo/fixi/cc/envs/fixi/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.1. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+test rewrites: {'fixi_sft': '117/300 valid', 'base': '60/300 valid'}
+== held-out s6b rewrite with the main run's DPO adapter (Sat Dec 19 03:52:06 AM EST 2026)
+/scratch/qvo/fixi/cc/envs/fixi/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.1. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+test rewrites: fixi_dpo 29/300 valid
+== held-out s8 versions (Sat Dec 19 03:56:08 AM EST 2026)
+/scratch/qvo/fixi/cc/envs/fixi/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.1. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+base_fixi    rewritten  60/300  mean LM-CC  32.29  mutants 839
+bon_high     rewritten 272/300  mean LM-CC  42.88  mutants 835
+bon_low      rewritten 294/300  mean LM-CC  29.30  mutants 825
+fixi_dpo     rewritten  29/300  mean LM-CC  31.91  mutants 839
+fixi_sft     rewritten 117/300  mean LM-CC  31.55  mutants 838
+m1_readable  rewritten  61/300  mean LM-CC  32.30  mutants 841
+m2_lmcc      rewritten  42/300  mean LM-CC  32.23  mutants 841
+orig         rewritten   0/300  mean LM-CC  32.62  mutants 842
+== s9 reader Qwen/Qwen2.5-Coder-7B-Instruct qwen7b (Sat Dec 19 04:34:10 AM EST 2026)
+Qwen/Qwen2.5-Coder-7B-Instruct: 18668 prompts, 8911 distinct
+(MainProcess pid=3971946) INFO 12-19 04:34:17 [startup.py:96] non-default args: {'dtype': 'bfloat16', 'max_model_len': 8192, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.55, 'disable_log_stats': True, 'renderer_num_workers': 1, 'model': 'Qwen/Qwen2.5-Coder-7B-Instruct'}
+(MainProcess pid=3971946) INFO 12-19 04:34:17 [model.py:788] Resolved architecture: Qwen2ForCausalLM
+(MainProcess pid=3971946) INFO 12-19 04:34:17 [model.py:2434] Using max model len 8192
+(MainProcess pid=3971946) INFO 12-19 04:34:17 [scheduler.py:394] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(MainProcess pid=3971946) INFO 12-19 04:34:17 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(MainProcess pid=3971946) INFO 12-19 04:34:19 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+(EngineCore pid=3972032) INFO 12-19 04:34:19 [core.py:156] Initializing a V1 LLM engine (v0.35.0) with config: model='Qwen/Qwen2.5-Coder-7B-Instruct', speculative_config=None, tokenizer='Qwen/Qwen2.5-Coder-7B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=Qwen/Qwen2.5-Coder-7B-Instruct, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::qwen_gdn_attention_core_fused_norm_rocm', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::nemotron_shortcut_gdp', 'vllm::nemotron_shortcut_sdsa_indexer', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'max_prefill_cudagraph_capture_tokens': 512, 'decode_cudagraph_capture_request_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256], 'max_decode_cudagraph_capture_requests': 256, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native']), enable_flashinfer_autotune=True, enable_flashinfer_mm_encoder_autotune=False, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', step5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)
+(EngineCore pid=3972032) INFO 12-19 04:34:19 [parallel_state.py:1981] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_67e9d9aaf0a84117b86063f5a3e4a7f3 backend=nccl
+(EngineCore pid=3972032) INFO 12-19 04:34:19 [parallel_state.py:2461] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=3972032) WARNING 12-19 04:34:19 [flashinfer.py:151] FlashInfer's precompiled kernels are missing or do not match flashinfer-python 0.7.6.post1 (flashinfer-cubin not installed, flashinfer-jit-cache not installed). FlashInfer then downloads and compiles kernels at startup, which can take several minutes, or fails to import mismatched ones. Run `vllm download-kernels` in this Python environment to install them.
+(EngineCore pid=3972032) INFO 12-19 04:34:20 [cuda.py:240] NVIDIA Confidential Computing not detected via NVML
+(EngineCore pid=3972032) INFO 12-19 04:34:20 [model_runner.py:421] Loading model from scratch...
+(EngineCore pid=3972032) INFO 12-19 04:34:20 [base.py:189] Using Transformers modeling backend.
+(EngineCore pid=3972032) INFO 12-19 04:34:20 [base.py:789] Fused: q_proj + k_proj + v_proj (self_attn: Qwen2Attention) -> qkv_proj (QKVParallelLinear)
+(EngineCore pid=3972032) INFO 12-19 04:34:20 [base.py:789] Found: self_attn (Qwen2Attention) -> attention interface
+(EngineCore pid=3972032) INFO 12-19 04:34:20 [base.py:789] Fused: gate_proj + up_proj (mlp: Qwen2MLP) -> gate_up_proj (MergedColumnParallelLinear)
+(EngineCore pid=3972032) INFO 12-19 04:34:20 [base.py:789] Fused: input_layernorm (Qwen2RMSNorm) -> RMSNorm (CustomOp)
+(EngineCore pid=3972032) INFO 12-19 04:34:20 [base.py:789] Fused: post_attention_layernorm (Qwen2RMSNorm) -> RMSNorm (CustomOp)
+(EngineCore pid=3972032) INFO 12-19 04:34:21 [base.py:789] Fused: norm (Qwen2RMSNorm) -> RMSNorm (CustomOp)
+(EngineCore pid=3972032) INFO 12-19 04:34:21 [flash_attn.py:1201] Using FlashAttention version 2
+(EngineCore pid=3972032) INFO 12-19 04:34:21 [base_loader.py:149] Initializing model took 0.926727 seconds
+(EngineCore pid=3972032) INFO 12-19 04:34:21 [weight_utils.py:1090] Filesystem type for checkpoints: EXT4. Checkpoint size: 14.19 GiB. Available RAM: 116.61 GiB.
+(EngineCore pid=3972032) INFO 12-19 04:34:21 [weight_utils.py:1113] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(EngineCore pid=3972032) INFO 12-19 04:34:27 [default_loader.py:572] Loading weights took 6.19 seconds
+(EngineCore pid=3972032) INFO 12-19 04:34:27 [utils.py:415] Backends selected for TransformersForCausalLM (Qwen/Qwen2.5-Coder-7B-Instruct):
+(EngineCore pid=3972032) INFO 12-19 04:34:27 [utils.py:415]   layer     | count | backend                  | modules
+(EngineCore pid=3972032) INFO 12-19 04:34:27 [utils.py:415]   attention |    28 | FLASH_ATTN               | model.layers.[0-27].self_attn.attn
+(EngineCore pid=3972032) INFO 12-19 04:34:27 [utils.py:415]   linear    |   114 | unquantized [w=bfloat16] | model.embed_tokens, model.layers.[0-27].self_attn.{o_proj,qkv_proj}, model.layers.[0-27].mlp.{down_proj,gate_up_proj}, lm_head
+(EngineCore pid=3972032) INFO 12-19 04:34:27 [model_runner.py:461] Model loading took 14.28 GiB memory and 7.344099 seconds
+(EngineCore pid=3972032) INFO 12-19 04:34:27 [topk_topp_sampler.py:119] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=3972032) INFO 12-19 04:34:27 [torch_utils.py:302] Reducing Torch threads from 8 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=3972032) INFO 12-19 04:34:27 [utils.py:428] Using LBNHC KV cache layout.
+(EngineCore pid=3972032) INFO 12-19 04:34:27 [monitor.py:40] [backbone] Starting torch.compile
+(EngineCore pid=3972032) INFO 12-19 04:34:32 [backends.py:1065] [backbone] Using cache directory: /home/qvo/.cache/vllm/torch_compile_cache/f359b6c671/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=3972032) INFO 12-19 04:34:32 [backends.py:1122] [backbone] Dynamo bytecode transform time: 4.85 s
+(EngineCore pid=3972032) INFO 12-19 04:34:32 [backends.py:378] [backbone] Compiling a graph for compile range (1, 8192) takes 0.29 s
+(EngineCore pid=3972032) INFO 12-19 04:34:33 [monitor.py:62] [backbone] torch.compile and initial profiling/warmup run together took 5.63 s in total
+(EngineCore pid=3972032) INFO 12-19 04:34:34 [gpu_worker.py:866] Available KV cache memory: 10.41 GiB
+(EngineCore pid=3972032) INFO 12-19 04:34:34 [kernel_warmup.py:298] JIT kernel warmup starting.
+(EngineCore pid=3972032) INFO 12-19 04:34:34 [kernel_warmup.py:308] JIT kernel warmup finished in 0.00s.
+(EngineCore pid=3972032) INFO 12-19 04:34:34 [kernel_warmup.py:656] Skipping FlashInfer autotuning for ops ('trtllm_batch_decode_mla',)
+(EngineCore pid=3972032) INFO 12-19 04:34:34 [kernel_warmup.py:669] Using FlashInfer managed autotune cache (root=flashinfer default). Pass --disable-flashinfer-autotune to skip autotuning.
+2026-12-19 04:34:34,248 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-19 04:34:34,320 - INFO - autotune_cache.py:616 - flashinfer.jit: [Autotuner]: Managed autotune cache attached for this process: ManagedAutotuneCache(env_dir='/home/qvo/.cache/flashinfer/autotune/v2/92a1e125edc69618', hits=0, misses=0)
+(EngineCore pid=3972032) INFO 12-19 04:34:34 [kernel_warmup.py:554] Running FlashInfer autotune with 8192 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096, 8192).
+2026-12-19 04:34:34,501 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(EngineCore pid=3972032) INFO 12-19 04:34:39 [model_runner.py:1247] Graph capturing finished in 4 secs, took 0.35 GiB
+(EngineCore pid=3972032) INFO 12-19 04:34:39 [gpu_worker.py:1237] Free memory on device (46.42/47.24 GiB) on startup. Desired GPU memory utilization is (0.55, 25.98 GiB). Actual usage is 14.52 GiB for consumed memory (weights + non-torch), 1.05 GiB for peak activation, and 0.35 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=10641107457` (9.91 GiB) to fit into requested memory, or `--kv-cache-memory=32590457344` (30.35 GiB) to fully utilize gpu memory. Current kv cache memory in use is 10.41 GiB.
+(EngineCore pid=3972032) INFO 12-19 04:34:40 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=3972032) INFO 12-19 04:34:40 [extensible_kv_cache.py:710] Memory after warmup: 31.43 GiB free, 0.05 GiB committed to the KV cache, 1.12 GiB kept for transient activations (1.05 GiB allocated at peak, 1.12 GiB of torch reservation growth); 2896 KV cache blocks (9.9 GiB) fit within the requested 25.98 GiB. Torch may reserve up to 35.77 GiB.
+(EngineCore pid=3972032) INFO 12-19 04:34:40 [kv_cache_utils.py:1218] GPU KV cache size: 185,344 tokens, Maximum concurrency for 8,192 tokens per request: 22.62x
+(EngineCore pid=3972032) INFO 12-19 04:34:40 [extensible_kv_cache.py:546] Extended KV cache to 2896 blocks (9.90 GiB).
+(EngineCore pid=3972032) INFO 12-19 04:34:40 [core.py:445] init engine (profile, create kv cache, warmup model) took 13.45 s (compilation: 5.63 s)
+(EngineCore pid=3972032) INFO 12-19 04:34:40 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(MainProcess pid=3971946) INFO 12-19 04:34:41 [hf.py:762] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+done 512/18668
+done 1024/18668
+done 1536/18668
+done 2048/18668
+done 2560/18668
+done 3072/18668
+done 3584/18668
+done 4096/18668
+done 4608/18668
+done 5120/18668
+done 5632/18668
+done 6144/18668
+done 6656/18668
+done 7168/18668
+done 7680/18668
+done 8192/18668
+done 8704/18668
+done 9216/18668
+done 9728/18668
+done 10240/18668
+done 10752/18668
+done 11264/18668
+done 11776/18668
+done 12288/18668
+done 12800/18668
+done 13312/18668
+done 13824/18668
+done 14336/18668
+done 14848/18668
+done 15360/18668
+done 15872/18668
+done 16384/18668
+done 16896/18668
+done 17408/18668
+done 17920/18668
+done 18432/18668
+done 18668/18668
+(MainProcess pid=3971946) INFO 12-19 05:02:38 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=3972032) INFO 12-19 05:02:38 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=3972032) INFO 12-19 05:02:38 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=3972032) INFO 12-19 05:02:38 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=3972032) INFO 12-19 05:02:38 [core.py:1797] [shutdown] EngineCore: exiting busy loop
+== s9 reader unsloth/Llama-3.1-8B-Instruct llama8b (Sat Dec 19 05:02:41 AM EST 2026)
+unsloth/Llama-3.1-8B-Instruct: 18668 prompts, 8911 distinct
+(MainProcess pid=4011163) INFO 12-19 05:02:48 [startup.py:96] non-default args: {'dtype': 'bfloat16', 'max_model_len': 8192, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.55, 'disable_log_stats': True, 'renderer_num_workers': 1, 'model': 'unsloth/Llama-3.1-8B-Instruct'}
+(MainProcess pid=4011163) INFO 12-19 05:02:48 [model.py:788] Resolved architecture: LlamaForCausalLM
+(MainProcess pid=4011163) INFO 12-19 05:02:48 [model.py:2434] Using max model len 8192
+(MainProcess pid=4011163) INFO 12-19 05:02:48 [scheduler.py:394] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(MainProcess pid=4011163) INFO 12-19 05:02:48 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(MainProcess pid=4011163) INFO 12-19 05:02:50 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+(EngineCore pid=4011261) INFO 12-19 05:02:50 [core.py:156] Initializing a V1 LLM engine (v0.35.0) with config: model='unsloth/Llama-3.1-8B-Instruct', speculative_config=None, tokenizer='unsloth/Llama-3.1-8B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=unsloth/Llama-3.1-8B-Instruct, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::qwen_gdn_attention_core_fused_norm_rocm', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::nemotron_shortcut_gdp', 'vllm::nemotron_shortcut_sdsa_indexer', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'max_prefill_cudagraph_capture_tokens': 512, 'decode_cudagraph_capture_request_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256], 'max_decode_cudagraph_capture_requests': 256, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native']), enable_flashinfer_autotune=True, enable_flashinfer_mm_encoder_autotune=False, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', step5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)
+(EngineCore pid=4011261) INFO 12-19 05:02:50 [parallel_state.py:1981] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_24c24d34362f483badd2195db5a77ea7 backend=nccl
+(EngineCore pid=4011261) INFO 12-19 05:02:50 [parallel_state.py:2461] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=4011261) WARNING 12-19 05:02:50 [flashinfer.py:151] FlashInfer's precompiled kernels are missing or do not match flashinfer-python 0.7.6.post1 (flashinfer-cubin not installed, flashinfer-jit-cache not installed). FlashInfer then downloads and compiles kernels at startup, which can take several minutes, or fails to import mismatched ones. Run `vllm download-kernels` in this Python environment to install them.
+(EngineCore pid=4011261) INFO 12-19 05:02:50 [cuda.py:240] NVIDIA Confidential Computing not detected via NVML
+(EngineCore pid=4011261) INFO 12-19 05:02:50 [model_runner.py:421] Loading model from scratch...
+(EngineCore pid=4011261) INFO 12-19 05:02:50 [base.py:189] Using Transformers modeling backend.
+(EngineCore pid=4011261) INFO 12-19 05:02:51 [base.py:789] Fused: q_proj + k_proj + v_proj (self_attn: LlamaAttention) -> qkv_proj (QKVParallelLinear)
+(EngineCore pid=4011261) INFO 12-19 05:02:51 [base.py:789] Found: self_attn (LlamaAttention) -> attention interface
+(EngineCore pid=4011261) INFO 12-19 05:02:51 [base.py:789] Fused: gate_proj + up_proj (mlp: LlamaMLP) -> gate_up_proj (MergedColumnParallelLinear)
+(EngineCore pid=4011261) INFO 12-19 05:02:51 [base.py:789] Fused: input_layernorm (LlamaRMSNorm) -> RMSNorm (CustomOp)
+(EngineCore pid=4011261) INFO 12-19 05:02:51 [base.py:789] Fused: post_attention_layernorm (LlamaRMSNorm) -> RMSNorm (CustomOp)
+(EngineCore pid=4011261) INFO 12-19 05:02:51 [base.py:789] Fused: norm (LlamaRMSNorm) -> RMSNorm (CustomOp)
+(EngineCore pid=4011261) INFO 12-19 05:02:51 [flash_attn.py:1201] Using FlashAttention version 2
+(EngineCore pid=4011261) INFO 12-19 05:02:51 [base_loader.py:149] Initializing model took 0.889064 seconds
+(EngineCore pid=4011261) INFO 12-19 05:02:51 [weight_utils.py:1090] Filesystem type for checkpoints: EXT4. Checkpoint size: 14.96 GiB. Available RAM: 116.10 GiB.
+(EngineCore pid=4011261) INFO 12-19 05:02:51 [weight_utils.py:1113] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(EngineCore pid=4011261) INFO 12-19 05:02:57 [default_loader.py:572] Loading weights took 5.55 seconds
+(EngineCore pid=4011261) INFO 12-19 05:02:57 [utils.py:415] Backends selected for TransformersForCausalLM (unsloth/Llama-3.1-8B-Instruct):
+(EngineCore pid=4011261) INFO 12-19 05:02:57 [utils.py:415]   layer     | count | backend                  | modules
+(EngineCore pid=4011261) INFO 12-19 05:02:57 [utils.py:415]   attention |    32 | FLASH_ATTN               | model.layers.[0-31].self_attn.attn
+(EngineCore pid=4011261) INFO 12-19 05:02:57 [utils.py:415]   linear    |   130 | unquantized [w=bfloat16] | model.embed_tokens, model.layers.[0-31].self_attn.{o_proj,qkv_proj}, model.layers.[0-31].mlp.{down_proj,gate_up_proj}, lm_head
+(EngineCore pid=4011261) INFO 12-19 05:02:57 [model_runner.py:461] Model loading took 14.96 GiB memory and 6.667886 seconds
+(EngineCore pid=4011261) INFO 12-19 05:02:57 [topk_topp_sampler.py:119] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=4011261) INFO 12-19 05:02:57 [torch_utils.py:302] Reducing Torch threads from 8 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=4011261) INFO 12-19 05:02:57 [utils.py:428] Using LBNHC KV cache layout.
+(EngineCore pid=4011261) INFO 12-19 05:02:57 [monitor.py:40] [backbone] Starting torch.compile
+(EngineCore pid=4011261) INFO 12-19 05:03:02 [backends.py:1065] [backbone] Using cache directory: /home/qvo/.cache/vllm/torch_compile_cache/e9e7a4fee7/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=4011261) INFO 12-19 05:03:02 [backends.py:1122] [backbone] Dynamo bytecode transform time: 4.80 s
+(EngineCore pid=4011261) INFO 12-19 05:03:02 [backends.py:378] [backbone] Compiling a graph for compile range (1, 8192) takes 0.30 s
+(EngineCore pid=4011261) INFO 12-19 05:03:03 [monitor.py:62] [backbone] torch.compile and initial profiling/warmup run together took 5.54 s in total
+(EngineCore pid=4011261) INFO 12-19 05:03:04 [gpu_worker.py:866] Available KV cache memory: 9.96 GiB
+(EngineCore pid=4011261) INFO 12-19 05:03:04 [kernel_warmup.py:298] JIT kernel warmup starting.
+(EngineCore pid=4011261) INFO 12-19 05:03:04 [kernel_warmup.py:308] JIT kernel warmup finished in 0.00s.
+(EngineCore pid=4011261) INFO 12-19 05:03:04 [kernel_warmup.py:656] Skipping FlashInfer autotuning for ops ('trtllm_batch_decode_mla',)
+(EngineCore pid=4011261) INFO 12-19 05:03:04 [kernel_warmup.py:669] Using FlashInfer managed autotune cache (root=flashinfer default). Pass --disable-flashinfer-autotune to skip autotuning.
+2026-12-19 05:03:04,204 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-19 05:03:04,263 - INFO - autotune_cache.py:616 - flashinfer.jit: [Autotuner]: Managed autotune cache attached for this process: ManagedAutotuneCache(env_dir='/home/qvo/.cache/flashinfer/autotune/v2/92a1e125edc69618', hits=0, misses=0)
+(EngineCore pid=4011261) INFO 12-19 05:03:04 [kernel_warmup.py:554] Running FlashInfer autotune with 8192 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096, 8192).
+2026-12-19 05:03:04,404 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(EngineCore pid=4011261) INFO 12-19 05:03:10 [model_runner.py:1247] Graph capturing finished in 4 secs, took 0.36 GiB
+(EngineCore pid=4011261) INFO 12-19 05:03:10 [gpu_worker.py:1237] Free memory on device (46.42/47.24 GiB) on startup. Desired GPU memory utilization is (0.55, 25.98 GiB). Actual usage is 15.17 GiB for consumed memory (weights + non-torch), 0.85 GiB for peak activation, and 0.36 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=10152471041` (9.46 GiB) to fit into requested memory, or `--kv-cache-memory=32101820928` (29.9 GiB) to fully utilize gpu memory. Current kv cache memory in use is 9.96 GiB.
+(EngineCore pid=4011261) INFO 12-19 05:03:10 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=4011261) INFO 12-19 05:03:11 [extensible_kv_cache.py:710] Memory after warmup: 30.77 GiB free, 0.06 GiB committed to the KV cache, 0.96 GiB kept for transient activations (0.85 GiB allocated at peak, 0.96 GiB of torch reservation growth); 1200 KV cache blocks (9.38 GiB) fit within the requested 25.98 GiB. Torch may reserve up to 36.27 GiB.
+(EngineCore pid=4011261) INFO 12-19 05:03:11 [kv_cache_utils.py:1218] GPU KV cache size: 76,800 tokens, Maximum concurrency for 8,192 tokens per request: 9.38x
+(EngineCore pid=4011261) INFO 12-19 05:03:11 [extensible_kv_cache.py:546] Extended KV cache to 1200 blocks (9.38 GiB).
+(EngineCore pid=4011261) INFO 12-19 05:03:11 [core.py:445] init engine (profile, create kv cache, warmup model) took 13.56 s (compilation: 5.54 s)
+(EngineCore pid=4011261) INFO 12-19 05:03:11 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(MainProcess pid=4011163) INFO 12-19 05:03:11 [hf.py:762] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+done 512/18668
+done 1024/18668
+done 1536/18668
+done 2048/18668
+done 2560/18668
+done 3072/18668
+done 3584/18668
+done 4096/18668
+done 4608/18668
+done 5120/18668
+done 5632/18668
+done 6144/18668
+done 6656/18668
+done 7168/18668
+done 7680/18668
+done 8192/18668
+done 8704/18668
+done 9216/18668
+done 9728/18668
+done 10240/18668
+done 10752/18668
+done 11264/18668
+done 11776/18668
+done 12288/18668
+done 12800/18668
+done 13312/18668
+done 13824/18668
+done 14336/18668
+done 14848/18668
+done 15360/18668
+done 15872/18668
+done 16384/18668
+done 16896/18668
+done 17408/18668
+done 17920/18668
+done 18432/18668
+done 18668/18668
+(MainProcess pid=4011163) INFO 12-19 05:36:07 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=4011261) INFO 12-19 05:36:07 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=4011261) INFO 12-19 05:36:07 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=4011261) INFO 12-19 05:36:07 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=4011261) INFO 12-19 05:36:07 [core.py:1797] [shutdown] EngineCore: exiting busy loop
+== s9 reader deepseek-ai/deepseek-coder-6.7b-instruct deepseek67b (Sat Dec 19 05:36:10 AM EST 2026)
+deepseek-ai/deepseek-coder-6.7b-instruct: 18668 prompts, 8911 distinct
+(MainProcess pid=4047092) INFO 12-19 05:36:18 [startup.py:96] non-default args: {'dtype': 'bfloat16', 'max_model_len': 8192, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.55, 'disable_log_stats': True, 'renderer_num_workers': 1, 'model': 'deepseek-ai/deepseek-coder-6.7b-instruct'}
+(MainProcess pid=4047092) INFO 12-19 05:36:18 [model.py:788] Resolved architecture: LlamaForCausalLM
+(MainProcess pid=4047092) INFO 12-19 05:36:18 [model.py:2434] Using max model len 8192
+(MainProcess pid=4047092) INFO 12-19 05:36:18 [scheduler.py:394] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(MainProcess pid=4047092) INFO 12-19 05:36:18 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(MainProcess pid=4047092) INFO 12-19 05:36:18 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+(EngineCore pid=4047184) INFO 12-19 05:36:18 [core.py:156] Initializing a V1 LLM engine (v0.35.0) with config: model='deepseek-ai/deepseek-coder-6.7b-instruct', speculative_config=None, tokenizer='deepseek-ai/deepseek-coder-6.7b-instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=deepseek-ai/deepseek-coder-6.7b-instruct, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::qwen_gdn_attention_core_fused_norm_rocm', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::nemotron_shortcut_gdp', 'vllm::nemotron_shortcut_sdsa_indexer', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'max_prefill_cudagraph_capture_tokens': 512, 'decode_cudagraph_capture_request_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256], 'max_decode_cudagraph_capture_requests': 256, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native']), enable_flashinfer_autotune=True, enable_flashinfer_mm_encoder_autotune=False, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', step5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)
+(EngineCore pid=4047184) INFO 12-19 05:36:18 [parallel_state.py:1981] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_fa6fef5100c54e19be38c2ef4718a7a5 backend=nccl
+(EngineCore pid=4047184) INFO 12-19 05:36:18 [parallel_state.py:2461] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=4047184) WARNING 12-19 05:36:18 [flashinfer.py:151] FlashInfer's precompiled kernels are missing or do not match flashinfer-python 0.7.6.post1 (flashinfer-cubin not installed, flashinfer-jit-cache not installed). FlashInfer then downloads and compiles kernels at startup, which can take several minutes, or fails to import mismatched ones. Run `vllm download-kernels` in this Python environment to install them.
+(EngineCore pid=4047184) INFO 12-19 05:36:19 [cuda.py:240] NVIDIA Confidential Computing not detected via NVML
+(EngineCore pid=4047184) INFO 12-19 05:36:19 [model_runner.py:421] Loading model from scratch...
+(EngineCore pid=4047184) INFO 12-19 05:36:19 [base.py:189] Using Transformers modeling backend.
+(EngineCore pid=4047184) INFO 12-19 05:36:20 [base.py:789] Fused: q_proj + k_proj + v_proj (self_attn: LlamaAttention) -> qkv_proj (QKVParallelLinear)
+(EngineCore pid=4047184) INFO 12-19 05:36:20 [base.py:789] Found: self_attn (LlamaAttention) -> attention interface
+(EngineCore pid=4047184) INFO 12-19 05:36:20 [base.py:789] Fused: gate_proj + up_proj (mlp: LlamaMLP) -> gate_up_proj (MergedColumnParallelLinear)
+(EngineCore pid=4047184) INFO 12-19 05:36:20 [base.py:789] Fused: input_layernorm (LlamaRMSNorm) -> RMSNorm (CustomOp)
+(EngineCore pid=4047184) INFO 12-19 05:36:20 [base.py:789] Fused: post_attention_layernorm (LlamaRMSNorm) -> RMSNorm (CustomOp)
+(EngineCore pid=4047184) INFO 12-19 05:36:20 [base.py:789] Fused: norm (LlamaRMSNorm) -> RMSNorm (CustomOp)
+(EngineCore pid=4047184) INFO 12-19 05:36:20 [flash_attn.py:1201] Using FlashAttention version 2
+(EngineCore pid=4047184) INFO 12-19 05:36:20 [base_loader.py:149] Initializing model took 0.823905 seconds
+(EngineCore pid=4047184) INFO 12-19 05:36:20 [weight_utils.py:1090] Filesystem type for checkpoints: EXT4. Checkpoint size: 12.56 GiB. Available RAM: 116.91 GiB.
+(EngineCore pid=4047184) INFO 12-19 05:36:20 [weight_utils.py:1113] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(EngineCore pid=4047184) INFO 12-19 05:36:24 [default_loader.py:572] Loading weights took 4.25 seconds
+(EngineCore pid=4047184) INFO 12-19 05:36:24 [utils.py:415] Backends selected for TransformersForCausalLM (deepseek-ai/deepseek-coder-6.7b-instruct):
+(EngineCore pid=4047184) INFO 12-19 05:36:24 [utils.py:415]   layer     | count | backend                  | modules
+(EngineCore pid=4047184) INFO 12-19 05:36:24 [utils.py:415]   attention |    32 | FLASH_ATTN               | model.layers.[0-31].self_attn.attn
+(EngineCore pid=4047184) INFO 12-19 05:36:24 [utils.py:415]   linear    |   130 | unquantized [w=bfloat16] | model.embed_tokens, model.layers.[0-31].self_attn.{o_proj,qkv_proj}, model.layers.[0-31].mlp.{down_proj,gate_up_proj}, lm_head
+(EngineCore pid=4047184) INFO 12-19 05:36:24 [model_runner.py:461] Model loading took 12.56 GiB memory and 5.298802 seconds
+(EngineCore pid=4047184) INFO 12-19 05:36:24 [topk_topp_sampler.py:119] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=4047184) INFO 12-19 05:36:24 [torch_utils.py:302] Reducing Torch threads from 8 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=4047184) INFO 12-19 05:36:24 [utils.py:428] Using LBNHC KV cache layout.
+(EngineCore pid=4047184) INFO 12-19 05:36:24 [monitor.py:40] [backbone] Starting torch.compile
+(EngineCore pid=4047184) INFO 12-19 05:36:30 [backends.py:1065] [backbone] Using cache directory: /home/qvo/.cache/vllm/torch_compile_cache/2cbd86e7e4/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=4047184) INFO 12-19 05:36:30 [backends.py:1122] [backbone] Dynamo bytecode transform time: 5.23 s
+(EngineCore pid=4047184) INFO 12-19 05:36:30 [backends.py:378] [backbone] Compiling a graph for compile range (1, 8192) takes 0.29 s
+(EngineCore pid=4047184) INFO 12-19 05:36:30 [monitor.py:62] [backbone] torch.compile and initial profiling/warmup run together took 5.95 s in total
+(EngineCore pid=4047184) INFO 12-19 05:36:31 [gpu_worker.py:866] Available KV cache memory: 12.62 GiB
+(EngineCore pid=4047184) INFO 12-19 05:36:31 [kernel_warmup.py:298] JIT kernel warmup starting.
+(EngineCore pid=4047184) INFO 12-19 05:36:31 [kernel_warmup.py:308] JIT kernel warmup finished in 0.00s.
+(EngineCore pid=4047184) INFO 12-19 05:36:31 [kernel_warmup.py:656] Skipping FlashInfer autotuning for ops ('trtllm_batch_decode_mla',)
+(EngineCore pid=4047184) INFO 12-19 05:36:31 [kernel_warmup.py:669] Using FlashInfer managed autotune cache (root=flashinfer default). Pass --disable-flashinfer-autotune to skip autotuning.
+2026-12-19 05:36:31,950 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-19 05:36:32,021 - INFO - autotune_cache.py:616 - flashinfer.jit: [Autotuner]: Managed autotune cache attached for this process: ManagedAutotuneCache(env_dir='/home/qvo/.cache/flashinfer/autotune/v2/92a1e125edc69618', hits=0, misses=0)
+(EngineCore pid=4047184) INFO 12-19 05:36:32 [kernel_warmup.py:554] Running FlashInfer autotune with 8192 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096, 8192).
+2026-12-19 05:36:32,191 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(EngineCore pid=4047184) INFO 12-19 05:36:37 [model_runner.py:1247] Graph capturing finished in 4 secs, took 0.35 GiB
+(EngineCore pid=4047184) INFO 12-19 05:36:37 [gpu_worker.py:1237] Free memory on device (46.42/47.24 GiB) on startup. Desired GPU memory utilization is (0.55, 25.98 GiB). Actual usage is 12.66 GiB for consumed memory (weights + non-torch), 0.69 GiB for peak activation, and 0.35 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=13019277825` (12.13 GiB) to fit into requested memory, or `--kv-cache-memory=34968627712` (32.57 GiB) to fully utilize gpu memory. Current kv cache memory in use is 12.62 GiB.
+(EngineCore pid=4047184) INFO 12-19 05:36:38 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=4047184) INFO 12-19 05:36:38 [extensible_kv_cache.py:710] Memory after warmup: 33.33 GiB free, 0.06 GiB committed to the KV cache, 0.96 GiB kept for transient activations (0.7 GiB allocated at peak, 0.96 GiB of torch reservation growth); 382 KV cache blocks (11.94 GiB) fit within the requested 25.98 GiB. Torch may reserve up to 33.71 GiB.
+(EngineCore pid=4047184) INFO 12-19 05:36:38 [kv_cache_utils.py:1218] GPU KV cache size: 24,448 tokens, Maximum concurrency for 8,192 tokens per request: 2.98x
+(EngineCore pid=4047184) INFO 12-19 05:36:38 [extensible_kv_cache.py:546] Extended KV cache to 382 blocks (11.94 GiB).
+(EngineCore pid=4047184) INFO 12-19 05:36:38 [core.py:445] init engine (profile, create kv cache, warmup model) took 14.02 s (compilation: 5.95 s)
+(EngineCore pid=4047184) INFO 12-19 05:36:38 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+[transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+(MainProcess pid=4047092) INFO 12-19 05:36:38 [hf.py:762] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+done 512/18668
+done 1024/18668
+done 1536/18668
+done 2048/18668
+done 2560/18668
+done 3072/18668
+done 3584/18668
+done 4096/18668
+done 4608/18668
+done 5120/18668
+done 5632/18668
+done 6144/18668
+done 6656/18668
+done 7168/18668
+done 7680/18668
+done 8192/18668
+done 8704/18668
+done 9216/18668
+done 9728/18668
+done 10240/18668
+done 10752/18668
+done 11264/18668
+done 11776/18668
+done 12288/18668
+done 12800/18668
+done 13312/18668
+done 13824/18668
+done 14336/18668
+done 14848/18668
+done 15360/18668
+done 15872/18668
+done 16384/18668
+done 16896/18668
+done 17408/18668
+done 17920/18668
+done 18432/18668
+done 18668/18668
+(MainProcess pid=4047092) INFO 12-19 06:19:23 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=4047184) INFO 12-19 06:19:23 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=4047184) INFO 12-19 06:19:23 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=4047184) INFO 12-19 06:19:23 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=4047184) INFO 12-19 06:19:23 [core.py:1797] [shutdown] EngineCore: exiting busy loop
+== s10 stats (Sat Dec 19 06:19:26 AM EST 2026)
+== s11 analysis (Sat Dec 19 06:19:28 AM EST 2026)
+== held-out done: /scratch/qvo/fixi/cc/data_heldout/results.md, analysis.md (Sat Dec 19 06:19:33 AM EST 2026)
+# Low vs high LM-CC: same program, two correct versions
+Runs pooled: data_large, data_heldout. Programs with two valid generator variants: **336** of 372. Mean LM-CC 29.0 (low) vs 44.1 (high); median gap 13.7 points.
+Differences are accuracy(low) − accuracy(high), in percentage points, paired by program, with 95% bootstrap CIs. Positive = the low-LM-CC version is easier.
+## 1. Accuracy on the two versions
+| Task | reader | accuracy low | accuracy high | difference (points) |
+|---|---|---|---|---|
+| output prediction | deepseek67b | 0.125 | 0.118 | +0.7 [-1.1, +2.6] |
+| output prediction | llama8b | 0.191 | 0.185 | +0.6 [-1.6, +2.9] |
+| output prediction | qwen7b | 0.303 | 0.299 | +0.4 [-2.0, +2.8] |
+| output prediction | all readers | 0.206 | 0.201 | +0.6 [-0.8, +1.9] |
+| bug fixing | deepseek67b | 0.237 | 0.217 | +2.1 [-1.7, +5.9] |
+| bug fixing | llama8b | 0.282 | 0.261 | +2.1 [-2.0, +6.3] |
+| bug fixing | qwen7b | 0.306 | 0.267 | +3.9 [+0.3, +7.7] |
+| bug fixing | all readers | 0.275 | 0.248 | +2.7 [+0.2, +5.3] |
+## 2. By size of the LM-CC gap (all readers)
+| Task | gap third | programs | gap range | difference (points) |
+|---|---|---|---|---|
+| output prediction | small | 112 | 0.2–10.6 | -1.2 [-3.0, +0.7] |
+| output prediction | middle | 112 | 10.6–17.6 | +0.0 [-2.5, +2.6] |
+| output prediction | large | 112 | 17.8–52.2 | +2.9 [+0.4, +5.3] |
+| bug fixing | small | 105 | 0.2–10.2 | +1.2 [-3.3, +5.8] |
+| bug fixing | middle | 105 | 10.2–17.2 | +2.8 [-1.2, +6.7] |
+| bug fixing | large | 103 | 17.4–52.2 | +4.2 [-0.2, +8.8] |
+## 3. Accuracy change per 10 LM-CC points: rewriting a program vs comparing programs
+Within: (accuracy low − accuracy high) / (LM-CC high − LM-CC low), pooled over programs. Between: OLS slope of accuracy on LM-CC across the original programs, sign flipped so both read as 'gain per 10 points lower'. All readers averaged.
+| Task | within a program (rewriting) | between programs (different code) |
+|---|---|---|
+| output prediction | +0.4 [-0.5, +1.3] | +3.4 [+2.1, +4.6] |
+| bug fixing | +1.8 [+0.1, +3.6] | +3.5 [+2.0, +5.0] |
+## 4. How large could the effect be?
+- output prediction: lowering LM-CC by 13.7 points (the median gap) changes accuracy by +0.6 points; the data rule out a gain larger than +1.9 points (95% CI upper end).
+- bug fixing: lowering LM-CC by 13.2 points (the median gap) changes accuracy by +2.7 points; the data rule out a gain larger than +5.3 points (95% CI upper end).
+ALL DONE Sat Dec 19 06:19:34 AM EST 2026
