@@ -1,0 +1,16 @@
+
+trial_old.0: 194 valid rewrites, 20 codebases
+  names       50 rewrites, 16 codebases | lower  20%  more than 5% lower   0% | typical score  +0.0%  length  +0.7%
+  control     55 rewrites, 17 codebases | lower   9%  more than 5% lower   7% | typical score  +8.5%  length  +6.7%
+  decompose   57 rewrites, 18 codebases | lower   4%  more than 5% lower   0% | typical score  +7.6%  length +20.0%
+  combined    32 rewrites, 12 codebases | lower  22%  more than 5% lower   9% | typical score  +2.0%  length +12.3%
+  best rewrite per codebase: typical +0.0%;  more than 5% lower for 2/20 codebases;  DECISION NO-GO
+  SFT examples more than 5% lower: 7 | pairs differing by more than 5%: 601
+
+trial_aim.0: 130 valid rewrites, 20 codebases
+  names       29 rewrites, 12 codebases | lower  34%  more than 5% lower   3% | typical score  +0.0%  length  +0.0%
+  control     45 rewrites, 14 codebases | lower  64%  more than 5% lower  33% | typical score  -1.8%  length  -1.0%
+  decompose   28 rewrites,  8 codebases | lower  36%  more than 5% lower  14% | typical score  +0.0%  length  -0.9%
+  combined    28 rewrites, 10 codebases | lower  36%  more than 5% lower  21% | typical score  +0.0%  length  -0.5%
+  best rewrite per codebase: typical -1.6%;  more than 5% lower for 5/20 codebases;  DECISION NO-GO
+  SFT examples more than 5% lower: 26 | pairs differing by more than 5%: 171

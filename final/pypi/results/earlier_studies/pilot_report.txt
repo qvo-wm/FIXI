@@ -1,0 +1,22 @@
+codebases 35, tasks 272, attempts 32192
+original pass rate 30.6%
+  decompose    vs original: -0.3 [-1.7, +1.2] points, 31 codebases
+  explicit     vs original: +0.2 [-2.2, +2.6] points, 28 codebases
+  format       vs original: +1.5 [-0.4, +3.5] points, 35 codebases
+  llm_edit     vs original: -0.4 [-2.9, +1.9] points, 13 codebases
+  names_docs   vs original: -0.7 [-3.1, +1.6] points, 27 codebases
+  readable     vs original: -1.2 [-3.4, +0.9] points, 24 codebases
+  stripped     vs original: -0.4 [-2.3, +1.7] points, 35 codebases
+  tangled      vs original: -1.9 [-4.0, +0.2] points, 31 codebases
+best rewrite, chosen on half the tasks, scored on the rest: -0.3 [-1.6, +1.2] points
+spread between versions: sd 3.9 points observed vs 2.9 from noise alone, p=0.003
+per-codebase gain of best rewrite (points): [-11, -7, -5, -4, -4, -4, -4, -2, -2, -2, -2, -2, -1, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 4, 4, 4, 6, 9, 12]
+same statistic with no real differences: mean +0.0, 95th percentile +1.2 points
+  decompose    median length vs original 1.07x
+  explicit     median length vs original 1.08x
+  format       median length vs original 0.82x
+  llm_edit     median length vs original 1.11x
+  names_docs   median length vs original 1.29x
+  readable     median length vs original 1.03x
+  stripped     median length vs original 0.57x
+  tangled      median length vs original 0.80x

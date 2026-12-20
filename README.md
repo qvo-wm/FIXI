@@ -24,11 +24,8 @@ while behaviour is preserved, and then to test whether the rewritten code is eas
 | Path | Contents |
 |---|---|
 | `report/` | Final report of the whole project (LaTeX, PDF, figures; `figures/make_fig_lmcc.py` makes the new figure) |
-| `code/pypi_study/` | Study 1: the proposal reproduced on 244 PyPI packages, plus the earlier pilot, difficulty-predictor and larger-codebase studies. Reusable pipeline (`python -m pipeline.run CONFIG.toml`), `REPRODUCE.md`, results in `results/`, that study's own report in `report/` |
-| `code/codecontests/` | Study 2: FIXI on CodeContests (the proposal's dataset): pipeline `src/s1`–`s13`, data (gzipped), results of the first run and of the rerun with DPO (`results/rerun_2026-12-19/`) |
-| `code/lmcc_validity/` | Study 3: does LM-CC reflect difficulty for LLMs? Re-analysis of the paper's outputs and a new experiment; every model answer saved in `data/outputs/`; write-up in `results/REPORT.md` |
-
-Each folder's `README.md` explains how to rerun it. Run commands from inside that folder.
+| **`final/`** | **Everything needed to rerun the report**, one folder per study, each with its own README: `pypi/` (Study 1), `codecontests/` (Study 2, SFT + DPO), `lmcc_validity/` (Study 3). Start with `final/README.md` |
+| `code/` | Older working copies of the same studies (plus the exploratory studies' code). Not needed by `final/`; to be removed |
 
 ## Building the report
 

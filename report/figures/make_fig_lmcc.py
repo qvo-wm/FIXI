@@ -1,9 +1,9 @@
 """Figure for the final report: LM-CC validity study, CodeContests, effect of 1 SD more LM-CC (16.9 points).
-Reads code/lmcc_validity/results/final/analysis.json.  python report/figures/make_fig_lmcc.py  (from the repository root)"""
+Reads final/lmcc_validity/results/final/analysis.json.  python report/figures/make_fig_lmcc.py  (from the repository root)"""
 import json, os, numpy as np, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt
 HERE = os.path.dirname(os.path.abspath(__file__))
-A = json.load(open(os.path.join(HERE, "../../code/lmcc_validity/results/final/analysis.json")))
+A = json.load(open(os.path.join(HERE, "../../final/lmcc_validity/results/final/analysis.json")))
 MODELS = [("cc/qwen25c_7b", "Qwen2.5-Coder-7B"), ("cc/r1_7b", "R1-Distill-Qwen-7B"), ("cc/qwen3_8b", "Qwen3-8B")]
 EST = [("between programs, raw", lambda m: A["between"][m]["per_sd_raw"], "#257de0", "o"),
        ("between programs, length fixed", lambda m: A["between"][m]["per_sd_given_length"], "#f47230", "s"),

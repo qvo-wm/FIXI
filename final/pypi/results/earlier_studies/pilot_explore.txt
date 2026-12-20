@@ -1,0 +1,2 @@
+best version PER TASK, chosen on 8 attempts, scored on the other 8: +1.6 [+0.5, +2.9] | shuffled: +0.1 [-0.3, +0.4]
+true sd in points: between tasks 29.4, version effect shared across tasks 0.9, version effect on one task 6.7; sd of codebase means 17.5; 33 codebases

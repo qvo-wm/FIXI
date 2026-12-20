@@ -8,6 +8,7 @@ venv/
 # keep the run logs that are part of the results
 !code/lmcc_validity/logs_lab/*.log
 !code/codecontests/results/**/*.log
+!final/codecontests/results/**/*.log
 runs/
 lm-cc/
 work/
@@ -19,6 +20,13 @@ work/
 /code/pypi_study/results/raw/
 # LM-CC study: the authors' repository (github.com/xchen121/lm-cc @ c38a26a) is cloned here, not committed
 /code/lmcc_validity/external/
+
+# final/ (the self-contained copy): local-only inputs and clones
+/final/pypi/data/
+/final/pypi/chatgpt/
+/final/pypi/lm-cc/
+/final/lmcc_validity/external/
+/final/codecontests/work/
 
 # LaTeX build files
 *.aux

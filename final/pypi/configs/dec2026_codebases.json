@@ -1,0 +1,2718 @@
+[
+{
+"id": "6bc52dfb822f1ad7",
+"split": "train",
+"project": "claripy",
+"version": "9.3.7",
+"license": "BSD-2-Clause",
+"url": "https://files.pythonhosted.org/packages/04/ef/0135b7d578b411933734abfcf28c42ee494c40610c19b6ffd595603f21fa/claripy-9.3.7-py3-none-any.whl",
+"files": {
+"warren_methods.py": "1e52fa611e60fa4afdd7da6e08c8b646a54879b1b978246bfcccad079eb06fa3"
+}
+},
+{
+"id": "236abdeed52fac42",
+"split": "train",
+"project": "blurhash",
+"version": "1.1.5",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/bd/dc/cadbf64b335a2ee0f31a84d05f34551c2199caa6f639a90c9157b564d0d6/blurhash-1.1.5-py2.py3-none-any.whl",
+"files": {
+"blurhash/__init__.py": "8d2b12ed825c524f1c8afef350abf9561a6e92446a899baf8c34b2e9ebc53400",
+"blurhash/blurhash.py": "dca7642a893763191c801f6a7a782e834680c41bc6e21d06e99129c8c19a9b1c"
+}
+},
+{
+"id": "294c66186cb620e6",
+"split": "train",
+"project": "ntlm-auth",
+"version": "1.5.0",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/ff/84/97c550164b54942b0e908c31ef09d9469f3ba4cd7332a671e2125732f63b/ntlm_auth-1.5.0-py2.py3-none-any.whl",
+"files": {
+"des.py": "30ce78940233d1d1ce5f7c5bec5112534c5bb05736458ad576121e57ccc14466"
+}
+},
+{
+"id": "fc48ba2df906c7e1",
+"split": "train",
+"project": "generic-connection-pool",
+"version": "0.8.1",
+"license": "Unlicense ;  ; License :: Public Domain",
+"url": "https://files.pythonhosted.org/packages/c4/2a/dcef57bcdb0d64bb0480bb1ef91dd223610b9784d1d10d3adc1dbc3891e5/generic_connection_pool-0.8.1-py3-none-any.whl",
+"files": {
+"rankmap.py": "7815c562bf86e635962eb659a8364e17d63aabe41288b044fae2edabd924b807"
+}
+},
+{
+"id": "94b7a65688615213",
+"split": "train",
+"project": "accessible-pygments",
+"version": "0.0.5",
+"license": "BSD-3-Clause ; License :: OSI Approved :: BSD License",
+"url": "https://files.pythonhosted.org/packages/8d/3f/95338030883d8c8b91223b4e21744b04d11b161a3ef117295d8241f50ab4/accessible_pygments-0.0.5-py3-none-any.whl",
+"files": {
+"wcag_contrast.py": "61d34415eb80b9b91ba3b29406cce102b084412f476b320cbfea9d73a5816460"
+}
+},
+{
+"id": "4f0458997d09a979",
+"split": "train",
+"project": "fparser",
+"version": "0.2.5",
+"license": "BSD-3-Clause",
+"url": "https://files.pythonhosted.org/packages/a6/0e/c83fdfdc62cecf2cab87c19b191b8a3f59f0ce6accf72c43434a0a8f2834/fparser-0.2.5-py3-none-any.whl",
+"files": {
+"splitline.py": "ece613e5f12dddbfea6a8014590a9b0442cdabcdb0e32fd6df3f8fb7f5aaf02d"
+}
+},
+{
+"id": "1a8615f7c9fcbf96",
+"split": "train",
+"project": "rainflow",
+"version": "3.3.0",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/81/14/3941502c5eef3caba948760729b0a0a2525c10e6caca876c7fb2fc116004/rainflow-3.3.0-py3-none-any.whl",
+"files": {
+"rainflow.py": "d16127b51150815ca114c64f20804255cfbf2c12d8458ba5a8b4127e99541623"
+}
+},
+{
+"id": "c400f2683cfeec88",
+"split": "train",
+"project": "runtype",
+"version": "0.5.3",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/80/db/879902580d720925092c86eaab2ceee7493e2fadbb5b718f54289b04d277/runtype-0.5.3-py3-none-any.whl",
+"files": {
+"datetime_parse.py": "a570c1582fc4d50c9f0923709deda77303cb44862b14214a40b1064af37c5c54"
+}
+},
+{
+"id": "60ac8398c8730622",
+"split": "train",
+"project": "slovnet",
+"version": "0.6.0",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/7c/32/d5aff64e3d51ec4021674215680f16b7d2907860c6443b0d058579ac7d59/slovnet-0.6.0-py3-none-any.whl",
+"files": {
+"record.py": "3d2f655810e78f3613e8ee531f947663233519bf6785781b496c028d7a1a25c3"
+}
+},
+{
+"id": "264936949545660e",
+"split": "train",
+"project": "colorhash",
+"version": "3.0.0",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/c1/af/0b111aff813bcc4896e7711991c6d56c8404c8fe082faec9d1eae0d7ca98/colorhash-3.0.0-py3-none-any.whl",
+"files": {
+"colorhash.py": "074c65efaea8996dbd5ff0b7f9c17a170cf26d5835a3842af8a127da707bbc41"
+}
+},
+{
+"id": "d61047f998d650cf",
+"split": "train",
+"project": "inspect-swe",
+"version": "0.3.6",
+"license": "MIT License",
+"url": "https://files.pythonhosted.org/packages/49/a0/4b65ec5d035fcbeb4de4f17c2b2fbea0080112eee6ac963c662af214899a/inspect_swe-0.3.6-py3-none-any.whl",
+"files": {
+"model_catalog.py": "053eb852a749bc050d1cf2758d22fd30ace58ecb4963bb6d2db7c9d90f3d5b49"
+}
+},
+{
+"id": "75c7df6270fede47",
+"split": "train",
+"project": "agentspecs",
+"version": "0.5.34",
+"license": "BSD 3-Clause License\n        \n        Copyright (c) 2025, Datalayer\n        All rights reserved.\n        \n        Red",
+"url": "https://files.pythonhosted.org/packages/3d/09/551af54fe50b8dbb4432f1a9bb787ea71a70b681b73abd03440baf21ca0e/agentspecs-0.5.34-py3-none-any.whl",
+"files": {
+"compose.py": "3a24bb832b2708a00951dd972e97830b3ba395a5c47466dcc3e3e62d944de66a"
+}
+},
+{
+"id": "b5d1d4c65f5994c3",
+"split": "train",
+"project": "rpaframework-core",
+"version": "14.0.0",
+"license": "Apache-2.0 ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/eb/ab/82f94370fb16a42ef70694634e4af0c8434f4846f06acc699da63c9d7779/rpaframework_core-14.0.0-py3-none-any.whl",
+"files": {
+"geometry.py": "09d5736153867eeea53f744f001080f3ba442d3e70ac44bb627ef00f0bc71930"
+}
+},
+{
+"id": "b0a80b22a348e0ff",
+"split": "train",
+"project": "aioice",
+"version": "0.15.1",
+"license": "BSD-3-Clause",
+"url": "https://files.pythonhosted.org/packages/af/37/66a9f0298c5e4012bc5f71ef05b541d3d33eed76999db4e78fc7507f5282/aioice-0.15.1-py3-none-any.whl",
+"files": {
+"candidate.py": "63959740c76cd7612e8171ca43deded99be74ab2a99b355b1a3e1de3f79d8c63"
+}
+},
+{
+"id": "6962a474765577ec",
+"split": "train",
+"project": "anyconfig",
+"version": "0.16.1",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/8a/33/f957809361081ea28c6512cf88d50606bfc47f6283206379bf03cbaa0b7b/anyconfig-0.16.1-py3-none-any.whl",
+"files": {
+"parser.py": "605a686dd5a5f3f997a7ac8986148e93ecbb1d0e53ea6f8f93f15a7225a4a34e"
+}
+},
+{
+"id": "59916cea104c1a1a",
+"split": "train",
+"project": "pypptx-with-oxml",
+"version": "1.0.3",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/fb/d8/940fcaa6a1f3763d72751b6bc8054f40beeacd6e9e5b19069c6c73dab5af/pypptx_with_oxml-1.0.3-py3-none-any.whl",
+"files": {
+"category.py": "8f9b7f7241bb88d9ac69be37c92dd029f308336297488543f788c74fa93c4bfd"
+}
+},
+{
+"id": "8b8e0773188a5db8",
+"split": "train",
+"project": "robotframework",
+"version": "7.5.1",
+"license": "Apache License 2.0 ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/2b/a3/6d528a8ac42a03ba4b9f6642b80ea37de2d18086d458c044bb6a6a8df5b9/robotframework-7.5.1-py3-none-any.whl",
+"files": {
+"htmlformatters.py": "9b2a61f43d054489896bc660dff3318f1ec47dbface2ce9e21f29c1fa09cd0ce"
+}
+},
+{
+"id": "76332f9a06ef55dc",
+"split": "train",
+"project": "telnetlib3",
+"version": "5.0.3",
+"license": "ISC ;  ; License :: OSI Approved :: ISC License (ISCL)",
+"url": "https://files.pythonhosted.org/packages/87/22/899ddf638b56186ae7551b7b471d8a03b574cda162a2a329478faee300d6/telnetlib3-5.0.3-py3-none-any.whl",
+"files": {
+"big5bbs.py": "f25b61006ce0cd3e2c3274859ee4ec83d543eb34b361de43af322f2dec31e94c"
+}
+},
+{
+"id": "080f475caeb8537d",
+"split": "train",
+"project": "omninode-memory",
+"version": "0.18.21",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/01/ea/76ca20b81def016b150ea962c1089a40bad02954e6d265c30f059d2bfcde/omninode_memory-0.18.21-py3-none-any.whl",
+"files": {
+"adapter_error_sanitizer.py": "a8f41f760c54dd73c69a2706d9d636c59327cf55a7f769922e0af2d1ca88ce39"
+}
+},
+{
+"id": "c5fca31a13630a53",
+"split": "train",
+"project": "darabonba-core",
+"version": "1.0.11",
+"license": "Apache License 2.0 ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/32/f7/5bb8915648935a93e26ec62b4e385979073d5a3e32f3438c86ccd31bf29f/darabonba_core-1.0.11-py3-none-any.whl",
+"files": {
+"date.py": "5d8993ee3fba57f67b831ab239148b04bebba7f81a66b95ed94cb0f938205dc5"
+}
+},
+{
+"id": "8df09d3d6e490d14",
+"split": "train",
+"project": "rev-ai",
+"version": "2.21.0",
+"license": "MIT license ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/53/c2/24783b6ad3a1cac186a26d0e98916f1855c841799e5ac231bd5400e2d27b/rev_ai-2.21.0-py2.py3-none-any.whl",
+"files": {
+"transcript.py": "95d6c0cb134e16295409055475806c69c363a6495db7bccb4ae8dd67385c3971"
+}
+},
+{
+"id": "191c692650ad0d50",
+"split": "train",
+"project": "smithy-core",
+"version": "0.15.1",
+"license": "Apache License 2.0 ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/32/5a/66190bbd0d4ac4ed44565ca141942e4d539bc1a1e6b67d23a1a506b72e4e/smithy_core-0.15.1-py3-none-any.whl",
+"files": {
+"_model_naming.py": "265407dd3f340de2fa0ad78fee462133fa7593e8f14c780b24bdf01aa9b6d6f5"
+}
+},
+{
+"id": "57276fa33436b447",
+"split": "train",
+"project": "ppf-datamatrix",
+"version": "0.2",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/85/2a/2545197c1d19c645afa24a8aa144f21b889a0ad70743c35dcd1672393805/ppf_datamatrix-0.2-py3-none-any.whl",
+"files": {
+"codec_common.py": "5c62421c5d74ae4cefcd242187c5d5b94e4bb8022bd8bbe0b3f2f1b7d0f1ea27"
+}
+},
+{
+"id": "dacee439931d94a5",
+"split": "train",
+"project": "bilibili-cli",
+"version": "0.6.2",
+"license": "Apache-2.0 ;  ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/17/ec/3a91b3c75a066192ccfe01474bfc8705452244e70db2883d1b72fd43264b/bilibili_cli-0.6.2-py3-none-any.whl",
+"files": {
+"payloads.py": "6e07af1b11fd80b28bff8014a32568bb0b0b2bf6ebc35f7e8cd9686123253bc0"
+}
+},
+{
+"id": "bb00c8a87433cac3",
+"split": "train",
+"project": "modelly-abm",
+"version": "1.5.2",
+"license": "Apache-2.0 ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/dd/a7/2c8c7c4e8cf72a65d98afe186c9550d56d7382d7bee67aad9010d3e76edf/modelly_abm-1.5.2-py3-none-any.whl",
+"files": {
+"backend.py": "03541294a40bf439617d8d7260496348dcfa15be5acc02606c7303b65e58c95f"
+}
+},
+{
+"id": "5a718c0b5bdf50d4",
+"split": "train",
+"project": "pyang",
+"version": "2.7.1",
+"license": "BSD ; License :: OSI Approved :: BSD License",
+"url": "https://files.pythonhosted.org/packages/58/a9/ffb5056d13cb5e2b86dad7131d2195fc61e86ce8ac5d7e6ee4ccb804406a/pyang-2.7.1-py2.py3-none-any.whl",
+"files": {
+"schemanode.py": "e8ec8d6c8c00a99c6a6b65466c1d5bb81c4d8ae64ea3a3eca7e0b0e036a425e9"
+}
+},
+{
+"id": "cf9d943e5abb5ee6",
+"split": "train",
+"project": "geomet",
+"version": "1.1.0",
+"license": "Apache-2.0 ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/af/90/3bc780df088d439714af8295196a4332a26559ae66fd99865e36f92efa9e/geomet-1.1.0-py3-none-any.whl",
+"files": {
+"util.py": "cfcac277efd71a798717dfacf16c422dea07b9ae9bedf90f2333bd43ef527251"
+}
+},
+{
+"id": "3418d1eee64cbe58",
+"split": "train",
+"project": "python-subunit",
+"version": "1.4.6",
+"license": "Apache-2.0 or BSD",
+"url": "https://files.pythonhosted.org/packages/96/f7/9a1dce797e9d3b0bee367539f00380fe0b9d8a9ce2ee4bf096e84bd17ace/python_subunit-1.4.6-py3-none-any.whl",
+"files": {
+"chunked.py": "ed2c41ee71f5e14d0780f90bf20910e8629cf0e6b28b335adc331675969faf5c"
+}
+},
+{
+"id": "7d215642e70e73a0",
+"split": "train",
+"project": "pook",
+"version": "2.2.0",
+"license": "MIT ;  ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/8a/31/459517d93709e279b297bb91ee96ec1c015741a206a66c27dda9c98752d7/pook-2.2.0-py3-none-any.whl",
+"files": {
+"headers.py": "016716b7e70d602e54924c7767063616bcb80df9edcc361fad377b71b944bca8"
+}
+},
+{
+"id": "1b70abb882b7282b",
+"split": "train",
+"project": "bpyutils",
+"version": "0.5.8",
+"license": "MIT License ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/76/91/4ffb1cb2278ae94124aab20f2ecf5c63200868ed1308d2f04ce907e11ae9/bpyutils-0.5.8-py3-none-any.whl",
+"files": {
+"tree.py": "fce8edc008a01248f571253f64dfb49733f94ace2571d8de67b44bbdadb68b93"
+}
+},
+{
+"id": "f5b87f20f8ea92c7",
+"split": "train",
+"project": "napalm",
+"version": "5.2.0",
+"license": "Apache-2.0 ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/61/84/17c84987286f7eabc3ce64939558316a39e2747c61620bffda8fa1d4f4b4/napalm-5.2.0-py3-none-any.whl",
+"files": {
+"string_parsers.py": "bcdaba956d70bd9045f6888b842408b2409c66a752045dbcadc6c33330ced1ff"
+}
+},
+{
+"id": "53681a086d5bbd26",
+"split": "train",
+"project": "condense-json",
+"version": "1.1",
+"license": "Apache-2.0",
+"url": "https://files.pythonhosted.org/packages/3b/87/48a56644104246d58612ee1fd0c7983d43331f5b889e60b75b4a1df02cfc/condense_json-1.1-py3-none-any.whl",
+"files": {
+"condense_json.py": "c5a5a9424d1a2f95b680dc74d0692910880e96ab4effccb5dd21d85a284123ca"
+}
+},
+{
+"id": "895ad61e2ff6e588",
+"split": "train",
+"project": "pyexasol",
+"version": "4.1.0",
+"license": "MIT ;  ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/74/38/e2295d7e643eaf752ec8a3c9202075a44abb369a02472a69a7349730f17b/pyexasol-4.1.0-py3-none-any.whl",
+"files": {
+"_sql_splitter.py": "fc30bac3b1527ce9b5ab0e37b1bcb2b74df3229deb8501872f30b719bfc2faa1"
+}
+},
+{
+"id": "d4570a40da622bfd",
+"split": "train",
+"project": "schemdraw",
+"version": "0.23",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/97/f6/7efb3798e44868e09e8ce8a4329ac21acd134a3d5fd59792f97a7feccc2a/schemdraw-0.23-py3-none-any.whl",
+"files": {
+"buchheim.py": "3393600bb9b1521d140e64fcc6da28e8ddccced25f6bd9f186b814206f2f9854"
+}
+},
+{
+"id": "aeb451fa94df3c32",
+"split": "train",
+"project": "arviz-base",
+"version": "1.3.1",
+"license": "License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/34/8f/1cdf6dbab034fdf9fea31c05599497b1d14e2f62d51a6045c1a647d93af4/arviz_base-1.3.1-py3-none-any.whl",
+"files": {
+"labels.py": "80da5f3a0155d5fcaf571434cd25a99c3227cc78e116dbebfff13632224ebf00"
+}
+},
+{
+"id": "3c645664ec7455fe",
+"split": "train",
+"project": "hecdss",
+"version": "0.1.33",
+"license": "License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/59/a5/c7e9b703332824b5b0f5f3f90287a4aa75f1b838b423eeeb4103ddf2e473/hecdss-0.1.33-py3-none-any.whl",
+"files": {
+"dateconverter.py": "83c1df08e624135e650d1e73f7169991c18c4c15e57f8ccb8fb852119d592d39"
+}
+},
+{
+"id": "90e0defa33edd6a8",
+"split": "train",
+"project": "luigi",
+"version": "3.8.1",
+"license": "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/  TERMS AND CONDITIONS FOR USE, REPRODUCTION,",
+"url": "https://files.pythonhosted.org/packages/08/d2/20be7014f644a2019241aade4272a5d7625e53a9ad256c94b2a693d58f63/luigi-3.8.1-py3-none-any.whl",
+"files": {
+"date_interval.py": "9b345bfcf1f40d6fe388f6a9ffdc5f059be939e20073000af7992fa98d1debcd"
+}
+},
+{
+"id": "6c2439e47e13ad51",
+"split": "train",
+"project": "prosemirror",
+"version": "0.6.1",
+"license": "BSD-3-Clause ; License :: OSI Approved :: BSD License",
+"url": "https://files.pythonhosted.org/packages/8c/6b/ff4f2362320c53ea989ef32e4ac978233b65ffb2e6e3131aea7860c740cb/prosemirror-0.6.1-py3-none-any.whl",
+"files": {
+"map.py": "0353c5b6aaad5790b122c3a35702dc6c12199adad592f90d74325d9cb83c779c"
+}
+},
+{
+"id": "8c4dfe6632d8fee2",
+"split": "train",
+"project": "singlestoredb",
+"version": "1.20.4",
+"license": "Apache-2.0",
+"url": "https://files.pythonhosted.org/packages/28/50/aba34821f1bb85a40495d97f6155c7350e71d4c8bfbdc9bbe4051558dc14/singlestoredb-1.20.4-py3-none-any.whl",
+"files": {
+"xdict.py": "8f5376727d790c5c0f7299bc5fcdcd266b4c154a2920511e327c2622236d8d26"
+}
+},
+{
+"id": "9f986c20df196535",
+"split": "train",
+"project": "rcslice",
+"version": "1.1.0",
+"license": "BSD ; License :: OSI Approved :: BSD License",
+"url": "https://files.pythonhosted.org/packages/aa/96/7935186fba032312eb8a75e6503440b0e6de76c901421f791408e4debd93/rcslice-1.1.0-py3-none-any.whl",
+"files": {
+"rcslice/__init__.py": "973f7a861ee7b147acb9a79328e097c44f22b72af915da6c0b017622e3dd6685",
+"rcslice/rcslice.py": "c79cb49416d5a3edae1ef3a10daa85e51fca19a9279d1a8023e165088c92fe93",
+"rcslice/version.py": "0d4228fe11f73493872564ba36cd0732edf61fa775f0e56ce368b0841a2e563d"
+}
+},
+{
+"id": "4b06d6e8f7cef559",
+"split": "train",
+"project": "mode-streaming",
+"version": "0.7.1",
+"license": "License :: OSI Approved :: BSD License",
+"url": "https://files.pythonhosted.org/packages/d1/34/04597847e8a871aefcafc95fc18a80e51e1677d330dda80e10054dbd429a/mode_streaming-0.7.1-py2.py3-none-any.whl",
+"files": {
+"text.py": "05359c9fdd20326b7b1d8cd56b814ea1a58e522cae13ebff2c6570d0b0254a3a"
+}
+},
+{
+"id": "978510ab4831a690",
+"split": "train",
+"project": "geolib",
+"version": "1.0.7",
+"license": "License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/f2/46/e08d831615af9670819432f84f63e30f65fdd4b9976faa093998e0af43ad/geolib-1.0.7-py3-none-any.whl",
+"files": {
+"geohash.py": "0a8597039fd49d9b4b8ced36c328adfda97bf6a3bbd3c34e0eb4ff8dfa13ef9c"
+}
+},
+{
+"id": "6dbaf40714c117b4",
+"split": "train",
+"project": "pysnc",
+"version": "1.2.1",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/a7/16/7e0560357fef8aa95c123c6634a0e59bfb3479a8bb7d072cfcfff9999342/pysnc-1.2.1-py3-none-any.whl",
+"files": {
+"query.py": "8d20a23ecb97a22cecce7ba5ac72dced31331ea09cd6d544b43cc180bf8ce1a4"
+}
+},
+{
+"id": "ac393cb6ad160141",
+"split": "train",
+"project": "letschatty",
+"version": "0.6.124",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/6f/e7/3cb405efab5c4637feda7daf16db87358b68c8877ae9d406449ef718673e/letschatty-0.6.124-py3-none-any.whl",
+"files": {
+"estilo_de_mensajes.py": "c163c0da61822c95049aff3c68aeb996de491b5197992754e5c2a362ecf3f559"
+}
+},
+{
+"id": "34de2ec4f30eec8d",
+"split": "train",
+"project": "interegular",
+"version": "0.3.3",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/c4/01/72d6472f80651673716d1deda2a5bbb633e563ecf94f4479da5519d69d25/interegular-0.3.3-py37-none-any.whl",
+"files": {
+"simple_parser.py": "1be091b0a2a67a437923d148f20dfb6e5d5abfd684485a3225398a08e207bb34"
+}
+},
+{
+"id": "858309e72b4b2d45",
+"split": "train",
+"project": "hl7apy",
+"version": "1.3.5",
+"license": "MIT License ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/91/f7/1150f6d878a05272858a9a2dedd5466e06003a02dd7c555b51f299656178/hl7apy-1.3.5-py2.py3-none-any.whl",
+"files": {
+"utils.py": "c7768d0f881960b773f363564ffae7a161da38137fdf0be4ff228c1c34e9733c"
+}
+},
+{
+"id": "0c80f020efcff57a",
+"split": "train",
+"project": "tatsu",
+"version": "5.24.0",
+"license": "SPDX-License-Identifier: BSD-4-Clause\n        \n        TATSU - A PEG/Packrat parser generator for Python\n        Copy",
+"url": "https://files.pythonhosted.org/packages/c3/b3/ac29cdbf7294f5d15137eaee5532fc08a4870f4562d1ec2d1104f50a042a/tatsu-5.24.0-py3-none-any.whl",
+"files": {
+"abctools.py": "6f233fe4aa3d90c839b391903947d96f6686221ddb95b2478d4ca6440b8c3655"
+}
+},
+{
+"id": "ad460a024c1e388b",
+"split": "train",
+"project": "paste",
+"version": "3.11.0",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/28/31/abc36a6851fa5c5d50e0c45e7c66d37ee5a6f429fcf0a7fe69ef08cb6ca4/paste-3.11.0-py3-none-any.whl",
+"files": {
+"mimeparse.py": "8d46f28af34c653a59218d1e98e597f10b3e68a6f6551d7e1c5f14035706c2c0"
+}
+},
+{
+"id": "8fd914c61009664c",
+"split": "train",
+"project": "pytapo",
+"version": "3.4.45",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/2b/b3/610a00866dfe487905f7e38698caa2f25c866a24148b9563c28f664bcb1f/pytapo-3.4.45-py3-none-any.whl",
+"files": {
+"spake2p.py": "aba9a115c66005eecc53b0f302871ce27170ccda3fc1f6e50b36602d6597f1e5"
+}
+},
+{
+"id": "74c0a4cac2b3735d",
+"split": "train",
+"project": "pyvisa-py",
+"version": "0.8.1",
+"license": "The MIT License\n        \n        Copyright (c) 2014 PyVISA-py Authors and contributors. See AUTHORS\n        \n",
+"url": "https://files.pythonhosted.org/packages/70/0b/06ccf917ce30d78d75e452d0afc89236b1d384b776c5c33d75c8cc55fbe7/pyvisa_py-0.8.1-py3-none-any.whl",
+"files": {
+"xdrlib.py": "2d65b4ea8aa2d0514a2badb3a88a28a40c7b80446a14e37725332328a4095991"
+}
+},
+{
+"id": "774d4656eaec9693",
+"split": "train",
+"project": "pdfreader",
+"version": "0.4.0",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/ca/f7/5effc1d44d9cd6ca9a2a7101a1e8fc711fdcac93ef670fe80fd5a8944172/pdfreader-0.4.0-py3-none-any.whl",
+"files": {
+"safety.py": "ca9d857eb236d962a4f3a7fc1828c46bdf15349f96012f11364ffc0576fdcf73"
+}
+},
+{
+"id": "fd5135f711468071",
+"split": "train",
+"project": "tomlrt",
+"version": "2.3.7",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/96/72/cd24715ae26726ca76d31df3582614ca8b0cefa03ce1a02e60f7e2676477/tomlrt-2.3.7-py3-none-any.whl",
+"files": {
+"_trivia.py": "8b6f9deb60a62282947ecd2fa1f94ab5d9faadf317dcf3a616c50eea9e12568e"
+}
+},
+{
+"id": "94223c0f57fbbc30",
+"split": "train",
+"project": "sprites-py",
+"version": "0.9.0",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/f8/30/569668512fcb79eb6860c7e7d55fc1bf9bd952f9df7938c59561e1212d66/sprites_py-0.9.0-py3-none-any.whl",
+"files": {
+"exceptions.py": "27ff041a35d7e4bddf7260244e8f84c85fc43e445631091f2fa05b264bc24ffd"
+}
+},
+{
+"id": "fc2092d03fbc1c54",
+"split": "train",
+"project": "draftjs-exporter",
+"version": "7.3.1",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/5e/b3/91c4b92c67afbc70856911467ec6d239e5f0fa0f91974b7a415f168f29fb/draftjs_exporter-7.3.1-py3-none-any.whl",
+"files": {
+"escape.py": "2ca91fc10cb82f93beea7578b5b1d3322a787a0d7708cc8a3e555f247c37f322"
+}
+},
+{
+"id": "b14f9c2a0cce72ae",
+"split": "train",
+"project": "s3scanner",
+"version": "2.0.2",
+"license": "License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/1e/aa/10c4540a7bfd2ba561b6ee7d1f338946684c2007e25a0fe66cb23a5a2cd2/S3Scanner-2.0.2-py3-none-any.whl",
+"files": {
+"S3Bucket.py": "2a9f90fae23988a5221dce871edc438abfc2e45fa42f7cca230db53bf125e81e"
+}
+},
+{
+"id": "fdf348f7e19f9bdf",
+"split": "train",
+"project": "jobflow",
+"version": "0.4.0",
+"license": "modified BSD",
+"url": "https://files.pythonhosted.org/packages/7b/25/6f78e3c39263e4a5687bd4008e143bc490c8fa9721b30850f1d7c8a164f5/jobflow-0.4.0-py3-none-any.whl",
+"files": {
+"dict_mods.py": "839d1a330fa62b74635e9fe11c9051f7151a591617a2aaa63d33023c30e5bb3e"
+}
+},
+{
+"id": "a1f962606fae494f",
+"split": "train",
+"project": "docstr-coverage",
+"version": "2.3.2",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/db/f7/7923d915a80aa2e04939260f7a000e1a353b25c7ffcf7771cd777559c27a/docstr_coverage-2.3.2-py3-none-any.whl",
+"files": {
+"result_collection.py": "13f666af09a75161bb5b2522c469fa38fa617e8457729e91ed8887cbf51dd2fa"
+}
+},
+{
+"id": "febf4bd52568d3aa",
+"split": "train",
+"project": "stellar-sdk",
+"version": "17.0.2",
+"license": "Apache-2.0",
+"url": "https://files.pythonhosted.org/packages/cc/53/31cbc3f0889f5a0fe5c86c3b6b502740370d7cba3029e589d6ce316cb84c/stellar_sdk-17.0.2-py3-none-any.whl",
+"files": {
+"toid.py": "db9f2bec4073cc820246c5e5f79ed1effb257e747ca0fa479eb7760cf3b408ef"
+}
+},
+{
+"id": "18a20b3094ef4e36",
+"split": "train",
+"project": "c7n",
+"version": "0.9.53",
+"license": "Apache-2.0 ;  ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/8d/58/3b873ee237f3bca06c054e1ab470fa137dae3025e038fc7303a390e91587/c7n-0.9.53-py3-none-any.whl",
+"files": {
+"deprecated.py": "bd8e293e8d8d884014634522152095a8141cc2ccaef76c16b1c4b99f8fb5c1e0"
+}
+},
+{
+"id": "ee5244c8643bc21a",
+"split": "train",
+"project": "tushare",
+"version": "1.4.29",
+"license": "BSD ; License :: OSI Approved :: BSD License",
+"url": "https://files.pythonhosted.org/packages/33/3e/d426a56e5feac9b0aaada1c6b0745ed03422d4a713295e0bbb44c8ea86fe/tushare-1.4.29-py3-none-any.whl",
+"files": {
+"format_stock_code.py": "c2435e806f3ea39f4013486e2aac78b17fc8e5cf1a049adcbe467be5242d2d0a"
+}
+},
+{
+"id": "04fe794baf502fcf",
+"split": "train",
+"project": "citeurl",
+"version": "12.0.4",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/6b/12/9e8ba28db0bdec30cad8795a674bc524264aa60a17d52c27b488bcd21c6f/citeurl-12.0.4-py3-none-any.whl",
+"files": {
+"tokens.py": "20465c3697dd8b5b9ade7928046b7551bcd68c8c0eb760a8fb0868eaa4313658"
+}
+},
+{
+"id": "73cea631fbbce56a",
+"split": "train",
+"project": "ag2",
+"version": "1.4.2",
+"license": "Apache-2.0",
+"url": "https://files.pythonhosted.org/packages/fe/f0/acd58113e74eff5327085789f23fb297a8aab618f7807c483b388b50bdaa/ag2-1.4.2-py3-none-any.whl",
+"files": {
+"_document_scripts.py": "c65be136ccc2ee7325e70e697d6ce8e21f7a269bad2458fa40a59defbcd279f1"
+}
+},
+{
+"id": "588473d629345a50",
+"split": "train",
+"project": "darts",
+"version": "0.48.1",
+"license": "Apache-2.0",
+"url": "https://files.pythonhosted.org/packages/0a/d0/9cbae2cfe71d2d3d34fd6b91c57be711c91cca2d9ac1f49719c0d5e9ab5b/darts-0.48.1-py3-none-any.whl",
+"files": {
+"_formatting.py": "8a396f721d2a51b8c0d3c03bf3499af9cefd29b1967cbe6ba29bb42013d6dba7"
+}
+},
+{
+"id": "ff4539d385b56a76",
+"split": "train",
+"project": "nemo-safe-synthesizer",
+"version": "0.2.1",
+"license": "Apache-2.0 ;  ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/e9/7d/593bfa7ff7a7671335ceb5462c3028b019760602bd3c372465b3a563e7f6/nemo_safe_synthesizer-0.2.1-py3-none-any.whl",
+"files": {
+"value_path.py": "4566d1becd64ef8774b31e22f576be66d7f7fdcd28d8071f5dc43122abcb8fa0"
+}
+},
+{
+"id": "9ef0f64814e24942",
+"split": "train",
+"project": "scikit-rf",
+"version": "2.3.0",
+"license": "LICENSE.txt ; License :: OSI Approved :: BSD License",
+"url": "https://files.pythonhosted.org/packages/b8/50/ffb990c0a1ffcb1a94bbedfc70b06917314bdbad8f0196ac33efc398bb13/scikit_rf-2.3.0-py3-none-any.whl",
+"files": {
+"validators.py": "90484b4cf16d8743538487524b9b5655e6e6257908dc2353c413dbc9528a141d"
+}
+},
+{
+"id": "9ba0257f9bf9c108",
+"split": "train",
+"project": "deepgram-sdk",
+"version": "7.23.0",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/9a/b2/f3a6b19e5bb3644bd87127c47e23d8d7aeec777d8a8cea20efed9549de89/deepgram_sdk-7.23.0-py3-none-any.whl",
+"files": {
+"text_builder.py": "6caa29c212ca80fddb6539b6241749fb7ff5a02eea60bf010881f19408887713"
+}
+},
+{
+"id": "cbeafc2d7ee25726",
+"split": "train",
+"project": "cvat-sdk",
+"version": "2.86.0",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/ee/7d/282821e0c3f8c1ef28e2facae3c8d0971eebc471c398d2d2c066e84f24ad/cvat_sdk-2.86.0-py3-none-any.whl",
+"files": {
+"filters.py": "22148d9d175ba7228e6755b03d1e68ba403ad5009f1865954ee034b11adea01b"
+}
+},
+{
+"id": "bff7aaf75cc4fb4f",
+"split": "train",
+"project": "opensandbox-server",
+"version": "1.3.1",
+"license": "Apache-2.0 ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/b1/22/6c56acb30956317aeda60e4b2e1f51fc7e5f380acdbcb7b9fefd5c2ec2da/opensandbox_server-1.3.1-py3-none-any.whl",
+"files": {
+"signing.py": "da2b8ea67cb11f96846f3de5f0af490090b0186a483fbf00001558f2368e3581"
+}
+},
+{
+"id": "e358b579015934c1",
+"split": "train",
+"project": "dbt-dremio",
+"version": "1.11.0",
+"license": "Apache Software License 2.0 (http://www.apache.org/licenses/LICENSE-2.0) ; License :: OSI Approved :: Apache Software",
+"url": "https://files.pythonhosted.org/packages/5d/3d/61c26772d901997163e5d35f0231729502c5bf97d687853bc7f7cfc52210/dbt_dremio-1.11.0-py3-none-any.whl",
+"files": {
+"reflection.py": "7226fbeaa6205186aedbcddbcaa4b7fc80aee72b14247d6db4d57321d20d2cd9"
+}
+},
+{
+"id": "1e0af0b848d61ded",
+"split": "train",
+"project": "comet-ml",
+"version": "3.59.1",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/f6/56/4d383f3625dce3a76f65730d04b06be55c19ee79edf61580035481c5eb01/comet_ml-3.59.1-py3-none-any.whl",
+"files": {
+"view.py": "38712ccf225b37f0fca6f2ab9620f1170eff0bf3a9f036cdacdf9c04db5f1c43"
+}
+},
+{
+"id": "f9766209301284c7",
+"split": "train",
+"project": "aa-taskmonitor",
+"version": "1.1.1",
+"license": "License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/51/ab/1f8cf6367f304b4e2cc592d2cef6a978eb1e9b59eb8780c910f3514d47f8/aa_taskmonitor-1.1.1-py3-none-any.whl",
+"files": {
+"list_queryset.py": "feb84347ca6c553812791ceb11f01e7c7fd925ec9ba140d58d1375c4288b92c2"
+}
+},
+{
+"id": "44abc635307c558c",
+"split": "train",
+"project": "javaproperties",
+"version": "0.8.2",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/fd/be/cf9d60226f19072d6033dd2696782446272c147f4527c1906ae99b784dcc/javaproperties-0.8.2-py3-none-any.whl",
+"files": {
+"util.py": "588e41b5e425b293b09aff10a8fb6519572f36fdd35dc3dd50293837eef31b3f"
+}
+},
+{
+"id": "a129edaebedc9835",
+"split": "train",
+"project": "robotcode-runner",
+"version": "2.9.0",
+"license": "Apache-2.0",
+"url": "https://files.pythonhosted.org/packages/31/7c/8044b80fbf9676e650e2d9cfe90c73e68171a71dd866986e7a39867a7606/robotcode_runner-2.9.0-py3-none-any.whl",
+"files": {
+"_markdown.py": "8de58d547dac4c9290961f1ed3f72f3443527a47ab85241df6f7593bfd593cf3"
+}
+},
+{
+"id": "1db87b19c94344ed",
+"split": "train",
+"project": "qiskit-machine-learning",
+"version": "0.9.1",
+"license": "Apache-2.0 ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/85/a9/fea244c0b368640066280d23e7f17549a843f2e0ea5f72b796901f69d2e2/qiskit_machine_learning-0.9.1-py3-none-any.whl",
+"files": {
+"validation.py": "9244be8ae6e0bcf8c8f995d241c91eecc95b8f75ba0f740cfa700ec790f9396b"
+}
+},
+{
+"id": "bebf39bb0219cd9d",
+"split": "train",
+"project": "onepasswordconnectsdk",
+"version": "2.1.1",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/87/ef/8b8a338e25673885ae7898643c955886a25fc7bce15426ac265e3d5c954b/onepasswordconnectsdk-2.1.1-py3-none-any.whl",
+"files": {
+"item.py": "f663d9ab8e619d3602e69e4d502b4dd4cbed21dc3b7088ad2418a88e5166443e"
+}
+},
+{
+"id": "c93bff987c23aa55",
+"split": "train",
+"project": "deepparse",
+"version": "1.0.0",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/c9/98/525c603ed5ec190f276e682268e50f1f3093d0e64a6b5b98b2ce07ceecdb/deepparse-1.0.0-py3-none-any.whl",
+"files": {
+"formatted_parsed_address.py": "569e2fb19251e0671ea9fe0fb0e803dc789abfb931096675058c9d959b22285a"
+}
+},
+{
+"id": "a9c868ed95f8b0ff",
+"split": "train",
+"project": "pyucis",
+"version": "0.2.2",
+"license": "Apache 2.0 ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/d1/f4/18eeb5976a45ff6eff718991c5d75db22ad70495e5a692247f3c7f26e44b/pyucis-0.2.2-py2.py3-none-any.whl",
+"files": {
+"controller.py": "ae39b64ccfc29d658749058ea31fb5c50f57e00130fae099f2232d0f1a61f8bb"
+}
+},
+{
+"id": "6892ac1bea9c7ef9",
+"split": "train",
+"project": "compliance-trestle",
+"version": "5.2.2",
+"license": "Apache-2.0 ;  ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/e0/f4/1eed9be2591511886f5b21f4ad6d2ffbe8d8fc951b307f1b017a62884425/compliance_trestle-5.2.2-py3-none-any.whl",
+"files": {
+"str_utils.py": "314b43e05e49b104a12a001fb0e8fec007db3c66eca337d2cf1ea6f4df39da08"
+}
+},
+{
+"id": "30b613ddcbc936df",
+"split": "train",
+"project": "marin-core",
+"version": "0.2.511.dev50013586585",
+"license": "Apache License\n                                   Version 2.0, January 2004\n                                http://ww",
+"url": "https://files.pythonhosted.org/packages/bd/57/448d940bf3bd2fc6a76f11a8d822c4712e1715f9c8304279af02e16ab472/marin_core-0.2.511.dev50013586585-py3-none-any.whl",
+"files": {
+"semantics.py": "97413e01f8203a61c0afdefcb29ebc2ccef939b318b06be7f9e2630c1f0c5503"
+}
+},
+{
+"id": "31e030986744ba64",
+"split": "train",
+"project": "ubiquerg",
+"version": "0.9.3",
+"license": "BSD-2-Clause ;  ; License :: OSI Approved :: BSD License",
+"url": "https://files.pythonhosted.org/packages/e8/6f/ab3741724827389a66a3fda618954272051cbe1f51153c457148762941b1/ubiquerg-0.9.3-py3-none-any.whl",
+"files": {
+"collection.py": "aa23ea9c369c9d0d24405d85631187c70dc864d682656b15c144f5ffc95ef91e"
+}
+},
+{
+"id": "452666e3aa165256",
+"split": "train",
+"project": "aiohomematic",
+"version": "2026.12.9",
+"license": "MIT License ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/d2/77/20ef93a8aad7baeb0a5709ba212e42cdf1bc2ccc1ea2d7c74f8bd935637f/aiohomematic-2026.12.9-py3-none-any.whl",
+"files": {
+"mixins.py": "a737ed163adad3f17780d16018ab74ce5dce977dc09a0bbb97b4ba4d878552f7"
+}
+},
+{
+"id": "49467a60d05e279d",
+"split": "train",
+"project": "escapism",
+"version": "1.1.0",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/f8/66/9f198b16f7551271c32ff0961f21388c21b0d8a4796a1aa1d25b25c0340d/escapism-1.1.0-py3-none-any.whl",
+"files": {
+"escapism.py": "d4ff7b2adda363538d159374c531370f3d1d780c6f5b28f12f58e9141684a913"
+}
+},
+{
+"id": "026f297a15a46b39",
+"split": "train",
+"project": "hgvs",
+"version": "1.5.7",
+"license": "Apache License\n                                   Version 2.0, January 2004\n                                http://ww",
+"url": "https://files.pythonhosted.org/packages/83/89/30df47b2d1171fc4822defd72aa800993af1c80e66253342ca16072fd88f/hgvs-1.5.7-py3-none-any.whl",
+"files": {
+"norm.py": "8f97d4e7b418f0c68ea2848b5a8bd916c7712e1c8def2b5fc9bba7d2de1f6961"
+}
+},
+{
+"id": "80bd689104f8087e",
+"split": "train",
+"project": "bedrock-agentcore-starter-toolkit",
+"version": "0.3.15",
+"license": "Apache-2.0 ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/eb/16/436dd53c448fc1770b935cfd6b60cc86f4f3a94b752cbca349adb26dd0cb/bedrock_agentcore_starter_toolkit-0.3.15-py3-none-any.whl",
+"files": {
+"models.py": "30baf05bb7dd967f869ca107a1b41876f1ef4be6804c8a8b7465ace6434fc4ef"
+}
+},
+{
+"id": "fd92d8dd8e7ff0d2",
+"split": "train",
+"project": "pyro-ppl",
+"version": "1.9.2",
+"license": "Apache-2.0",
+"url": "https://files.pythonhosted.org/packages/45/65/bc5253ac2542e25fac17f7ede4946f9f70f5b415fe788f49c3d31e548a58/pyro_ppl-1.9.2-py3-none-any.whl",
+"files": {
+"runtime.py": "860dc2901021b26a4b15c3748856816d0f0d61c0d80ec71d32295a3e6f2640aa"
+}
+},
+{
+"id": "1e1a7c1aec6a35be",
+"split": "train",
+"project": "openlineage-python",
+"version": "1.56.0",
+"license": "Apache-2.0 ;  ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/a4/ac/be8171032c214afdcf29e03f9823cdeda631e4d887a4c408e188543d563a/openlineage_python-1.56.0-py3-none-any.whl",
+"files": {
+"trimmers.py": "176fe4921bc0ea4e35e5bd80bfe56dcd87f1d3f49e0191ee088c480cf340ba1d"
+}
+},
+{
+"id": "e072caab97a590e5",
+"split": "train",
+"project": "ctypesgen",
+"version": "1.1.1",
+"license": "BSD-2-Clause ; License :: OSI Approved :: BSD License",
+"url": "https://files.pythonhosted.org/packages/07/92/f344ba59f3aeb3bb37d05c445229b2a8c25d7bfa61e2759cde7f14a64d9a/ctypesgen-1.1.1-py3-none-any.whl",
+"files": {
+"cdeclarations.py": "f45232235c85d0e1d419a0c780dae5bb4d5cee6cc473876c16fc618322982816"
+}
+},
+{
+"id": "dae9702d4bec4e77",
+"split": "train",
+"project": "pygeomag",
+"version": "1.1.0",
+"license": "License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/65/af/4416ce7b7f2b924d32ae8834d6b76bde02980fca7619fbb26d171140c5b8/pygeomag-1.1.0-py3-none-any.whl",
+"files": {
+"format.py": "8b2bcb05a5e2ce0aec2c39e77506cad3b32f91ce2ba51777baa31bda63b8d752"
+}
+},
+{
+"id": "434f37cded36ed3c",
+"split": "train",
+"project": "konoha",
+"version": "5.7.2",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/0a/04/927c122056882d0257830d837eb3efa6ba5eadfe37a4234bd4f09141b884/konoha-5.7.2-py3-none-any.whl",
+"files": {
+"token.py": "514dd7d48b83d7176e1642bb569a938ca0e898c4b0ec35f279ebb8b8eb62eb72"
+}
+},
+{
+"id": "9233a9dc606b31fd",
+"split": "train",
+"project": "clearml",
+"version": "2.4.2",
+"license": "Apache License 2.0 ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/4c/29/65aef3ed592f0ab2d53fead54792f5ac4e8fdd0baa632470e3eb7e8255cb/clearml-2.4.2-py2.py3-none-any.whl",
+"files": {
+"dicts.py": "bb1a38334beeba64920ad926d206d9b34ca474cdcbab1381da1573ffbdaad2ff"
+}
+},
+{
+"id": "506f79cb84764e7d",
+"split": "train",
+"project": "spatialdata",
+"version": "0.9.0",
+"license": "BSD 3-Clause License\n        \n        Copyright (c) 2022, scverse\u00ae\n        All rights reserved.\n        \n        Redi",
+"url": "https://files.pythonhosted.org/packages/aa/9c/e3dd674b9aa6057563dc22421bba567936d5fb80bc93b1c6995a96f49f2a/spatialdata-0.9.0-py3-none-any.whl",
+"files": {
+"ngff_coordinate_system.py": "843a05f7dc258e97a0032ea2e06b02e82569eefd3b15f0d742810c47360c169e"
+}
+},
+{
+"id": "9cf722ca62e79487",
+"split": "train",
+"project": "pyld",
+"version": "3.3.0",
+"license": "BSD 3-Clause license ; License :: OSI Approved :: BSD License",
+"url": "https://files.pythonhosted.org/packages/ba/96/d4671916dc981b486cd8e919bf9b3be0463faab3d612e5815efaba63c62b/pyld-3.3.0-py3-none-any.whl",
+"files": {
+"nquads.py": "fa8e53d97b70ce64c442aefd2480b3c1ec201d353afca7870d1ec96f71e12a00"
+}
+},
+{
+"id": "9274b2d236e139be",
+"split": "train",
+"project": "collate-sqlfluff",
+"version": "3.6.0",
+"license": "MIT License\n        \n        Copyright (c) 2023 Alan Cruickshank\n        \n        Permission is hereby granted, free",
+"url": "https://files.pythonhosted.org/packages/e0/fe/bceb3aad6c80d52e25d215863e4d4e59593e047d6167340b7b440a2e45c6/collate_sqlfluff-3.6.0-py3-none-any.whl",
+"files": {
+"dict.py": "e10a22e097a4fc2cd584a979ccd526cc807f5364ab754a1aad513a70fbde3772"
+}
+},
+{
+"id": "70c8d37286798d9d",
+"split": "train",
+"project": "bloomfilter-py",
+"version": "2.0.0",
+"license": "MIT License\n        \n        Copyright (c) 2020 OldPanda\n        \n        Permission is hereby granted, free of charg",
+"url": "https://files.pythonhosted.org/packages/a4/09/81d2ea774fe3cab122d8f1739e8a60556fd55f1b7083a345952d3be100e9/bloomfilter_py-2.0.0-py3-none-any.whl",
+"files": {
+"funnel.py": "ab0801d8eafde9e86c840ec99b29c1fd25522b39f08cdc15bf8e036ff48f31c7"
+}
+},
+{
+"id": "90055e397e395e23",
+"split": "train",
+"project": "ghstack",
+"version": "0.18.0",
+"license": "MIT ;  ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/be/d7/8ac59a2bb8e0ea7d01284dc007bfc917ce8219d5927ecb8d905a23961e25/ghstack-0.18.0-py3-none-any.whl",
+"files": {
+"trailers.py": "48aa29f71c1b6b25b241b8f7f0f63ae1090c825f3243cd2c168bf429ad1c1570"
+}
+},
+{
+"id": "6c4e9055e2dd6ff7",
+"split": "train",
+"project": "data-designer-engine",
+"version": "1.2.0",
+"license": "Apache-2.0 ;  ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/8e/d9/fad1a7583c082e7ab099332b49e7c757f84b26173712b30fe9c438ec1d9f/data_designer_engine-1.2.0-py3-none-any.whl",
+"files": {
+"row_group_plan.py": "535759313f32ecdb4062625858ad169cbc0f59479b16ced70818273364f8be74"
+}
+},
+{
+"id": "1567c0ee5ac292d0",
+"split": "train",
+"project": "guardianhub",
+"version": "0.1.796",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/76/89/2e847d75b94f4cc14675f491c63d67324dee293b704c8fbe79f218502f94/guardianhub-0.1.796-py3-none-any.whl",
+"files": {
+"signal_verdict.py": "0dae16fd758684dd377aec07e6130b08495dbe48f9383cc8f4b0d615a11ae53f"
+}
+},
+{
+"id": "0cee3126d8c910c3",
+"split": "train",
+"project": "airbyte-internal-ops",
+"version": "0.149.2",
+"license": "License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/be/1a/1fa71d009984d65497966b7266ad16348c0ec7fb5e9c0d18f0c3ef40bbb2/airbyte_internal_ops-0.149.2-py3-none-any.whl",
+"files": {
+"record_validators.py": "6974881b68595d0eabacfaf808e48d8b7cb73606a9c2b70cfd4d28ea635a07a8"
+}
+},
+{
+"id": "5f9438b813fd12d1",
+"split": "train",
+"project": "fdt",
+"version": "0.3.3",
+"license": "Apache 2.0 ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/c7/ff/fcbe672acd848caddb5877225446fdf0fc1bc0c6c437343e2bde8f7b0aa9/fdt-0.3.3-py3-none-any.whl",
+"files": {
+"header.py": "b84794096a4911d6fcc98bcdc7e8ea9e71da610a273277eb3d9664515b29c4c6"
+}
+},
+{
+"id": "0bef9a5766d66f89",
+"split": "train",
+"project": "epiweeks",
+"version": "2.4.0",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/40/cf/66d80e94012fedb1ad9edb3053281685ad920b14dcd5e7166a48bbd1f168/epiweeks-2.4.0-py3-none-any.whl",
+"files": {
+"epiweeks.py": "ffb8d24f9d698b7e1d18b116ff0f18cf379f91d5875ddfa44f7ee6faadaddbc4"
+}
+},
+{
+"id": "ea11519b3c218816",
+"split": "train",
+"project": "gcloud-aio-datastore",
+"version": "9.4.0",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/32/46/ecb70162f3eab2aca59d1481ff3e196b869f943b1914bba84a76695cfd5f/gcloud_aio_datastore-9.4.0-py3-none-any.whl",
+"files": {
+"query_explain.py": "9c0baff9226fdb20971426d1fd096945600abfbcf5ae9e4b876d4adac049b4c6"
+}
+},
+{
+"id": "2f8655aedd69c2ed",
+"split": "train",
+"project": "textarena",
+"version": "0.7.4",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/26/b4/9a9ba65154aff853c75b3d7324319d168ad9c69c6097f4aa3c16da7d9ef3/textarena-0.7.4-py3-none-any.whl",
+"files": {
+"renderer.py": "0a20c4b8c2e941e536e999ceaa4cff24bc6044e9558c5df1512604cee4a8a967"
+}
+},
+{
+"id": "6e9f0f54fed97098",
+"split": "train",
+"project": "particle",
+"version": "1.1.2",
+"license": "BSD-3-Clause",
+"url": "https://files.pythonhosted.org/packages/f8/c4/fc60109541b2a85d7f36e8638af5624b84886ffb767a10de69575f95b440/particle-1.1.2-py3-none-any.whl",
+"files": {
+"utilities.py": "b9695f7f12927e04a517401e964cae1d1eed1a274b40b0aa27635a47e97c7c52"
+}
+},
+{
+"id": "56bccdabac00600c",
+"split": "train",
+"project": "labelbox",
+"version": "7.20.0",
+"license": "License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/63/78/4b04808b282a2643e3a8f7fa17e46e0dad86d665253af7641190a699566e/labelbox-7.20.0-py3-none-any.whl",
+"files": {
+"export_filters.py": "b50d66020f05ff92817a47ec524021ebd7c57185bab903e5c373d9fc9665435f"
+}
+},
+{
+"id": "0e58e3688889613c",
+"split": "train",
+"project": "redis-om",
+"version": "1.2.0",
+"license": "BSD-3-Clause ; License :: OSI Approved :: BSD License",
+"url": "https://files.pythonhosted.org/packages/83/6c/bab0068d1333fc711309e3c218548654a2c0f143b8cfec4a55dc50f7508b/redis_om-1.2.0-py3-none-any.whl",
+"files": {
+"search_reply.py": "63c245f288cb132c266e98b596f33e276d754ac7fff277c8fd6f0a2d9e2e26bc"
+}
+},
+{
+"id": "715994a9e45c0676",
+"split": "train",
+"project": "drf-api-logger",
+"version": "1.5.1",
+"license": "Apache-2.0",
+"url": "https://files.pythonhosted.org/packages/ce/5c/17b5b21fd5647529057e02198e1c6e04308c949c392ebec0f8ec959a8b30/drf_api_logger-1.5.1-py3-none-any.whl",
+"files": {
+"observability.py": "1b2016ae1e60c70d166f50c1758d2e0b2ebf1018d4e79814ad4646e3094b8a3a"
+}
+},
+{
+"id": "60c7183b9b473207",
+"split": "train",
+"project": "marin-levanter",
+"version": "0.2.511.dev50013586585",
+"license": "License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/2c/62/1c84e61b944fcfa22ce6b5d0c86c2fe1404c9515dfa41763e501a7a62d0a/marin_levanter-0.2.511.dev50013586585-py3-none-any.whl",
+"files": {
+"schedule.py": "01a2faa0d7a0b5cca4aad4cd702ed9aed5114111293970d8ea379d36f40ff281"
+}
+},
+{
+"id": "a2328e50e15a4a70",
+"split": "train",
+"project": "pygeocodio",
+"version": "2.0.1",
+"license": "BSD ; License :: OSI Approved :: BSD License",
+"url": "https://files.pythonhosted.org/packages/e6/09/82c439c509db23ac142e5fc42142cf69313d90aa7e1240d7c895be1818a9/pygeocodio-2.0.1-py3-none-any.whl",
+"files": {
+"data.py": "cc0356929e8e21771b49a422e3711d25a4f23a3d1605df6c9efc77b10afc8344"
+}
+},
+{
+"id": "18caa25fb523ca98",
+"split": "train",
+"project": "allpairspy",
+"version": "2.5.1",
+"license": "MIT License ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/5a/1a/fedf0f2ff77ec65e599112b2d5402fee5c166d9378b51760b696bd8cde1d/allpairspy-2.5.1-py3-none-any.whl",
+"files": {
+"allpairspy/__init__.py": "2b856e1729ab8f506fa593acd6ace552fb70f59b36e7446eba50839f8b61cdc3",
+"allpairspy/__version__.py": "2de0d9c934494d19d99a81aa18815af5721af4d3936a6af828456755fc28cfad",
+"allpairspy/allpairs.py": "65e4b49e02325af2d91c0801b8b86adb640efc366e7ed007287ed44970072b0e",
+"allpairspy/pairs_storage.py": "7c879f43f21548c4a052cd7c3633cd1dc05305fd82aeefeb3438fd7a2b3459c6"
+}
+},
+{
+"id": "801ac51eb145a180",
+"split": "train",
+"project": "conductor-python",
+"version": "2.1.0",
+"license": "Apache-2.0 ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/3b/55/d88588546bd228ac912a42ced2e61146bd6955e506adedfff30af608ef04/conductor_python-2.1.0-py3-none-any.whl",
+"files": {
+"termination.py": "7e5c6aa64c62cf99c66f1f59eab40ca295e9c21304966b3abbd4e5992d9f27bf"
+}
+},
+{
+"id": "61443174ff5775d7",
+"split": "train",
+"project": "pdbufr",
+"version": "0.17.0",
+"license": "Apache License Version 2.0 ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/24/9e/c760a57e7333dbd1257da95e4b1ce0c22652b6d2a01852f49bcb38c83d8c/pdbufr-0.17.0-py3-none-any.whl",
+"files": {
+"param.py": "5bee2573d598dc80a19f43eb30cb90fea6abb32e7920e93bb137e505603658f3"
+}
+},
+{
+"id": "6b20b555703c92b0",
+"split": "train",
+"project": "ms-fabric-cli",
+"version": "1.9.0",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/a2/a6/ce0b4c45d335fe95f0a347d2e5fa88ea05122dc8e4aae9848a3f8179af83/ms_fabric_cli-1.9.0-py3-none-any.whl",
+"files": {
+"fab_exceptions.py": "85826f456cc9f2bfd026950fc0338b04570cf56c571513f1cef1feac386db0dc"
+}
+},
+{
+"id": "0af3e3bdd90d3c41",
+"split": "train",
+"project": "inertia-django",
+"version": "2.0.0",
+"license": "MIT ;  ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/ab/6a/1c28b9b189b1dc5767b34165b01f65ef46aaab6a38ccc5254a0e3717ccf2/inertia_django-2.0.0-py3-none-any.whl",
+"files": {
+"prop_classes.py": "b6fa605c48f2ed4f70f00bd2d4cb9af18bd51f940494c87b791c7c26c6e91c9e"
+}
+},
+{
+"id": "875731f9c1f4197e",
+"split": "train",
+"project": "pyembroidery",
+"version": "1.5.1",
+"license": "License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/7a/fa/e1ffc9cf74ae0c952be6f7147abde060a68d2bb3559170914ac19eb9f854/pyembroidery-1.5.1-py2.py3-none-any.whl",
+"files": {
+"EmbCompress.py": "4bdfcbf008166b06c8a79e9196886ee12ad1659322e61a9b5671d88d85812208"
+}
+},
+{
+"id": "7adfde92a40f451e",
+"split": "train",
+"project": "paver",
+"version": "1.3.4",
+"license": "License :: OSI Approved :: BSD License",
+"url": "https://files.pythonhosted.org/packages/98/1e/37ba8a75bd77ea56a75ef5ae66fe657b79205bbc36556c9456cd641782a4/Paver-1.3.4-py2.py3-none-any.whl",
+"files": {
+"options.py": "8580cc497a6e9d0d65701f2a7b4ad99e063e5546748a1a3e32588364aa86bb12"
+}
+},
+{
+"id": "48ab1adb9225ddf7",
+"split": "train",
+"project": "dbt-trino",
+"version": "1.12.0",
+"license": "Apache License 2.0 ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/82/37/f5c88b22ac0cb337a9cc6e4e389a91363f0f20be4c573f9e7e5dc324c848/dbt_trino-1.12.0-py3-none-any.whl",
+"files": {
+"row_type_utils.py": "270bbcc8477a48889a78cb0f5d9e6072afe507727927fa3087f750f8ee1903b9"
+}
+},
+{
+"id": "656dcb13b96d2c70",
+"split": "train",
+"project": "py-cid",
+"version": "0.6.0",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/30/a5/c0b715cda6eebe91b8da1e6310ea551200590b82d0cf59d46dc06fff7039/py_cid-0.6.0-py3-none-any.whl",
+"files": {
+"base58.py": "32723691a480d806cfd695ed3ced69bbd798bcf8810faa5242a1b84ede8ca622"
+}
+},
+{
+"id": "07b3a4565da7df9e",
+"split": "train",
+"project": "pytools",
+"version": "2026.1.1",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/bb/45/32a4b57ff351213094a533067db1846494db9bba5f3348b75223b94f3d22/pytools-2026.1.1-py3-none-any.whl",
+"files": {
+"codegen.py": "29667723ea4a06c307b5b3ed1ac15be419b54323243e8fe684a8c32c0061a7e5"
+}
+},
+{
+"id": "336d96f5a31540d1",
+"split": "train",
+"project": "buildpg",
+"version": "0.4",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/31/5a/c5ecd08a0c9b4dfece3b41aeefc3770968b4a2da1784941c9c8dd1c65347/buildpg-0.4-py3-none-any.whl",
+"files": {
+"components.py": "e6136af1f13fadf817440e556b57912ad668fdf9e2717ed330de6c320c3101df"
+}
+},
+{
+"id": "87164f33ad7edfa1",
+"split": "train",
+"project": "py-multihash",
+"version": "4.0.0",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/58/63/7c8a5484efb26e8e8342d41e8ffd891df010986fc198cc1e8c9cc21fc768/py_multihash-4.0.0-py3-none-any.whl",
+"files": {
+"base58.py": "88108486509debbffb85df5f91ca76a24f3fee5b61805f6cf056a03fcd041167"
+}
+},
+{
+"id": "0ca60f11ac32d19d",
+"split": "train",
+"project": "english",
+"version": "2020.7.0",
+"license": "Apache License, Version 2.0 ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/05/1d/f1dd2cbd075c049a753815a0d1f29f29be3c09a62fb01a9ba74356bfee08/english-2020.7.0-py2.py3-none-any.whl",
+"files": {
+"english/__init__.py": "9cdee518f0cb5c93c4f1acf73c3255412b68db1fe362c7b519375aa142e218ce",
+"english/casing.py": "e491094761f37dedae69546b97ef83514c06138a826c476a1925fcbbae06be75",
+"english/text.py": "e946beb048e2b11b175ff02a732c2698eb8d51544494c941feaa14d8d0383ff1"
+}
+},
+{
+"id": "9df938f37c084c8b",
+"split": "train",
+"project": "ipython-genutils",
+"version": "0.2.0",
+"license": "BSD ; License :: OSI Approved :: BSD License",
+"url": "https://files.pythonhosted.org/packages/fa/bc/9bd3b5c2b4774d5f33b2d544f1460be9df7df2fe42f352135381c347c69a/ipython_genutils-0.2.0-py2.py3-none-any.whl",
+"files": {
+"ipstruct.py": "8add019b3d8b364adf83f5d12eeb1e4f23ebf3dfc63bcf687bf7b5e714c06ed9"
+}
+},
+{
+"id": "a2bf3e83a1fa590a",
+"split": "train",
+"project": "jupytext",
+"version": "1.19.8",
+"license": "MIT License\n        \n        Copyright (c) 2018-2026 Marc Wouts\n        \n        Permission is hereby granted, free o",
+"url": "https://files.pythonhosted.org/packages/af/31/fa69357e2409ecc9b25ef1de08b4ec6e4243d8a5a73c89a95fd5f8d04c88/jupytext-1.19.8-py3-none-any.whl",
+"files": {
+"languages.py": "dd7dcea120771a4743830a62694ecf230bf213d143390763e558168110cf1797"
+}
+},
+{
+"id": "e38e6e259ef911bd",
+"split": "train",
+"project": "google-cloud-ndb",
+"version": "2.7.2",
+"license": "Apache 2.0 ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/55/5a/33c07059c3251012d9fb9a1516580ef9600eb69d8bb5cb5f18f60a90d86f/google_cloud_ndb-2.7.2-py3-none-any.whl",
+"files": {
+"_legacy_protocol_buffer.py": "fda4cc56ba9c579435d10393a40fbb0eddcb84feaf74d5294290aa01fd0bd5f5"
+}
+},
+{
+"id": "b5b67fd8d8def722",
+"split": "train",
+"project": "appthreat-vulnerability-db",
+"version": "7.0.9",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/6c/00/9653e8d1da18ca114ece3e70896acfc19f231bd61c88acc30614f3a26956/appthreat_vulnerability_db-7.0.9-py3-none-any.whl",
+"files": {
+"cpe.py": "d5d9647a79d765c4b6ab7e7dda123b52845f2fe77d86d6b8e4471ee9fb41a41b"
+}
+},
+{
+"id": "c6925abc26b0eb10",
+"split": "train",
+"project": "kr8s",
+"version": "0.20.15",
+"license": "BSD-3-Clause",
+"url": "https://files.pythonhosted.org/packages/59/08/4247abe88116c1e59dd9b62992d8a69b7178f4046c85cca03eda7e3d87e3/kr8s-0.20.15-py3-none-any.whl",
+"files": {
+"_data_utils.py": "2132428199a89360c69fea16467e4f98719f8b0136c2a549bfc758c2988c8c89"
+}
+},
+{
+"id": "f6c226226c1905b0",
+"split": "train",
+"project": "async-substrate-interface",
+"version": "2.2.1",
+"license": "MIT License\n        \n        Copyright (c) 2025 Opentensor\n        \n        Permission is hereby granted, free of cha",
+"url": "https://files.pythonhosted.org/packages/8f/f9/bfb9103ce9c991196367468aa203f658494b83413e6b5c6668a9cb11cfce/async_substrate_interface-2.2.1-py3-none-any.whl",
+"files": {
+"receipt.py": "e3262ac2156df7066ad5376a80c9bf40ebe34371c3012361de53b0adcfa4786a"
+}
+},
+{
+"id": "8daf44d22c1d4cfc",
+"split": "train",
+"project": "docstring-parser-fork",
+"version": "0.0.16",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/c1/69/427c34e61827818942b48ececd7c892b8f58ba4ce4cfc89ba9fd8dbe8a8d/docstring_parser_fork-0.0.16-py3-none-any.whl",
+"files": {
+"common.py": "79494e60a50b8ff8cdd91609833e82de06ffde04826e328365a1a2a59670c2d9"
+}
+},
+{
+"id": "9ca78c2a3df90587",
+"split": "train",
+"project": "modin",
+"version": "0.37.1",
+"license": "Apache 2",
+"url": "https://files.pythonhosted.org/packages/39/98/027653454863ee32379faa5b9242ab4e9540c4da2a9427d0ceaa5169478b/modin-0.37.1-py3-none-any.whl",
+"files": {
+"parsing.py": "97e4b220cc6ee3a946b62b45d0bf41d33317aaeed53e60b3bcb1d7f85dd37979"
+}
+},
+{
+"id": "e4d0a3cc4063921e",
+"split": "train",
+"project": "ecs-logging",
+"version": "2.3.0",
+"license": "License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/16/6f/187826c34511e73c7b9f9595465fd8a029ed467c8c2e57ef76f7dbc8a810/ecs_logging-2.3.0-py3-none-any.whl",
+"files": {
+"_utils.py": "6aef05a2f70f43f739f28022b3639c9032ad215c0e546ff1d201bfa6c4a7dc40"
+}
+},
+{
+"id": "e4ab1d21e5f5c063",
+"split": "train",
+"project": "fastapi-mcp",
+"version": "0.4.0",
+"license": "MIT License\n        \n        Copyright (c) 2024 Tadata Inc.\n        \n        Permission is hereby granted, free of ch",
+"url": "https://files.pythonhosted.org/packages/29/83/6bf02ff9e3ca1d24765050e3b51dceae9bb69909cc5385623cf6f3fd7c23/fastapi_mcp-0.4.0-py3-none-any.whl",
+"files": {
+"utils.py": "9e1bea0b400f261acaa1e4a8d8051de888ee3b5b67dbbe090dac5042a93d6e95"
+}
+},
+{
+"id": "a7991d97d18cbde9",
+"split": "train",
+"project": "pyfastner",
+"version": "1.0.10",
+"license": "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/  TERMS AND CONDITIONS FOR USE, REPRODUCTION",
+"url": "https://files.pythonhosted.org/packages/41/90/d9e2d9439ee6c22562a0b175e0fdd503304b60cec22b8a484955aeac7659/PyFastNER-1.0.10-py3-none-any.whl",
+"files": {
+"WildCardFunctions.py": "10dc737476b93af0c5aec419cd96a9fd2a0cb9d5180b338a24a0aa757623e288"
+}
+},
+{
+"id": "cd69bf0e7b8a23b0",
+"split": "train",
+"project": "apache-ranger",
+"version": "0.0.13",
+"license": "Apache-2.0",
+"url": "https://files.pythonhosted.org/packages/23/13/4827730627bd1593dfa2ff3d74d1fafe2220376f25a4a0f2b9f712b4ca7a/apache_ranger-0.0.13-py3-none-any.whl",
+"files": {
+"utils.py": "51c1c2c99f2e828502ba238865121291fff67ccf29cdb4a14fcdd37317b3c9f3"
+}
+},
+{
+"id": "f7afac282deb1bf0",
+"split": "train",
+"project": "indra-ocr",
+"version": "1.3.1",
+"license": "Apache-2.0",
+"url": "https://files.pythonhosted.org/packages/99/4d/f2e8a33706bdc8e960ac7e4f484254867a3a492562ae0b25cb3da562646f/indra_ocr-1.3.1-py3-none-any.whl",
+"files": {
+"vocab.py": "3d8e7a655f89b5e0e535c945bd811c779ace4381b4cf9d22fa9216938c6950e7"
+}
+},
+{
+"id": "a4b953db3aee9179",
+"split": "train",
+"project": "reportportal-client",
+"version": "5.8.0",
+"license": "Apache-2.0",
+"url": "https://files.pythonhosted.org/packages/ad/c5/cf604b4ccc8239d676bc110258178ef7aae02040bf855ebb6c70c6f5b007/reportportal_client-5.8.0-py2.py3-none-any.whl",
+"files": {
+"markdown_helpers.py": "7f50310003a30ed925fea00913455b0828382ade1107d92a71ae96d284dd2b68"
+}
+},
+{
+"id": "902bcbfcdd1f6e5d",
+"split": "train",
+"project": "awkward",
+"version": "2.15.1",
+"license": "BSD-3-Clause",
+"url": "https://files.pythonhosted.org/packages/39/f7/a772195f7badc2dca53ddb27dca1ffaca804c089b533ed09c3eeed0b22d1/awkward-2.15.1-py3-none-any.whl",
+"files": {
+"core.py": "45443b55bae4d0252ca7e06f2af40cf4775a22f6b81545e62dc59509fcb7af68"
+}
+},
+{
+"id": "b85385b096307106",
+"split": "train",
+"project": "monocle-apptrace",
+"version": "0.8.16",
+"license": "Apache-2.0 ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/49/c5/0b7ebfb77c9a09e786032174a7170771930fbc70421691686e6faf4a2f76/monocle_apptrace-0.8.16-py3-none-any.whl",
+"files": {
+"rules.py": "59768568ee7213e29cc92d233f5505d5e1c1df03472c597cca43097929d3445a"
+}
+},
+{
+"id": "eeb032497fd3ae4d",
+"split": "train",
+"project": "azure-ai-evaluation",
+"version": "1.18.12",
+"license": "MIT License ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/44/a3/15270266c5ea82e7db930f6a504553781c949c0c85af42954445460478fc/azure_ai_evaluation-1.18.12-py3-none-any.whl",
+"files": {
+"_utils.py": "d7a365b65cb0a5b32da05b542f04caa9e51182e212d6448a4a8de0f2e295f130"
+}
+},
+{
+"id": "fce40fb62eb3456e",
+"split": "train",
+"project": "fi-instrumentation-otel",
+"version": "1.5.2",
+"license": "Apache-2.0 ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/cc/61/8d880187abb6c7cd38eb1b1ed374f692439c113474393ce8b4bef477a1ac/fi_instrumentation_otel-1.5.2-py3-none-any.whl",
+"files": {
+"pii_redaction.py": "0f26b02770732b99716dd5cfa8c2cab890b5345433234cd31447d5e9e7d8827b"
+}
+},
+{
+"id": "d75610e20e7da6e3",
+"split": "train",
+"project": "import-deps",
+"version": "0.5.1",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/25/b4/83fc93d68ca4ad473ff38294666359cb0c8381d2b2ef9012bde6b2c577ab/import_deps-0.5.1-py3-none-any.whl",
+"files": {
+"graph.py": "acc9715c4501842254b97c41847da0d342f63d80bcd2fed019fc4ec538c63f86"
+}
+},
+{
+"id": "f2e1a7e92e67d47c",
+"split": "train",
+"project": "torchtnt",
+"version": "0.2.4",
+"license": "BSD-3 ; License :: OSI Approved :: BSD License",
+"url": "https://files.pythonhosted.org/packages/b1/20/d8b33d11f38515ef88a84ac32e1809de110440278cd35c30d3f1ca511397/torchtnt-0.2.4-py3-none-any.whl",
+"files": {
+"progress.py": "9d73c05761996e5fe870ae73ec3ccc8aa277a24947faf25e38f181d9cb9a40c6"
+}
+},
+{
+"id": "97ecea1553923e89",
+"split": "train",
+"project": "path",
+"version": "17.1.1",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/7c/50/11c9ee1ede64b45d687fd36eb8768dafc57afc78b4d83396920cfd69ed30/path-17.1.1-py3-none-any.whl",
+"files": {
+"masks.py": "85dd02c3475e3aeead2a42e81ce8934a030eb7078b6dde8157f6199b669fe083"
+}
+},
+{
+"id": "d00dca196fcfa802",
+"split": "train",
+"project": "traceloop-sdk",
+"version": "0.64.1",
+"license": "Apache-2.0",
+"url": "https://files.pythonhosted.org/packages/57/49/b2a7bd5af34af9a6a1ca8a76f5e9a871fa262e3fd8e9c516494e2d89e6fe/traceloop_sdk-0.64.1-py3-none-any.whl",
+"files": {
+"field_mapping.py": "4760dc7b66fb0a71d7b0cdcc3f799067e2a1409739b4582a2bb47cf77416f4a4"
+}
+},
+{
+"id": "d3a64ed20a39157c",
+"split": "train",
+"project": "gliner",
+"version": "0.2.30",
+"license": "Apache-2.0",
+"url": "https://files.pythonhosted.org/packages/15/ea/6e5cfe1eda660db6e9418db102193fd044f32308522ada59998ded7a1a3a/gliner-0.2.30-py3-none-any.whl",
+"files": {
+"python_labels_trie.py": "8507f5c29d7056f6f030cb2d37e6084d95e8ff964c0418abd23320de0ffb04e4"
+}
+},
+{
+"id": "810f742ee89de718",
+"split": "val",
+"project": "terminaltexteffects",
+"version": "0.15.0",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/ba/e8/89035cd56a3ef4fe1c2dbf790e1a2c78d4e922d3dbfc048e314e40c22b1a/terminaltexteffects-0.15.0-py3-none-any.whl",
+"files": {
+"geometry.py": "76c7cf9a495915d99b47adbfe7a53a71dc5701930725dba33209af4035534630"
+}
+},
+{
+"id": "30476a39fdf30e0c",
+"split": "val",
+"project": "ldfparser",
+"version": "0.26.0",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/15/a1/27c234c74f338e367762837e1d9ddef9ba3bcb8066c1ccce028d7747eaa0/ldfparser-0.26.0-py3-none-any.whl",
+"files": {
+"lin.py": "81655b3d946b448c8d5db4edae4a0b8ac912285e57519f8a28c4f1ab402a2db0"
+}
+},
+{
+"id": "ced2f2dc9e729200",
+"split": "val",
+"project": "eniris",
+"version": "0.9.8",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/3e/51/46834735f9675d51efd5d0e579ae3e0fb7ce1b827f79c2f43248ce9c7c7e/eniris-0.9.8-py3-none-any.whl",
+"files": {
+"namespace.py": "0c7b1eedab2117d6289760b488afd05227fd2aeff7bab1efc95eb37e21bb3153"
+}
+},
+{
+"id": "bbb75ae5f4390a14",
+"split": "val",
+"project": "linode-api4",
+"version": "5.50.0",
+"license": "BSD-3-Clause ; License :: OSI Approved :: BSD License",
+"url": "https://files.pythonhosted.org/packages/e8/2f/9a79de42a355a44eda2fd5a9725aa1c5c9002291c83e59c21d622cdf06ee/linode_api4-5.50.0-py3-none-any.whl",
+"files": {
+"filtering.py": "6630f725f44d36124da834d2fad40283a5b2d4a2e2289fafab3a2194d009c6f5"
+}
+},
+{
+"id": "0a09e6b5b30fae89",
+"split": "val",
+"project": "python-backoff",
+"version": "3.1.0",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/f7/2c/f071d2845ebb5b18b25d37873d0e7f34b12ef72518bc962c5bbf99abe48a/python_backoff-3.1.0-py3-none-any.whl",
+"files": {
+"_wait_gen.py": "944032a9c15d487f1c823368b413216f46d668ae1f371ce50996f296f18de507"
+}
+},
+{
+"id": "154fe0d55a868e39",
+"split": "val",
+"project": "dict2xml",
+"version": "1.7.8",
+"license": "MIT ;  ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/a3/59/99390417ab1c8c118f6dad436aa9e85509b66ce1a80e130c8b61cf3b15bc/dict2xml-1.7.8-py3-none-any.whl",
+"files": {
+"dict2xml/__init__.py": "5f9fa788fed8d383b54920eac65662f3275ee4354c3e2f7a92680c9061a6d515",
+"dict2xml/logic.py": "f6da40a803af8c537d39065c3a763d974c419c52d2d46e2f978bc29b89a76647",
+"dict2xml/version.py": "a9a43970e9e72a553d9bfd7bfa9969fd1a4eb5ac73b4da8b9cc2d6ed79b00e38"
+}
+},
+{
+"id": "fbde81fa464e2a57",
+"split": "val",
+"project": "xsdata",
+"version": "26.12",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/a1/ca/781ab1a7cf9874877fabbc55da06245ed3e3484c57bbdf7c38776a290b91/xsdata-26.12-py3-none-any.whl",
+"files": {
+"dates.py": "a85ef09ed9f3d48eb3a2b0fbca55f60e7c63416b6d06a81829cfcd2797d906c1"
+}
+},
+{
+"id": "e6ceb56501bc4bd5",
+"split": "val",
+"project": "pydrive2",
+"version": "1.21.3",
+"license": "Apache License 2.0",
+"url": "https://files.pythonhosted.org/packages/8c/de/eef2e2661371b02d4231c5cacbb758a52ea9ea98cb5f52d69298641e2631/PyDrive2-1.21.3-py3-none-any.whl",
+"files": {
+"apiattr.py": "c7aa1bd97560239c7bc2f76d25a569376398be5685d867378699ab4c27d920ef"
+}
+},
+{
+"id": "68eb3b76383630b9",
+"split": "val",
+"project": "osm2geojson",
+"version": "0.3.2",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/67/ad/f9f1d867d0d308b8506c961731410c248b5002dad5dab7419cf67080ff00/osm2geojson-0.3.2-py3-none-any.whl",
+"files": {
+"parse_xml.py": "eba5e456274150e871ef9848c4e7159c6ebd0fe2703633a05ef0b320166d2062"
+}
+},
+{
+"id": "0d405c8631dd04e9",
+"split": "val",
+"project": "uptime-kuma-api-v2",
+"version": "1.0.3",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/a3/14/2b6fe7993c36a78506c3d9b4870273295770dfed4142ad1a222bfb578573/uptime_kuma_api_v2-1.0.3-py3-none-any.whl",
+"files": {
+"docstrings.py": "7120cd04fbe4af0cce634f98ca8e1b7313cd43761b7c7018cb9e4a2463885f77"
+}
+},
+{
+"id": "508be57869a6964e",
+"split": "val",
+"project": "alibabacloud-oss-v2",
+"version": "1.4.2",
+"license": "Apache License 2.0 ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/6f/8c/07471f410f14ce3f597358b9c0d76b35ab9f9757ef33fa83c29d7edd2fa2/alibabacloud_oss_v2-1.4.2-py3-none-any.whl",
+"files": {
+"arn.py": "367df54c46413ff35582f7598621d026809b6ac47a6a50534deeefb671da128f"
+}
+},
+{
+"id": "2313fc8bd52b165f",
+"split": "val",
+"project": "ag-ui-a2ui-toolkit",
+"version": "0.0.6",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/6e/22/5ee5d58ae73bd25963c28e59e577186ae0be5dc540451d1280ecce6016ab/ag_ui_a2ui_toolkit-0.0.6-py3-none-any.whl",
+"files": {
+"validate.py": "a49284ab2da69752b3fe20bc2b5ccbd98648586c1b5c5a136cb666e69be76e56"
+}
+},
+{
+"id": "36fe2fcf7950dc87",
+"split": "val",
+"project": "encord",
+"version": "0.2.7",
+"license": "Apache Software License ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/b1/54/1258a3183e1d4759e7732693716224030d250cc1128ecbed0b4fdbc30c4d/encord-0.2.7-py3-none-any.whl",
+"files": {
+"frames.py": "30456605738c7d1aa06e7e2fbaea9d8ce822da776314e8c1f183e8b30bd693c9"
+}
+},
+{
+"id": "f7ef32684b5c7a51",
+"split": "val",
+"project": "observable",
+"version": "1.0.3",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/45/7c/b4b63f447378e8a0ebcd338d90f9389f57fb23253127425beacf0129edcb/observable-1.0.3-py2.py3-none-any.whl",
+"files": {
+"observable/__init__.py": "ddc2ae59e4b564b723971de7c78dfedd0282042c979f991b689d4a630c308aab",
+"observable/__version__.py": "c5aecbb1b511636c915e3b87e4647a53b0d0e2140975a28f7b3cde2f39e40423",
+"observable/core.py": "03ba7169b1d354cfbfd53fd5ee605a978db16ee33408c55b9640cdd5e927b088"
+}
+},
+{
+"id": "0f6182195fd6c457",
+"split": "val",
+"project": "django-etc",
+"version": "1.6.0",
+"license": "BSD-3-Clause ;  ; License :: OSI Approved :: BSD License",
+"url": "https://files.pythonhosted.org/packages/db/22/db43d3b8f55f511a070b0fa30fd11ceb6946416bc51c0b6eae0b2e355bd7/django_etc-1.6.0-py3-none-any.whl",
+"files": {
+"choices.py": "cb951fbf635cf5214ce733d3bd5f6c8c9a55a11bcd1fcebcc2a9a28b9d60708f"
+}
+},
+{
+"id": "5e8b69564b0a6b76",
+"split": "val",
+"project": "iterproxy",
+"version": "0.3.1",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/c5/1a/0076370bd1c7f16bab017378d5258b7396a70d5552296399e644da2b7421/iterproxy-0.3.1-py2.py3-none-any.whl",
+"files": {
+"iterproxy.py": "109cb9526b16a0373df4ae4782c78a21f146cc3b9a06cd269ca103aa7b854c4e"
+}
+},
+{
+"id": "7e82a427d83281b8",
+"split": "val",
+"project": "aws-croniter",
+"version": "2.1.1",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/7a/56/6d95424c044522cfaf57a71b66090cab98b914700fd845ef2600c1b5852f/aws_croniter-2.1.1-py3-none-any.whl",
+"files": {
+"conflict_models.py": "c331aa8e9e827fb76025655d59d26ccfdce7e78e374a108624e68a4ed28437d4"
+}
+},
+{
+"id": "70827652705c10e7",
+"split": "val",
+"project": "standard-chunk",
+"version": "3.13.0",
+"license": "PSF-2.0 ; License :: OSI Approved :: Python Software Foundation License",
+"url": "https://files.pythonhosted.org/packages/7a/90/a5c1084d87767d787a6caba615aa50dc587229646308d9420c960cb5e4c0/standard_chunk-3.13.0-py3-none-any.whl",
+"files": {
+"chunk.py": "527fadf13fcdfcd4b3d6a5282515bdfa947462ac99a81d1a0a55de8f93d89a8c"
+}
+},
+{
+"id": "75e0fc3a1fd2f39a",
+"split": "val",
+"project": "crawl4ai",
+"version": "0.9.6",
+"license": "Apache-2.0",
+"url": "https://files.pythonhosted.org/packages/a2/9f/86b352e11d898d9a2d0249c1ff4d3408aac0646a45a9a69115329891ba80/crawl4ai-0.9.6-py3-none-any.whl",
+"files": {
+"utils.py": "da4c73301a8d0d577026081d8cc7a6dd2b8be116b32de0635195526c040a686f"
+}
+},
+{
+"id": "fbd87d101f66b5ed",
+"split": "val",
+"project": "code-sandboxes",
+"version": "1.13.0",
+"license": "BSD 3-Clause License\n        \n        Copyright (c) 2025, Datalayer\n        All rights reserved.\n        \n        Red",
+"url": "https://files.pythonhosted.org/packages/a7/a4/96c6dbf05a68da63ad7c3c5ad5a7d31a80f174469def7e536f2b93b056f4/code_sandboxes-1.13.0-py3-none-any.whl",
+"files": {
+"lifecycle.py": "fc853b7a5999c3eaa0136dcc457563df174c058952bb880d1e3c46bd4ee47cc9"
+}
+},
+{
+"id": "4966e730e1774ef5",
+"split": "val",
+"project": "aristaproto",
+"version": "0.1.6",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/b0/19/bba3036b573be52fedbae73f174c84b32b879a4e6fbd8a07dd70e2e0eb81/aristaproto-0.1.6-py3-none-any.whl",
+"files": {
+"module_validation.py": "79a4d1f22e9e50c9d7898b57066316bd350242d9c94fa16e4d4cbf5d71020483"
+}
+},
+{
+"id": "cff9596a77fbf5b1",
+"split": "val",
+"project": "ko-speech-tools",
+"version": "0.1.1",
+"license": "Apache-2.0",
+"url": "https://files.pythonhosted.org/packages/cc/11/4b4b073167374e1d5e7bf2aa138dc8f3e864c26ee4419d95fb4bf92ce7d8/ko_speech_tools-0.1.1-py3-none-any.whl",
+"files": {
+"romanize.py": "493dfd9637fffb81469657c33f484364b6647aeeabbc07e255edc2be8edc52cb"
+}
+},
+{
+"id": "5955828c4fe41519",
+"split": "val",
+"project": "rebulk",
+"version": "6.0.4",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/0d/4b/69571b283f47d71d3383a92e4eb9b3726d9064b3f3c7c9e186c4174631d4/rebulk-6.0.4-py3-none-any.whl",
+"files": {
+"utils.py": "74cd43f264ab6fc1eaa9ad26efcb1b8b44f75ec212ea450f5fce58dec80aa66a"
+}
+},
+{
+"id": "0e1f9d147a9a8bc1",
+"split": "val",
+"project": "pyvsc",
+"version": "1.1.0",
+"license": "Apache-2.0",
+"url": "https://files.pythonhosted.org/packages/90/80/8cce268753b58f35b131195663b11f292c95ff8826b4fe80c5edc61fe5e4/pyvsc-1.1.0-py3-none-any.whl",
+"files": {
+"rangelist_model.py": "ebf5061677c8443dd0d32c15fb6a0c8857b4c61b2c6355a6b6dd893d097decc8"
+}
+},
+{
+"id": "ecc7ad3d48f69602",
+"split": "val",
+"project": "coola",
+"version": "1.1.10",
+"license": "BSD-3-Clause ;  ; License :: OSI Approved :: BSD License",
+"url": "https://files.pythonhosted.org/packages/78/11/04a9b801af715e5134ad9ee3e8ba1d05df7387724a6e8fcd412d0f107bba/coola-1.1.10-py3-none-any.whl",
+"files": {
+"format.py": "672b4222c25468e038845297732e5eb978a300b916b811ca8268988585ef9744"
+}
+},
+{
+"id": "22c5acfd4a245ded",
+"split": "val",
+"project": "tensorcircuit-nightly",
+"version": "1.11.0.dev20261216",
+"license": "Apache-2.0",
+"url": "https://files.pythonhosted.org/packages/1c/b5/ffd464b92008ab7af61c566a9892417e2173c40199ea77d11e322a71dc4a/tensorcircuit_nightly-1.11.0.dev20261216-py3-none-any.whl",
+"files": {
+"symmetry.py": "2e9974974bb5ed2df3c172d931e9af63f625d77b3af5e74d4ed498c0a1d03ccd"
+}
+},
+{
+"id": "3fcfd28c44363868",
+"split": "val",
+"project": "dendropy",
+"version": "5.1.3",
+"license": "BSD ; License :: OSI Approved :: BSD License",
+"url": "https://files.pythonhosted.org/packages/34/d7/238ae3126686e9b16baed14d8d2da29cea91e7fb59ae1780622a88396bd1/dendropy-5.1.3-py3-none-any.whl",
+"files": {
+"textprocessing.py": "cd4ef976668bcf5de326c4e76cb686418cc409fead320672369343d257acce3a"
+}
+},
+{
+"id": "74d453e932cc6d7a",
+"split": "val",
+"project": "sensai-utils",
+"version": "1.6.0",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/3f/85/5a634f5bae4e73c9d11dd7d613338c0414d07455a1a211175bcc52e66aec/sensai_utils-1.6.0-py3-none-any.whl",
+"files": {
+"sequences.py": "d4f6638c6810b8defe43390b0984ad0321081f4460dedef7731959595bced551"
+}
+},
+{
+"id": "ab7f3c55e0a2a4e7",
+"split": "val",
+"project": "django-cotton",
+"version": "2.10.0",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/77/dd/ed19ac2dfcb7da974659404adc37147ac77da330dc02576d18e8c623aefb/django_cotton-2.10.0-py3-none-any.whl",
+"files": {
+"compiler_regex.py": "2ad75c641717fe954d3a9d68a75ab91e69e6bb6ac39871ab3033ac7e2ac0850a"
+}
+},
+{
+"id": "67ebc1ec3e0f12ab",
+"split": "val",
+"project": "marimo-lens",
+"version": "0.2.6",
+"license": "Apache-2.0 ;  ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/0b/23/60d82c0d9018165fc7939c8cdc5eaa21f55630347423f219e5f5b5aff600/marimo_lens-0.2.6-py3-none-any.whl",
+"files": {
+"controls.py": "fa09fcbb02923c1948580150f3d3075f3edd0287085e71df64a22d44242a0d0a"
+}
+},
+{
+"id": "26df1f1b0f0142b0",
+"split": "val",
+"project": "whisper-normalizer",
+"version": "1.0.1",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/ab/3b/90273eb673d80cd3e8e6f82a030ae903207be786b9aad07b47017a0786ec/whisper_normalizer-1.0.1-py3-none-any.whl",
+"files": {
+"evaluation.py": "daed31cb8e45130c78cb5f5e370fc79ebe975fd3f9601ab28ba6d87878f6ff8f"
+}
+},
+{
+"id": "546871b07753fd3f",
+"split": "val",
+"project": "qq-botpy",
+"version": "1.2.1",
+"license": "Tencent ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/94/2e/cf662566627f1c3508924ef5a0f8277ffc4ac033d6c3a05d1ead6e76f60b/qq_botpy-1.2.1-py3-none-any.whl",
+"files": {
+"flags.py": "dabf8cd10b6209625abecdfe7ccb404d11ff8e8a714507ac3ca7cc72be93ca47"
+}
+},
+{
+"id": "28cfcac340165a8f",
+"split": "val",
+"project": "cuequivariance",
+"version": "0.14.0",
+"license": "Apache License\n                                   Version 2.0, January 2004\n                                http://ww",
+"url": "https://files.pythonhosted.org/packages/ff/31/b0ba8a4df9db06fc9c5d433878af562f4010170f2a701ccdffb220ae400e/cuequivariance-0.14.0-py3-none-any.whl",
+"files": {
+"operation.py": "7879498730ee7be2a6b258df5be2029a9fafa5716f194d2d633524bc626fa4ef"
+}
+},
+{
+"id": "28918fc56ab421d1",
+"split": "val",
+"project": "blacksheep",
+"version": "2.6.4",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/3c/63/7dc5dfb2282c877bf76a9347fcf5b9cbbcd300c56b4ac12f61a7832aaeb7/blacksheep-2.6.4-py3-none-any.whl",
+"files": {
+"headers.py": "4442ad6e8d88d2cf23562fb52afa258d94adc0803d834b8f62e8ba74ee7db1aa"
+}
+},
+{
+"id": "7d014cdae723831d",
+"split": "val",
+"project": "commit-check",
+"version": "2.28.0",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/c9/91/165c5bf754123f19eccd59e58c6c36528afd7bda02e2424ed5c72313f87e/commit_check-2.28.0-py3-none-any.whl",
+"files": {
+"fixes.py": "0696dda07b0a0f2c3659fb2aca6c18a67ad6ef76877420c6afcb4c17a1e8d915"
+}
+},
+{
+"id": "c49659d4d4d9ec5d",
+"split": "val",
+"project": "amazon-textract-response-parser",
+"version": "1.0.3",
+"license": "Apache License Version 2.0 ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/84/ef/6c18d048a64e1a7b8372ebaf154f989299110fa5909b4893f06e99db588b/amazon_textract_response_parser-1.0.3-py2.py3-none-any.whl",
+"files": {
+"a2irp.py": "2f61c64bd887e96a8b4f5e1a5bf69be472cf243b725d4b12e8cd0f1469765bb8"
+}
+},
+{
+"id": "985b265c7c096ead",
+"split": "val",
+"project": "casefy",
+"version": "1.1.1",
+"license": "MIT License\n        \n        Copyright (c) 2022-2025 Diego Miguel Lozano\n        \n        Permission is hereby grante",
+"url": "https://files.pythonhosted.org/packages/df/91/5af49c3e8269c2be2664d3d910226fef465b5cc6bfeb6a16912f8b06d7a8/casefy-1.1.1-py3-none-any.whl",
+"files": {
+"casefy/__init__.py": "10564666dcf0e2d36b8b3ac59e16192f7012a2d6793944c4d163d7cd59fce08b",
+"casefy/casefy.py": "4bcdc29cdfdacb47511e3e09bce3e9926bfbe13dfc595a09298238a1acae9b6d"
+}
+},
+{
+"id": "d64cf74c76dec8b6",
+"split": "val",
+"project": "pyjsonpatch",
+"version": "0.1.3",
+"license": "Apache License\n                                   Version 2.0, January 2004\n                                http://ww",
+"url": "https://files.pythonhosted.org/packages/94/6b/47bd557d73d81731557f37ff5a95fdcca72371723d556a19a133c07167e6/pyjsonpatch-0.1.3-py3-none-any.whl",
+"files": {
+"pyjsonpatch/__init__.py": "87eb9faeb82ed614133c172891a18063ae09766a5f17c8baf20117f7e466ed60",
+"pyjsonpatch/apply.py": "6a204bc1f366db43dfd18419f0ab4ce6a4ef97098f2e5b83c4f6e056e34f8fd6",
+"pyjsonpatch/generate.py": "dbac00409d3267b6e833f6305da11762fe5bf33398ca79a1028e26a1ec9557ff",
+"pyjsonpatch/types.py": "cccdc2664c692207863b1a3c3c2cd15024446c5b89fdc6f94c753a8a599eee66",
+"pyjsonpatch/utils.py": "16b8d0a59b9e98fa45fe4b830924990798e11ebf1956071f938fe73716f1a72e"
+}
+},
+{
+"id": "11ed44f9cfb9c435",
+"split": "val",
+"project": "reporters-db",
+"version": "3.2.70",
+"license": "BSD-2-Clause",
+"url": "https://files.pythonhosted.org/packages/33/26/f7a618b29f360b1fcca4415b822d7705ea1b90db15cd5e7390d6cd77dece/reporters_db-3.2.70-py3-none-any.whl",
+"files": {
+"utils.py": "ad40c2a8f63d9ea791a2af83431563f043c65664952edfd2cf8ab713db7fd286"
+}
+},
+{
+"id": "28c8e4b5bf822120",
+"split": "val",
+"project": "jpholiday",
+"version": "1.0.3",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/11/e9/af0b8cda67530d7ff3d937b785c7901041e38a955b6b66e3c9a23a0d2027/jpholiday-1.0.3-py3-none-any.whl",
+"files": {
+"astronomy.py": "5546a263af4bd47a2abda6b73c8260314c5b7e1c34823bdbb7cd7b0d3ccc86f3"
+}
+},
+{
+"id": "837b54f6dbc704c0",
+"split": "test",
+"project": "listcrunch",
+"version": "1.0.1",
+"license": "License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/a8/a6/53f105ddc0650e0dea3f3e746803c9c697438e4931996f10e6707438415e/listcrunch-1.0.1-py3-none-any.whl",
+"files": {
+"listcrunch/__init__.py": "c5a124ef98aa63697a0c96f514d3c08194054a383cb2f170a1ef9dded455cbfa",
+"listcrunch/listcrunch.py": "667a13d7f2dd44363b227a8eaab5dcf5d27c2f185e8248b6856e36761b442638",
+"listcrunch/listcrunch_test.py": "62218091c97e837b77d368934448812fdb2ff8dc425f4be75fb28dcc4f9852da"
+}
+},
+{
+"id": "f256d5a5110cae55",
+"split": "test",
+"project": "office-powerpoint-mcp-server",
+"version": "2.0.7",
+"license": "MIT License\n        \n        Copyright (c) 2025 GongRzhe\n        \n        Permission is hereby granted, free of charg",
+"url": "https://files.pythonhosted.org/packages/46/4d/bfd7b0eca3ca0e25ba3b5dd479d4df9a14058fbd6565dbffb32dd4d37510/office_powerpoint_mcp_server-2.0.7-py3-none-any.whl",
+"files": {
+"validation_utils.py": "d0e8b0144d56661d3964ffb484bce2772c4a494209689dd0ad5d3fb3a169c599"
+}
+},
+{
+"id": "230cd810cf5428c9",
+"split": "test",
+"project": "query-cache-common",
+"version": "2.15.0",
+"license": "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/  TERMS AND CONDITIONS FOR USE, REPRODUCTION,",
+"url": "https://files.pythonhosted.org/packages/bb/55/43697abc62e5fd95b5d01bf0f6d10e5edab26de3b285e04dd420084ca379/query_cache_common-2.15.0-py3-none-any.whl",
+"files": {
+"base.py": "32a96c86a44e2a54276e91bce678c10ad4210b98d64695e2e39f19d1d8c04753"
+}
+},
+{
+"id": "36a4857e0c7858c7",
+"split": "test",
+"project": "python-mimeparse",
+"version": "2.0.0",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/65/d9/1093a9d6d22d04d433003c96b9b1d46741b43fee5b11ece5098297737fce/python_mimeparse-2.0.0-py3-none-any.whl",
+"files": {
+"mimeparse.py": "41e9119478904ccb5ec3101ffa930928d8d8a49b09f352dbf321a83aee479930"
+}
+},
+{
+"id": "80ef5d7ca02e4fde",
+"split": "test",
+"project": "haystack-experimental",
+"version": "0.19.0.post1",
+"license": "Apache-2.0 ; License :: Freely Distributable ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/98/b5/2bc81bbfbfa83ed8a7d123ddc079e1c0ac52a5b6cfd3876bd6ba579cf313/haystack_experimental-0.19.0.post1-py3-none-any.whl",
+"files": {
+"core_math.py": "f1721ada05f507b538d342aeb4f8317c8507ace8209013c09bd808930845ed43"
+}
+},
+{
+"id": "ccacc6a203f0bb18",
+"split": "test",
+"project": "dingtalk-stream",
+"version": "0.24.3",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/4c/44/102dede3f371277598df6aa9725b82e3add068c729333c7a5dbc12764579/dingtalk_stream-0.24.3-py3-none-any.whl",
+"files": {
+"frames.py": "67e8ebef6ffb285b4b95a6a58f394b21a13ff8ca88e14b7720e7a967474ebc12"
+}
+},
+{
+"id": "b7883cc9d39d500d",
+"split": "test",
+"project": "vncdotool",
+"version": "2.0.0",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/db/68/7a4286a6182ad7ef34405442ac1535a087d000c0b82228de10260b10dfd2/vncdotool-2.0.0-py3-none-any.whl",
+"files": {
+"pixelformat.py": "ea03d4bb22242eb2f5131bd845f2fdef5d85f98d61b801dd692d20e7c5c61ca3"
+}
+},
+{
+"id": "3d4a7475919dfe63",
+"split": "test",
+"project": "nox",
+"version": "2026.10.20",
+"license": "Apache-2.0",
+"url": "https://files.pythonhosted.org/packages/81/5e/91e4a29b20c652283d9dc055400e8259a16a7f957db935f0d9814699a032/nox-2026.10.20-py3-none-any.whl",
+"files": {
+"_parametrize.py": "dc5ceb142d1b86d742bb3fca6eae40cc96144bbc70745cb67d9c430a4e974dc9"
+}
+},
+{
+"id": "dfea17cd5adb4353",
+"split": "test",
+"project": "influxdb-client",
+"version": "1.50.0",
+"license": "License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/7f/ec/6b120b4a86f6fadc7ddb1d7c7cdcb15bcfb332deb022ab60df51bcd4494c/influxdb_client-1.50.0-py3-none-any.whl",
+"files": {
+"source.py": "c7dc36e4c6c56d7d9a9d7eee2c107fb4e15e8accbde930b87312b750d1901804"
+}
+},
+{
+"id": "2b6422cc7fb39a9e",
+"split": "test",
+"project": "datetime-quarter",
+"version": "1.0.3",
+"license": "License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/a4/40/d981eda9ede2f5d2a9a31b43d640836595a1679543c54103c71eaca61f9b/datetime_quarter-1.0.3-py3-none-any.whl",
+"files": {
+"datequarter/__init__.py": "8ddea22d944cc5e7400c7a241fe8b3affc8ebedb7cacce03cbf7d8c37dd5df08",
+"datequarter/quarter.py": "05737c30e5de529a6ec64595072a437ea72993157524a7fd9324e70c0bf7ce13"
+}
+},
+{
+"id": "e5c6a370480ffa78",
+"split": "test",
+"project": "cucumber-expressions",
+"version": "20.2.0",
+"license": "MIT ;  ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/68/e6/2b0f3365c7754a04d12c2a590d4f50b60bb1072572cfab66527413fff67a/cucumber_expressions-20.2.0-py3-none-any.whl",
+"files": {
+"ast.py": "ed91a2addb0063c0c44ab49caea02c2d2cbb521303d20570c039f00e89d2a6b4"
+}
+},
+{
+"id": "06085e00e5a3bfc8",
+"split": "test",
+"project": "neo4j-graphrag",
+"version": "1.24.0",
+"license": "Apache License, Version 2.0",
+"url": "https://files.pythonhosted.org/packages/cd/ba/76a8070af63636de0365c74301bfded988e96f53c95c5484e9598bca034b/neo4j_graphrag-1.24.0-py3-none-any.whl",
+"files": {
+"pipeline_graph.py": "b1cff34c2e0573962069002f53f8cfae6c1ca7b940e783ebee26f5faafeab308"
+}
+},
+{
+"id": "382bddf3fad64e55",
+"split": "test",
+"project": "dotty-dict",
+"version": "1.3.1",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/1a/91/e0d457ee03ec33d79ee2cd8d212debb1bc21dfb99728ae35efdb5832dc22/dotty_dict-1.3.1-py3-none-any.whl",
+"files": {
+"dotty_dict/__init__.py": "e2c9058ffb1da37dd25aa4de7d5d49040bd9893e0c63fa41e726912f90cc355b",
+"dotty_dict/dotty_dict.py": "e44241e233aa33fe0e255d99fc739204af1942f710b6faf070a728f4170532e4"
+}
+},
+{
+"id": "9f26d871c544e795",
+"split": "test",
+"project": "hashids",
+"version": "1.3.1",
+"license": "License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/6e/46/ffdf25b1f6dbb1ce588ccb818e983df9e3d30594679f5a08c865a59cead7/hashids-1.3.1-py2.py3-none-any.whl",
+"files": {
+"hashids.py": "6cf0fe3b35b5cc10f8fa708a05c6453789ea7ecaef15676e3538aff133a9d74f"
+}
+},
+{
+"id": "2060f4540a0a7b0b",
+"split": "test",
+"project": "cua-bench",
+"version": "0.4.37",
+"license": "MIT ;  ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/39/c7/75d023ac42f6ad67b28390922a1268aa3b2829ed8cce8e2a679cb3909ccb/cua_bench-0.4.37-py3-none-any.whl",
+"files": {
+"decorators.py": "634cb22c592c96e9ffb278a6f9fcbe8798347703abc187d452eb2f897abca031"
+}
+},
+{
+"id": "7b142730b3c14264",
+"split": "test",
+"project": "openai-guardrails",
+"version": "0.3.6",
+"license": "MIT ;  ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/3d/13/3e85ffd671384318601adbc361873290a2c1bb3d2d1ce45bafc06db9e0c6/openai_guardrails-0.3.6-py3-none-any.whl",
+"files": {
+"conversation.py": "5bdf02b5edb3103ac82a164ad36b0b4b9d9b5480f521ef3f753b7e221268e7c6"
+}
+},
+{
+"id": "7a396f6702a79842",
+"split": "test",
+"project": "langchain-neo4j",
+"version": "0.11.0",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/bb/5f/b6eed23e4b6c69078c88e07cb16c9bc5a24387bc340a6f4ddc72bd190dba/langchain_neo4j-0.11.0-py3-none-any.whl",
+"files": {
+"cypher_utils.py": "eb760d331c9ec7c3a3f0e9a83ac78a10f4a9f336b36fdeee2382206bf778e46a"
+}
+},
+{
+"id": "29d921c413ecad6d",
+"split": "test",
+"project": "comtypes",
+"version": "1.5.0",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/89/dc/818b43a6766800973e1611aeaff55e20cb38e36f3c499db1795838675f44/comtypes-1.5.0-py3-none-any.whl",
+"files": {
+"namespaces.py": "5dc31fe3efeabd74dfc43c2e73df89dfcba53982999f49cbbcb5e629ae075465"
+}
+},
+{
+"id": "ceea25951649a659",
+"split": "test",
+"project": "cloudsmith-cli",
+"version": "1.32.3",
+"license": "Apache-2.0",
+"url": "https://files.pythonhosted.org/packages/02/f5/99eafaa293a7294e951b0ce316ab462832043665b70d718575167fc1afdf/cloudsmith_cli-1.32.3-py3-none-any.whl",
+"files": {
+"terraformrc.py": "61ee0e8b0149bcd7499dd0a9cc401387a49a29097d900050e4789532a740a332"
+}
+},
+{
+"id": "6812f20f084f4159",
+"split": "test",
+"project": "pyobvector",
+"version": "0.2.29",
+"license": "Apache-2.0",
+"url": "https://files.pythonhosted.org/packages/82/66/1aa4ca29ee2d1780aa4761d58ccac82771747a75f9146db0d7285a245bdb/pyobvector-0.2.29-py3-none-any.whl",
+"files": {
+"index_param.py": "fd60a4ddbfec5c1c38cd671d0d97ebd9a28e4336a868b5578737114afce4ec99"
+}
+},
+{
+"id": "928ab3e05ce171d8",
+"split": "test",
+"project": "speechbrain",
+"version": "1.1.2",
+"license": "Apache-2.0 ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/38/c7/e66ed19df444c56a9c6176c153b4b373803384651b455d38ee9fef97db62/speechbrain-1.1.2-py3-none-any.whl",
+"files": {
+"EDER.py": "a235e680315560da46cc43940696fb8c76a06a989473f08d21c9e96217ea8a2a"
+}
+},
+{
+"id": "db0bdb9b6f5bbdc5",
+"split": "test",
+"project": "hyperscript",
+"version": "0.3.0",
+"license": "MIT License ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/d4/2d/05a668e7dd7eaf0d7ee9bc162ebf358e9be9af43e4720cdecf622ccc6c9b/hyperscript-0.3.0-py3-none-any.whl",
+"files": {
+"hyperscript/__init__.py": "55c17950344e0999d180d1a2658cb77c60d3f7842f5896ed9ed2092abe1f16a3",
+"hyperscript/_version.py": "264da2014ee6fbb571f575754ed743f59a09ada227703abfe3f59dfaab54a2d8",
+"hyperscript/element.py": "65ee5c46471b0c5267afa77ece68ab06a2472ffa5c0760d87b02f78b68f339ac"
+}
+},
+{
+"id": "2dbfe5df50b92462",
+"split": "test",
+"project": "gocardless-pro",
+"version": "3.30.0",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/c2/19/617f4ab48e8e44d6eb34a631ee3a6d62121847bca95a564405becd0a09da/gocardless_pro-3.30.0-py3-none-any.whl",
+"files": {
+"errors.py": "37bb16e78020afa351ce3c96db95118fc111ed91b1b28aaafbb04b36e84ed5da"
+}
+},
+{
+"id": "5b2359c211effed0",
+"split": "test",
+"project": "pipecatcloud",
+"version": "1.8.0",
+"license": "BSD 2-Clause License",
+"url": "https://files.pythonhosted.org/packages/53/c7/b04160a59f5b22273166a691630783766a9be9131e9601275b1b24cdd800/pipecatcloud-1.8.0-py3-none-any.whl",
+"files": {
+"environment_utils.py": "16e50af66cce2e0fab692139fe9b3fba28156d9ec64e5f0b129c6932a1f6a224"
+}
+},
+{
+"id": "33149ee9d7a18c7c",
+"split": "test",
+"project": "pansi",
+"version": "2024.11.0",
+"license": "Apache-2.0 ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/0b/81/8d19773a1da754e6c9342ca7801d0d75775425ea729e127e4851de63d8da/pansi-2024.11.0-py2.py3-none-any.whl",
+"files": {
+"color.py": "a93b5b02c2366c4e47d21d0cc76205abe3c34571f13866962fec0a62a5848ec1"
+}
+},
+{
+"id": "97062808870d785a",
+"split": "test",
+"project": "cody-special",
+"version": "1.0.0",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/11/89/2d787764e8fdc1302d2989a4bef5812e1af8bc6773f58d1a742fe8cfe5a5/cody_special-1.0.0-py3-none-any.whl",
+"files": {
+"erf_cody.py": "3a6b4e77e502c55aaee9545f6b6c196dacc24a0542506906e91967d534dbf817"
+}
+},
+{
+"id": "721f792543b5051d",
+"split": "test",
+"project": "phart",
+"version": "2.3.1",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/f3/66/43be47feafbbd7db98f68c383f4e91a8bb74b42422a8008560512dc2c3bb/phart-2.3.1-py3-none-any.whl",
+"files": {
+"ansi.py": "7772a565083f0d840241b3e656901bcca1c44251b53a5eb1252cc7d6706001bf"
+}
+},
+{
+"id": "4552413debf5194a",
+"split": "test",
+"project": "inflector",
+"version": "3.1.1",
+"license": "License :: OSI Approved :: Python Software Foundation License",
+"url": "https://files.pythonhosted.org/packages/ef/d4/e4f0d1b76e04502b393f34191d8dedf48a2b48c784b9a41400ac466f7516/Inflector-3.1.1-py3-none-any.whl",
+"files": {
+"inflector/__init__.py": "075e0eb1f0c940d9edabad5405a88c3b21e825592ffb571a3be15567423eb283",
+"inflector/languages/base.py": "a3140a3a71eb4e16733eb4489636b5b311a1335b4f83d1e936748ec50d966b11",
+"inflector/languages/english.py": "fb8c81dd3192dbd855caffab986eb749fb5673694098f4f781fd07f71aa5296f"
+}
+},
+{
+"id": "6759cf4703ace59b",
+"split": "test",
+"project": "falcon",
+"version": "4.4.0",
+"license": "Apache-2.0",
+"url": "https://files.pythonhosted.org/packages/a6/be/5ea06260788c337a17e2d534284b279c70048c95fbb6555139969a5bf9c8/falcon-4.4.0-py3-none-any.whl",
+"files": {
+"structures.py": "11134d7cb5316fcee843ec7ceffda89dd93e87f4a77c16d252981f1a614e8a3d"
+}
+},
+{
+"id": "01a56a0934a5633d",
+"split": "test",
+"project": "clvm",
+"version": "0.9.15",
+"license": "https://opensource.org/licenses/Apache-2.0 ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/81/a1/9c00ab4a10381bf6dac6f4030f05d2f1c0bfe56f104e69059cea955e57fb/clvm-0.9.15-py3-none-any.whl",
+"files": {
+"read_cache_lookup.py": "bc14b08468050b54e07be783a9cf45086bb52d2ed66d99f0d8acebeefae3b3b8"
+}
+},
+{
+"id": "09ab4c50a1f66a1f",
+"split": "test",
+"project": "prettyprinter",
+"version": "0.18.0",
+"license": "MIT license ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/9f/d0/9effbeca8f1b8df9d33154de3477a51e55a9c46cb15612dd7791a1624397/prettyprinter-0.18.0-py2.py3-none-any.whl",
+"files": {
+"doctypes.py": "e932c6b56694d90bc9a3cae28472168bc1ddee7b6fc2a973465a7f8a09ddd0aa"
+}
+},
+{
+"id": "56d66197d36d6c5c",
+"split": "test",
+"project": "pygmars",
+"version": "1.0.0",
+"license": "Apache-2.0",
+"url": "https://files.pythonhosted.org/packages/bb/4b/463043f8c9967cbeaa3e712c7d62e6d81a8bc66c43eb5f2e4bee28cdedb8/pygmars-1.0.0-py3-none-any.whl",
+"files": {
+"tree.py": "dbe07e75eec565fa116c949fbcf5144dde2908c97d6a69ed1d30f4c7e647ea84"
+}
+},
+{
+"id": "203e46f80be822f9",
+"split": "test",
+"project": "adam-io",
+"version": "2.1608646378.6553204",
+"license": "License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/db/f0/1a9fac43abec809cd9ed8d7fc97fadceacdc22bbda8e7a3665de6f70fb44/adam_io-2.1608646378.6553204-py3-none-any.whl",
+"files": {
+"digital_io.py": "745f118a0b97f4380bbf2307b3b4ab5811212b8cc67464f3fdafc1acd6bdb2f8"
+}
+},
+{
+"id": "a042e3032d9eb911",
+"split": "test",
+"project": "reflex-base",
+"version": "0.12.0",
+"license": "Apache-2.0",
+"url": "https://files.pythonhosted.org/packages/b7/d3/18e155ae8e84b7b8a6c1f014206e2fecc5f431ae6fa7ad8d229804ecbd4d/reflex_base-0.12.0-py3-none-any.whl",
+"files": {
+"imports.py": "beb051e6bf0547b99d19696a925de7e11ff573b8f3e78e8712dfb08e06ef6770"
+}
+},
+{
+"id": "159222b592cc9ec7",
+"split": "test",
+"project": "telegramify-markdown",
+"version": "1.4.4",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/87/86/4861d850fb527ba5e37ea6d1045e546a102e0450816c994fce9924665bb5/telegramify_markdown-1.4.4-py3-none-any.whl",
+"files": {
+"entity.py": "d2224ba8f0bf41e471590998834d04899b5158ce1e9fd3ed906ac3838ca8ed01"
+}
+},
+{
+"id": "b2aabf3874f54b0a",
+"split": "test",
+"project": "arize-phoenix-client",
+"version": "5.0.0",
+"license": "Apache-2.0",
+"url": "https://files.pythonhosted.org/packages/5e/b7/1d28c45c3c3cac699c5a1c68aced04af4d35c826b7383f54a0bb1599681f/arize_phoenix_client-5.0.0-py3-none-any.whl",
+"files": {
+"spans.py": "d0e98358904d3d580e2275bfad5aca696bb5a11add3c89caf949170e3fb742be"
+}
+},
+{
+"id": "d7da303c9ec8a98e",
+"split": "test",
+"project": "torch-tb-profiler",
+"version": "0.4.3",
+"license": "BSD-3 ; License :: OSI Approved :: BSD License",
+"url": "https://files.pythonhosted.org/packages/46/d0/891ec43349f287ea5c313ebc1320e4eda38ccd4c7a0951657213467eaab5/torch_tb_profiler-0.4.3-py3-none-any.whl",
+"files": {
+"range_utils.py": "55f592b9848c0478c38db13915c160efe6b040bd2e5dac4876799dd54911830d"
+}
+},
+{
+"id": "d09c2eed0a7c97d0",
+"split": "test",
+"project": "sarif-tools",
+"version": "3.0.5",
+"license": "License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/29/bb/45b03fd01b68a0e4c8280b37e399840b46c4282fa430ff91b26709cb644d/sarif_tools-3.0.5-py3-none-any.whl",
+"files": {
+"sarif_file_utils.py": "dc46eabbb33ad0f5af4e8d6fc5fa37dbc37a9ee9ec9544d85d5f64ab4d4abd1f"
+}
+},
+{
+"id": "3f3f7ddcf8a6eaf2",
+"split": "test",
+"project": "kazoo",
+"version": "2.11.0",
+"license": "Apache 2.0 ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/91/b9/5328ff14f7d637ac90f7144d4aad27b17bdd063325c9fb4b88c4e1f109fe/kazoo-2.11.0-py2.py3-none-any.whl",
+"files": {
+"security.py": "b218d73842b6817d8391d319894a7c063324c832abcc3e647249d41340e4609c"
+}
+},
+{
+"id": "c39e76f7f0577e19",
+"split": "test",
+"project": "elasticsearch-dbapi",
+"version": "0.3.0",
+"license": "Apache License, Version 2.0",
+"url": "https://files.pythonhosted.org/packages/25/b4/d8ff00b2760299cc862ef44cbcab695e43e7896a727722db9a1a36dbd127/elasticsearch_dbapi-0.3.0-py3-none-any.whl",
+"files": {
+"sqltext.py": "db4c031e64ea06de6e235aca3bc1a01f0af100822817aefabd6f845210a97821"
+}
+},
+{
+"id": "f80c7fd9e8e0858d",
+"split": "test",
+"project": "weave",
+"version": "0.54.1",
+"license": "Apache License\n                                   Version 2.0, January 2004\n                                http://ww",
+"url": "https://files.pythonhosted.org/packages/2c/09/ae78648a388aa2fa4a20be881073b4b825e85812689dd29030f47ee80d4f/weave-0.54.1-py3-none-any.whl",
+"files": {
+"dict_utils.py": "8ac4db8d98aa02105343002b3d0df6e382d5fa83ca376da50f41a8132e19e02f"
+}
+},
+{
+"id": "b5c8c0685703e303",
+"split": "test",
+"project": "email-reply-parser",
+"version": "0.5.12",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/d9/95/682ae330f41e84f59ba8040532404de6f4757246a034792e2c9fb4fc1c13/email_reply_parser-0.5.12-py2-none-any.whl",
+"files": {
+"email_reply_parser/__init__.py": "a34bc7f2fdfeea45e16b1a53615e985273f44ee466b575c3e9291454cd25edf1",
+"email_reply_parser/version.py": "ddaa43229d167abe927752e09860ef330975f47574885a21a326fd2a5c7e9f3d"
+}
+},
+{
+"id": "aae2f15316967dfb",
+"split": "test",
+"project": "json-source-map",
+"version": "1.0.5",
+"license": "License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/2f/5c/bdddb48cf521428117bd1338c531c0027f1c32beba23c89f9713229fe17c/json_source_map-1.0.5-py3-none-any.whl",
+"files": {
+"json_source_map/__init__.py": "bae3e719555d3d126fe82d6ff440aa1b94552ee35d28a9ef15d8aa16436df02e",
+"json_source_map/advance.py": "7a0eaea2429bfc6277a1dc2852f9038dfb7440ca61f34e498589f9b096834706",
+"json_source_map/check.py": "a0a5ee72ffae5d273c892c985e2d85f3f79ba6b15ec809679b1888aefde9bbea",
+"json_source_map/constants.py": "655c3fde998d35deb41c31ccb5177b7226d218226202b5fee2b38922a775d828",
+"json_source_map/errors.py": "302b7253f35f2f9cfe3aeacd0aedfe9f29e22c25545ebbe1dc9b0d66f70b2a94",
+"json_source_map/handle.py": "b647cbbf054c650deb4bfa6bb89419eb7f302e5a0dedf0f7e3a5d2f9b3d11dd5",
+"json_source_map/types.py": "af58a3453d7b9a1178b4865c8f96aa49dd247ee75817e4d37bb4b04219a0da59"
+}
+},
+{
+"id": "a430a66d411dd58c",
+"split": "test",
+"project": "splunk-sdk",
+"version": "3.0.2",
+"license": "Apache-2.0",
+"url": "https://files.pythonhosted.org/packages/f4/6d/d6f46e2e0365ca08ac2dddaf0e4389d139b3e22e758a939dda311a7f45c5/splunk_sdk-3.0.2-py3-none-any.whl",
+"files": {
+"data.py": "2e578a032427e06becab2f970a253347185d1986c53c28da1b4abfc970cdf32a"
+}
+},
+{
+"id": "4ef08bb4e362918a",
+"split": "test",
+"project": "ovld",
+"version": "0.5.18",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/00/62/8579fd932d6654c07368592f7f7845b031048113ca4eb8a37e8a8f94d1e1/ovld-0.5.18-py3-none-any.whl",
+"files": {
+"utils.py": "449ac0f1e633820efe981785dc333ff15029f2a06c54adf43240ca233f75671b"
+}
+},
+{
+"id": "03eb68a086e4d301",
+"split": "test",
+"project": "netutils",
+"version": "1.19.3",
+"license": "Apache-2.0 ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/c5/68/0135d816e2a1e9b7407007c431e63aec2a8e3cba569e822bdd1adffac89e/netutils-1.19.3-py3-none-any.whl",
+"files": {
+"bandwidth.py": "c2875832cbf01fd7fb84f07e4b721f2b48b52833035b7610c47b92fce23a6557"
+}
+},
+{
+"id": "1735edd80cf5aa81",
+"split": "test",
+"project": "vt-py",
+"version": "0.22.0",
+"license": "Apache 2 ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/4b/6c/891b78cc7b9c8793d308ce87823c8de59da31afbe321f3352c9e5df3a8eb/vt_py-0.22.0-py3-none-any.whl",
+"files": {
+"object.py": "67ae0a12e31ac5af2cb87a8696264124a3c9d62a21bfb08f68038d51fd2ca734"
+}
+},
+{
+"id": "1dd69649e03972a5",
+"split": "test",
+"project": "conventional-pre-commit",
+"version": "4.5.0",
+"license": "Apache License\n                                   Version 2.0, January 2004\n                                http://ww",
+"url": "https://files.pythonhosted.org/packages/ed/db/c2cd84922c53f220249a50507bd134f13a4aa34465d21277c1e669f26c70/conventional_pre_commit-4.5.0-py3-none-any.whl",
+"files": {
+"format.py": "03b35eb14b5ca7633407353bc7198c47c61721342b562bd3afe71f91fe30feb4"
+}
+},
+{
+"id": "e889044ece517d4b",
+"split": "test",
+"project": "sagemaker-core",
+"version": "2.33.0",
+"license": "License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/74/1e/3f1d20343e043e64a99fd2c7b9e6ccbbe819a8e7370b531e928b8ed63271/sagemaker_core-2.33.0-py3-none-any.whl",
+"files": {
+"_boto_functions.py": "1db22fddd685523b63247ef9c707c15730f7cb87af839f7372c848db00373158"
+}
+},
+{
+"id": "7622030db51f2791",
+"split": "test",
+"project": "gin-config",
+"version": "0.5.0",
+"license": "Apache 2.0 ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/11/8f/9f1894efa1bb15e98613244b24dfbacfe2309e0ac3cfc27d4c608c2270d2/gin_config-0.5.0-py3-none-any.whl",
+"files": {
+"selector_map.py": "e94abe9c23e5193c6c1b9e8e6af35aa0cdb344216aede6146797c1d6d3af8056"
+}
+},
+{
+"id": "b5d8ac5ec395302c",
+"split": "test",
+"project": "cssbeautifier",
+"version": "2.0.3",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/b5/a5/36ebf05de5ae042cc10923f8d78189364076ed5c3f58f0dfe1e639d3ef10/cssbeautifier-2.0.3-py3-none-any.whl",
+"files": {
+"output.py": "acb43fe476942ff1d56ea80f79862c8e3d59366602a265fba1912f491371eac3"
+}
+},
+{
+"id": "c545a3dce5285463",
+"split": "test",
+"project": "ansys-edb-core",
+"version": "0.4.0",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/90/c3/96ab7760e4294fbe82b83f0827c265e5a8079896fedffa5de2330eb1e94c/ansys_edb_core-0.4.0-py3-none-any.whl",
+"files": {
+"adaptive_solutions.py": "40a5e8e8684269af474b5076e7ee09ea38bdd5a582644368e742706f6735d2cb"
+}
+},
+{
+"id": "ebb48cab5340d206",
+"split": "test",
+"project": "openskp",
+"version": "1.11.0",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/af/eb/e9544d898b13f215af0815a498bd4485d1e9e288ee7028464072a6da1f08/openskp-1.11.0-py3-none-any.whl",
+"files": {
+"archive.py": "5adbd31aa78971ddc4ebbf51b779deee038b38838e1460c5fcc85089e6ec4719"
+}
+},
+{
+"id": "2e9a6364859857a5",
+"split": "test",
+"project": "hsluv",
+"version": "5.0.5",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/6e/f2/84ae3176b3ccbc26ed470d599499c85170d378bf27bfd2db6aa9eaff7d98/hsluv-5.0.5-py3-none-any.whl",
+"files": {
+"hsluv.py": "f0ed6be995f87f13efd1c6fa5e365641e73d84bd97fb22e8905ba63b6522e727"
+}
+},
+{
+"id": "b494de60d09b20a7",
+"split": "test",
+"project": "alpaca-py",
+"version": "0.45.0",
+"license": "Apache-2.0 ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/05/32/5aeaa0ca00e9bd1caba768eadb9c72bada3e136d0a2b3a6a8552a6d6f080/alpaca_py-0.45.0-py3-none-any.whl",
+"files": {
+"timeframe.py": "574479f55b943971994202489ff3dfde482ebe3e15dfa98aac443f1016fd93e3"
+}
+},
+{
+"id": "6b0d0f3c3acd88fe",
+"split": "test",
+"project": "petl",
+"version": "1.8.2",
+"license": "MIT License",
+"url": "https://files.pythonhosted.org/packages/16/d3/4abf2a19729224afcf9cfdcbe93540d9bce34093d50952825b97eda5c1cb/petl-1.8.2-py3-none-any.whl",
+"files": {
+"parsers.py": "92bfb32729b4d2fa67e517b0e4877632f028a3d4fe4befcd5a9b5ba5734057b3"
+}
+},
+{
+"id": "80d8aea14d1b3d96",
+"split": "test",
+"project": "ansible-navigator",
+"version": "26.11.1",
+"license": "Apache ; License :: OSI Approved :: Apache Software License",
+"url": "https://files.pythonhosted.org/packages/47/83/19432b067540ca40cdf7b29cb3cd0b8e5908585e27faf7369c631e8f1b2a/ansible_navigator-26.11.1-py3-none-any.whl",
+"files": {
+"dot_paths.py": "a06af958fc9bbad3849dc1f49fd8822fc43e0819d6523c111bd1ff47e0fe85ed"
+}
+},
+{
+"id": "434a30f89b2e00ca",
+"split": "test",
+"project": "vermin",
+"version": "1.9.3",
+"license": "MIT",
+"url": "https://files.pythonhosted.org/packages/2f/9a/d52b6fba4a61b58d9de2c4ab4b199fc8986b081f1f1455870d9f2a075322/vermin-1.9.3-py3-none-any.whl",
+"files": {
+"utility.py": "c90c2e90615a9167eb60845c8fa2fe608e5684ef38acfdb7c2f0a53bce82f27e"
+}
+},
+{
+"id": "6f226d79aa99c8fb",
+"split": "test",
+"project": "tinyhtml",
+"version": "1.3.0",
+"license": "MIT/Apache-2.0 ; License :: OSI Approved :: Apache Software License ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/bd/b1/0f1243a6adf8363b3a46d0d98fd34850bcc3ae9d568fd7efaf6da82b653a/tinyhtml-1.3.0-py3-none-any.whl",
+"files": {
+"tinyhtml.py": "c40e4e6e33c7300851f87987b5d2d3b2dd81203277b21387d26a66fdcc155532"
+}
+},
+{
+"id": "c91d8d4dd4572ce8",
+"split": "test",
+"project": "configurator",
+"version": "3.2.0",
+"license": "MIT ; License :: OSI Approved :: MIT License",
+"url": "https://files.pythonhosted.org/packages/99/f8/dbc0d0b77eb72fbcfc94446d3b67049575d963a99280a3a41079cbce3cd7/configurator-3.2.0-py3-none-any.whl",
+"files": {
+"path.py": "2e4525c781b0e36e29e77f551e7e63408617de1d5c713ecb6f981f51c9bfe029"
+}
+}
+]

@@ -113,7 +113,7 @@ Dedup across splits & By codebase & Not done: 14 of 300 held-out problems are Co
 \textbf{RQ1.} Table~\ref{tab:pypi_rq1}. The trained rewriters lowered code-only LM-CC slightly but reliably; the prompted base model did not lower it at all. Validity is the binding constraint: SFT returned unchanged code for 36 of 60 test codebases, and DPO rarely copied but changed recorded behaviour in 34 of 60. When DPO's rewrites were valid, the drops were large (up to 24\%).
 
 \begin{table}[t]
-\caption{Study 1, RQ1 on 60 test codebases: change in code-only LM-CC; an invalid rewrite counts as 0\%. Brackets: 95\% bootstrap interval. Source: \texttt{code/pypi\_study/results/prop\_rq1.txt}.}
+\caption{Study 1, RQ1 on 60 test codebases: change in code-only LM-CC; an invalid rewrite counts as 0\%. Brackets: 95\% bootstrap interval. Source: \texttt{final/pypi/results/prop\_rq1.txt}.}
 \label{tab:pypi_rq1}
 \centering\small
 \begin{tabular}{lcccc}
@@ -132,7 +132,7 @@ Extended SFT & 14 & 10 & 4 & $-0.7\%$ [$-1.5$, $+0.1$] \\
 \textbf{RQ2 and RQ3.} Qwen2.5-Coder-7B (RQ2) and Granite 3.3 8B (RQ3) attempted feature addition (506 tasks), output prediction (476 items) and bug fixing (350 planted single-operator bugs) on the original and on each valid rewrite, 4 samples per task. Table~\ref{tab:pypi_useful} shows no consistent effect. Most differences are a few points with intervals that include zero; the larger ones rest on 5--8 codebases and point in opposite directions (SFT+DPO: $+16.7$ points in bug fixing for Qwen, $-5.6$ in output prediction for Granite).
 
 \begin{table}[t]
-\caption{Study 1, RQ2 and RQ3: change in pass rate (points) on each method's valid rewrites against the original code, with 95\% bootstrap intervals; $n$: codebases with a valid rewrite. Sources: \texttt{prop\_rq2\_qwen7b.txt}, \texttt{prop\_rq3\_granite8b.txt}.}
+\caption{Study 1, RQ2 and RQ3: change in pass rate (points) on each method's valid rewrites against the original code, with 95\% bootstrap intervals; $n$: codebases with a valid rewrite. Sources: \texttt{final/pypi/results/prop\_rq2\_qwen7b.txt}, \texttt{prop\_rq3\_granite8b.txt}.}
 \label{tab:pypi_useful}
 \centering\small
 \setlength{\tabcolsep}{4pt}
@@ -165,7 +165,7 @@ Extended SFT & 14 & 10 & 4 & $-0.7\%$ [$-1.5$, $+0.1$] \\
 \textbf{RQ1.} Table~\ref{tab:cc_rq1}. Trained SFT is clearly the best learned rewriter: it is valid about twice as often as prompting the same model and lowers mean LM-CC more. Its reduction is still small (about 1 point of 32.6), and only a third of the oracle's 3.3 points. DPO breaks behaviour: 255 of its 300 held-out rewrites fail the official tests. It learned that shorter code means lower LM-CC (in the main run its rewrites averaged 17.2 lines, against 31.0 for SFT and 35.0 for the originals), and since both sides of every pair are correct programs, nothing in the pairs penalizes a change in behaviour. The same happened on PyPI.
 
 \begin{table}[t]
-\caption{Study 2, rewriting quality on the 300 held-out programs. LM-CC is gated: an invalid rewrite counts as the original. Sources: \texttt{code/codecontests/RESULTS.md} (first run) and \texttt{results/rerun\_2026-12-19/heldout\_final/analysis.md} (rerun). Main run (72 programs): SFT 42\%, SFT+DPO 10\%.}
+\caption{Study 2, rewriting quality on the 300 held-out programs. LM-CC is gated: an invalid rewrite counts as the original. Sources: \texttt{final/codecontests/results/first\_run/RESULTS.md} (first run) and \texttt{results/rerun/heldout/analysis.md} (rerun). Main run (72 programs): SFT 42\%, SFT+DPO 10\%.}
 \label{tab:cc_rq1}
 \centering\small
 \begin{tabular}{lcccc}
@@ -231,7 +231,7 @@ Both rewriting studies point to the same question: if lowering LM-CC does not he
 \textbf{Step 0: the paper's own outputs.} We ran the authors' correlation script, unchanged, on their released DeepSeek-V3 outputs. Their headline numbers do not reproduce (Table~\ref{tab:step0}). Their procedure averages programs into bins, tries several bin sizes and keeps the strongest significant negative correlation. With LM-CC randomly shuffled, it still reports a ``significant'' correlation in 8--12\% of 500 runs, with a median $r$ of about $-0.78$. Per program, without bins, LM-CC correlates with the score as much as line count does, and controlling for length leaves nothing significant. The execution-reasoning data holds 162 programs, each repeated three times, 77\% of them solved every time.
 
 \begin{table}[t]
-\caption{Study 3, Step 0: LM-CC's partial correlation with task score (controlling for lines). Sources: \texttt{code/lmcc\_validity/results/step0\_paper\_check.md}.}
+\caption{Study 3, Step 0: LM-CC's partial correlation with task score (controlling for lines). Source: \texttt{final/lmcc\_validity/results/step0\_paper\_check.md}.}
 \label{tab:step0}
 \centering\small
 \begin{tabular}{lccc}
@@ -245,21 +245,21 @@ Execution reasoning & $-0.92$ & nothing qualifies & $-0.05$ ($p = 0.57$) \\
 \end{tabular}
 \end{table}
 
-\textbf{New experiment.} Task: output prediction, checked exactly. Data: CRUXEval~\citep{gu2024} (799 functions, 3 versions each: original, short names, meaningless names) and 200 CodeContests programs from Study~2 (about 8 versions each: original, the four generator rewrites, an LLM ``predictable'' and an LLM ``convoluted'' rewrite by Qwen3-Coder-30B, and two renamings). Every version was run in a sandbox and kept only if it behaves exactly like the original. Models: Qwen2.5-Coder-7B (no reasoning, greedy), DeepSeek-R1-Distill-Qwen-7B~\citep{deepseek2025} and Qwen3-8B~\citep{yang2025} (reasoning first, two samples at temperature 0.6, up to 8,192 tokens); 5,517 / 11,034 / 11,034 answers, none missing. We pre-stated three criteria in the analysis script before any result: LM-CC reflects difficulty only if (a)~across programs it predicts accuracy beyond code length, (b)~within a program a lower-LM-CC version is answered better or with less reasoning at fixed length, and (c)~equal-length versions with different LM-CC agree with~(b). Effects are per standard deviation (SD) of LM-CC (16.9 points on CodeContests, 2.9 on CRUXEval), with program fixed effects and errors clustered by program for within-program effects.
+\textbf{New experiment.} Task: output prediction, checked exactly. Data: CRUXEval~\citep{gu2024} (799 functions, 3 versions each: original, short names, meaningless names) and 200 CodeContests programs from Study~2 (about 8 versions each: original, the four generator rewrites, an LLM ``predictable'' and an LLM ``convoluted'' rewrite, and two renamings). Qwen3-Coder-30B wrote the two LLM rewrites: for ``predictable'' it was asked to make the program as easy as possible for a language model to read and predict (conventional idioms, clear descriptive names, flat and simple control flow); for ``convoluted'', to make it harder to follow (unconventional but valid idioms, deeper nesting, less obvious control flow, terse names), keeping the same algorithm and time complexity, with no dead code or comments. Every version was run in a sandbox and kept only if it behaves exactly like the original. Models: Qwen2.5-Coder-7B (no reasoning, greedy), DeepSeek-R1-Distill-Qwen-7B~\citep{deepseek2025} and Qwen3-8B~\citep{yang2025} (reasoning first, two samples at temperature 0.6, up to 8,192 tokens); 5,517 / 11,034 / 11,034 answers, none missing. We pre-stated three criteria in the analysis script before any result: LM-CC reflects difficulty only if (a)~across programs it predicts accuracy beyond code length, (b)~within a program a lower-LM-CC version is answered better or with less reasoning at fixed length, and (c)~equal-length versions with different LM-CC agree with~(b). Effects are per standard deviation (SD) of LM-CC (16.9 points on CodeContests, 2.9 on CRUXEval), with program fixed effects and errors clustered by program for within-program effects.
 
 \textbf{Results.} Figure~\ref{fig:lmcc}. Criterion (a) was never met: across CodeContests programs, one SD more LM-CC goes with 5--13 points lower accuracy and 28--39\% more reasoning for the reasoning models, but with code length controlled the effect disappears for every model. On CRUXEval the length-adjusted effect even points the other way: at the same length, one SD more LM-CC goes with 5--7 points higher accuracy ($p = 0.009$--0.033) and 14--19\% less reasoning. Within a program, lower LM-CC never improved accuracy: the intervals rule out effects larger than about 3--4 points per 17 LM-CC points. The only criterion met was (b) on reasoning length for Qwen3-8B on CodeContests ($+4.7\%$ per SD, $p = 0.027$), which does not survive correction for the 12 tests of criterion~(b). Qwen3-8B hit the token limit on 32\% of CodeContests answers; leaving cut-off answers out gives the same conclusions. All six LM-CC variants we tried ($\tau \in \{0.5, 1.0\}$, $\alpha \in \{0.5, 1.0\}$, Qwen2.5-Coder-1.5B as entropy model) agree.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_lmcc_effects.pdf}
-\caption{Study 3, CodeContests: change per 1 SD more LM-CC (16.9 points), with 95\% intervals. Across programs LM-CC predicts lower accuracy and longer reasoning (blue), but not once code length is fixed (orange). Within a program (green), it does not predict accuracy. Made by \texttt{report/figures/make\_fig\_lmcc.py} from \texttt{code/lmcc\_validity/results/final/analysis.json}.}
+\caption{Study 3, CodeContests: change per 1 SD more LM-CC (16.9 points), with 95\% intervals. Across programs LM-CC predicts lower accuracy and longer reasoning (blue), but not once code length is fixed (orange). Within a program (green), it does not predict accuracy. Made by \texttt{report/figures/make\_fig\_lmcc.py} from \texttt{final/lmcc\_validity/results/final/analysis.json}.}
 \label{fig:lmcc}
 \end{figure}
 
 \textbf{What does make code easier.} An exploratory comparison, not planned in advance, on the 133 programs with both LLM rewrites: the ``predictable'' versions needed 8--11\% less reasoning than the ``convoluted'' ones for all three models, and Qwen3-8B answered them more accurately ($+4.7$ points [$+1.5$, $+8.1$]). Yet LM-CC rates them as slightly \emph{more} complex (30.2 against 29.1), and they are longer (276 against 239 tokens). Rewriting can make code easier for these models, but LM-CC does not capture what changed.
 
 \section{Earlier Exploratory Studies}
-Before the reproduction we ran three related studies on PyPI code (\texttt{code/pypi\_study/results/}).
+Before the reproduction we ran three related studies on PyPI code (results in \texttt{final/pypi/results/earlier\_studies/}; their code is not part of the final release).
 \begin{itemize}
 \item \textbf{Rewriting for task success directly.} On 35 codebases (272 tasks, 32,192 attempts by Qwen2.5-Coder-7B), the best rewrite, chosen on half of the tasks, changed the pass rate on the other half by $-0.3$ points [$-1.6$, $+1.2$]; deliberately tangled code lost only 1.9 points [$-4.0$, $+0.2$]. For small codebases shown whole in the prompt, the form of the code matters little.
 \item \textbf{Predicting task difficulty.} A ridge probe on the solver's hidden state predicted per-task pass rates on 209 unseen codebases (1,756 tasks) with rank correlation 0.43 [0.38, 0.49], against 0.14 for LM-CC. The request alone did as well (0.43); the code alone reached 0.21. Difficulty lies mostly in the task, not the code.
@@ -292,11 +292,11 @@ Before the reproduction we ran three related studies on PyPI code (\texttt{code/
 \end{itemize}
 
 \section{Reproducibility}
-All code, results and this report are in the project repository. Every study is in its own folder under \texttt{code/}, with a README that explains how to rerun it:
+Everything needed to rerun this report is in the \texttt{final/} folder of the project repository, one subfolder per study, each with a README:
 \begin{itemize}
-\item \texttt{code/pypi\_study/}: Study~1 and the earlier studies. One command runs every step on a single GPU machine (\texttt{python -m pipeline.run CONFIG.toml}); only the \texttt{[data]} section must change for new code. \texttt{REPRODUCE.md} rebuilds the exact 244 codebases from pinned PyPI wheels.
-\item \texttt{code/codecontests/}: Study~2, steps \texttt{s1}--\texttt{s13}, with all data (gzipped) and results of the first run and of the rerun with DPO (\texttt{results/rerun\_2026-12-19/}).
-\item \texttt{code/lmcc\_validity/}: Study~3, with every model answer saved; the analysis reruns without a GPU and reproduces the reported numbers to about $10^{-14}$.
+\item \texttt{final/pypi/}: Study~1. One command runs every step on a single GPU machine (\texttt{python -m pipeline.run CONFIG.toml}); only the \texttt{[data]} section must change for new code, and \texttt{scripts/refetch.py} rebuilds the exact 244 codebases from pinned PyPI wheels.
+\item \texttt{final/codecontests/}: Study~2, steps \texttt{s1}--\texttt{s13}, with the saved data and results of the first run and of the rerun with DPO. \texttt{scripts/rerun\_dpo.sh} repeats the rerun; \texttt{scripts/stats\_only.sh} recomputes its statistics from the saved reader answers without a GPU and reproduces every reported number exactly.
+\item \texttt{final/lmcc\_validity/}: Study~3, with every model answer saved; \texttt{run\_analysis.sh} reruns the analysis without a GPU and reproduces the reported numbers to about $10^{-14}$.
 \end{itemize}
 Models are pinned to Hugging Face revisions; LM-CC uses the authors' code at commit c38a26a.
 

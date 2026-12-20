@@ -1,0 +1,25 @@
+# The December 2026 reproduction of the proposal, on the 244 PyPI codebases, expressed as a config.
+# The original run used per-machine scripts (commit 4ccff5d); re-running this repeats the method on the same data and split,
+# but sampled rewrites and solver attempts will differ. Paths point into the git-ignored data/ and chatgpt/ folders.
+[data]
+codebases = ["../data/raw/prop/train.json", "../data/raw/prop/val.json", "../data/raw/prop/test.json"]
+split_file = "../data/raw/prop/split.json"
+feature_tasks = ["../data/raw/tasks_F1.json", "../data/raw/tasks_F2.json"]
+
+[run]
+workdir = "../runs/proposal_dec2026"
+
+[rewrite]
+# tries = 4 per kind of rewrite and prompt set (the default), i.e. 16 per codebase per prompt set, as in December
+extra = [
+  {results = "../chatgpt/results.zip", ids = "../chatgpt/rewrite_kit_trial.ids.json"},
+  {results = "../chatgpt/results_kit_1.zip", ids = "../chatgpt/rewrite_kit_1.ids.json"},
+  {results = "../chatgpt/results_kit_2.zip", ids = "../chatgpt/rewrite_kit_2.ids.json"},
+  {results = "../chatgpt/results_kit_3.zip", ids = "../chatgpt/rewrite_kit_3.ids.json"},
+  {results = "../chatgpt/results_kit_4.zip", ids = "../chatgpt/rewrite_kit_4.ids.json"},
+  {results = "../chatgpt/results_kit_5.zip", ids = "../chatgpt/rewrite_kit_5.ids.json"},
+  {results = "../chatgpt/results_kit_6.zip", ids = "../chatgpt/rewrite_kit_6.ids.json"},
+  {results = "../chatgpt/results_kit_7.zip", ids = "../chatgpt/rewrite_kit_7.ids.json"},
+]
+# In December one Qwen rewrite of ubiquerg (id 31e030986744ba64) passed every check but changed deep_update, and was excluded.
+# A re-run makes new rewrites, so check yours by reading and list wrong ones as exclude = [[id, version key, source]].
