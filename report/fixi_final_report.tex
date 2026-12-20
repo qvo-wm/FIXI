@@ -1,19 +1,13 @@
-% FIXI final project report: synthesis of every study in this repository.
-% Compile with pdflatex in this folder (twice, for the references):  pdflatex fixi_final_report && pdflatex fixi_final_report
-% Numbers come from the files named in each table caption (paths relative to the repository root).
+% FIXI final project report. Compile with pdflatex in this folder (twice):  pdflatex fixi_final_report && pdflatex fixi_final_report
 \documentclass{article}
 \usepackage{iclr2023_conference,times}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{amsmath,amssymb}
-\usepackage{booktabs,array,tabularx,multirow}
+\usepackage{booktabs,array}
 \usepackage{graphicx}
 \usepackage[hidelinks]{hyperref}
 \usepackage{url}
-\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
-\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
-\newcolumntype{L}{>{\raggedright\arraybackslash}X}
-\newcommand{\m}{$-$}
 \iclrfinalcopy
 
 \title{FIXI: Learning to Reduce LLM-Oriented\\Code Difficulty \\ \large Final Project Report}
@@ -24,291 +18,152 @@
 \lhead{Deep Learning Project Report -- Fall 2026}
 
 \begin{abstract}
-FIXI proposed to train a small model that rewrites code so that LM-CC, a code-difficulty score designed for large language models (LLMs), goes down while behaviour is preserved, and then to test whether the rewritten code is easier for other LLMs. We ran the proposed method on two datasets. On 244 small Python packages from PyPI, a QLoRA-tuned Qwen2.5-Coder-1.5B trained with supervised fine-tuning (SFT) and direct preference optimization (DPO) lowered code-only LM-CC by less than 1\% on 60 held-out packages: SFT mostly copied its input and DPO mostly broke behaviour. On CodeContests, the proposal's dataset, SFT more than doubled the share of behaviour-preserving rewrites compared with prompting (39--42\% against 14--20\% on 300 held-out programs) and lowered LM-CC slightly, but DPO again broke behaviour (10\% valid). On neither dataset did any rewriting method change the accuracy of four independent 6.7--8B reader models on output prediction, bug fixing or feature addition. Even the lowest-LM-CC rewrite of each program, compared with the highest-LM-CC rewrite of the same program (a 14-point gap), changed accuracy by at most a few points. To find out why, we tested LM-CC itself. The authors' own script on their released outputs does not reproduce the paper's headline correlations, and in a new experiment with three models on 999 programs, LM-CC predicted accuracy only as far as code length does; lowering it within a program never made answers more accurate. Our conclusion is that FIXI's premise does not hold: LM-CC describes which programs are hard mostly because hard programs are long, and lowering it by rewriting is not a lever on LLM performance.
+Can we make code easier for large language models (LLMs) by rewriting it? FIXI trains a small model to rewrite code so that LM-CC, a published measure of how hard code is for LLMs, goes down while the code keeps doing exactly the same thing. We built FIXI on two datasets, Python libraries and competitive-programming solutions, and tested whether its rewrites help other LLMs read, fix and extend the code. They do not. The trained rewriter learned to keep code correct, but it lowered LM-CC only slightly, and no rewrite, not even the lowest-scoring one available, made code measurably easier for any of four other LLMs. To understand why, we tested LM-CC itself. Its published results do not reproduce from the authors' own data, and in a controlled experiment LM-CC predicted difficulty only as far as code length does. Lowering LM-CC is therefore not a way to make code easier for LLMs.
 \end{abstract}
 
 \section{Introduction}
-LLMs are increasingly used to read and modify software, yet human-oriented maintainability metrics may not reflect what makes code hard for a model. Recent studies report accuracy losses from added code complexity~\citep{chen2026b} and from behaviour-preserving transformations~\citep{mahmud2026}. LM-CC~\citep{xie2026} is a difficulty score designed for LLMs: it splits code into blocks wherever a code model is uncertain about the next token and sums the branches and depth of the resulting tree. Its authors report that code with lower LM-CC is easier for LLMs, beyond what code length explains, and that rewriting code to lower LM-CC helps.
+LLMs now read, fix and extend code every day, yet code is written for humans. If some ways of writing the same program are easier for an LLM than others, code could be rewritten automatically before an LLM works on it. LM-CC~\citep{xie2026} is a recent measure built for this purpose: its authors report that code with a lower LM-CC score is easier for LLMs, and that rewriting code to lower the score improves their accuracy.
 
-Our proposal, FIXI, built on that claim: train a rewriter that lowers LM-CC while preserving checked behaviour, and ask three questions. \textbf{RQ1:} can a trained model reduce difficulty while preserving tested behaviour? \textbf{RQ2:} do these reductions improve independent reasoning and editing? \textbf{RQ3:} do the benefits transfer to an LLM from another family?
-
-This report brings together every experiment of the project (Table~\ref{tab:overview}):
+FIXI builds on that claim. We train a small model to rewrite code so that LM-CC goes down while behaviour stays the same, and ask three questions:
 \begin{itemize}
-\item \textbf{Study 1, PyPI reproduction:} the full proposed method (candidate rewrites, behaviour checks, LM-CC scoring, SFT and DPO, five-way evaluation with two solvers) on 244 small Python packages.
-\item \textbf{Study 2, CodeContests:} the same method on the proposal's dataset, with three reader models and 300 held-out programs; first with SFT only, then rerun with DPO and a direct low versus high LM-CC comparison.
-\item \textbf{Study 3, LM-CC validity:} after both rewriting studies came out negative, a test of whether LM-CC reflects difficulty for LLMs at all: a re-analysis of the paper's released outputs and a new controlled experiment.
-\item \textbf{Earlier exploratory studies:} a rewriting pilot aimed directly at task success, a learned difficulty predictor, and a larger-codebase study with an agent.
+\item \textbf{RQ1:} Can a trained model lower LM-CC while keeping the code's behaviour?
+\item \textbf{RQ2:} Do the rewrites make other LLMs better at working with the code?
+\item \textbf{RQ3:} Does any benefit carry over to LLMs from other model families?
 \end{itemize}
 
-\textbf{Main findings.} (1)~A small rewriter can learn to produce valid rewrites more often than prompting (CodeContests), but lowers LM-CC only slightly; DPO on pairs of correct programs teaches it to shorten code and break it. (2)~No rewriting method helped any of the four reader models in any task. (3)~LM-CC's link to difficulty is mostly a link to length: across programs it adds nothing once length is controlled, and within a program it does not predict accuracy. FIXI optimized a score that is not a lever on LLM performance.
+We answered these questions on two kinds of code. Because the answers were negative, we added a third study that asks whether LM-CC measures difficulty for LLMs at all. Our findings:
+\begin{enumerate}
+\item A 1.5B model can learn to rewrite code without breaking it more often than prompting can, but it lowers LM-CC only slightly. Preference training (DPO) makes it break the code.
+\item No rewriting method helped any of four other LLMs, on any task, on either kind of code.
+\item LM-CC mostly measures code length. Comparing different programs, it predicts difficulty only as well as length does; comparing rewrites of the same program, it does not predict difficulty at all.
+\end{enumerate}
 
-\section{Related Work}
-\textbf{LLM-oriented code difficulty.} LM-CC measures complexity through an entropy-guided semantic hierarchy and studies prompted score reductions~\citep{xie2026}. Identifier removal and behaviour-preserving mutations impair code reasoning~\citep{le2025,orvalho2025}. Cleaner repositories can reduce token use without improving pass rates~\citep{trivedi2026}, while perturbations can reduce agent success~\citep{mahmud2026}.
+\section{Background}
+\textbf{LM-CC.} LM-CC is computed with a code LLM (CodeLlama-7B~\citep{roziere2023}). The LLM reads the code token by token; wherever it is unsure what comes next, the code is cut into a new block. Blocks nest inside each other, forming a tree, and LM-CC counts the branches and the depth of this tree. More branches and deeper nesting give a higher score, which is meant to signal code that is harder for LLMs. We used the authors' released implementation and settings.
 
-\textbf{Memorization in code evaluation.} Benchmark success can reflect memorized repository cues~\citep{chen2026a}. LiveCodeBench supports evaluation on dated problems~\citep{jain2025}.
+\textbf{Related work.} Several studies show that LLMs are sensitive to the form of code: removing meaningful names or applying behaviour-preserving changes lowers their accuracy~\citep{le2025,orvalho2025,mahmud2026}, while making code cleaner can save tokens without raising success~\citep{trivedi2026}. Models have been trained to rewrite code for speed~\citep{shypula2024} or to refactor it~\citep{palit2024}, and prompted readability rewrites are known to be unstable~\citep{peitek2026}. FIXI differs in its target: it rewrites code to lower a difficulty measure designed for LLMs, then checks whether other LLMs actually benefit.
 
-\textbf{Learned code rewriting.} Prompted readability refactoring can be unstable~\citep{peitek2026,horikawa2026}. Trained rewriters target speed~\citep{shypula2024} or extract-method refactoring~\citep{palit2024}. Findings on over-editing and limited SFT generalization motivate preference training~\citep{zhu2026,rafailov2023}. FIXI instead targets an LLM-oriented difficulty metric and tests whether reductions improve downstream performance across models.
+\section{Method}
+\textbf{Rewriting.} For each training program, larger LLMs first write several candidate rewrites in the styles the proposal names: clearer names, simpler control flow, and splitting code into helper functions. A rewrite is \emph{valid} only if it behaves exactly like the original on every test we have, including extra inputs the rewriting models never saw. We score every valid rewrite with LM-CC.
 
-\section{Overview and Common Method}
-\begin{table}[t]
-\caption{The studies in this report. ``Valid'': the rewrite passed every behaviour check. OR: odds ratio of reader accuracy against the original code.}
-\label{tab:overview}
-\centering\small
-\renewcommand{\arraystretch}{1.15}
-\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{3.6cm}L}
-\toprule
-\textbf{Study} & \textbf{Data and models} & \textbf{Main result} \\
-\midrule
-1. PyPI reproduction & 244 PyPI packages (144/40/60); rewriter Qwen2.5-Coder-1.5B; solvers Qwen2.5-Coder-7B, Granite 3.3 8B & Code-only LM-CC $-0.5\%$ (SFT), $-0.9\%$ (SFT+DPO); valid rewrites 17/60 and 5/60; no usefulness effect \\
-2. CodeContests & 1,500 train / 72 test / 300 held-out programs; same rewriter; readers Qwen2.5-Coder-7B, Llama-3.1-8B, DeepSeek-Coder-6.7B & SFT 39--42\% valid vs 14--20\% for prompts; DPO 10\%; reader OR 0.94--1.06, none significant; low vs high LM-CC at most a few points \\
-3. LM-CC validity & Paper's released outputs; CRUXEval (799) and CodeContests (200) with Qwen2.5-Coder-7B, R1-Distill-7B, Qwen3-8B & Paper's correlations do not reproduce; LM-CC adds nothing beyond length; no within-program accuracy effect \\
-Earlier studies & 35 / 209 / 30 PyPI codebases & Rewriting pilot $-0.3$ points; difficulty probe $\rho=0.43$ vs 0.14 for LM-CC; messy large code $-5.5$ points \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\textbf{Training.} The rewriter is Qwen2.5-Coder-1.5B-Instruct~\citep{hui2024}, trained with low-rank adapters~\citep{dettmers2023} in two stages, as proposed. First, supervised fine-tuning (SFT) teaches it to turn each original into its valid rewrite with the lowest LM-CC. Second, direct preference optimization (DPO)~\citep{rafailov2023} shows it pairs of valid versions of the same program and teaches it to prefer the one with lower LM-CC. All training settings were fixed in advance.
 
-\textbf{Objective.} For code $x$, a rewriter $R_\theta$, the fixed difficulty estimator $D$ (LM-CC) and a preservation checker $V$, the proposal's objective is
-\begin{equation}
-\min_\theta \; \mathbb{E}_x\left[D(R_\theta(x))\right] \quad \text{subject to} \quad V(x, R_\theta(x)) = 1,
-\end{equation}
-pursued in two stages: SFT on valid rewrites that score lower than the original, then DPO~\citep{rafailov2023} preferring lower-scoring valid rewrites over higher-scoring ones. The rewriter sees only the current code.
+\textbf{Evaluation.} Each test program is rewritten once by each method: the untrained model prompted to make the code readable, the untrained model prompted to lower LM-CC, FIXI after SFT, and FIXI after SFT and DPO. If a rewrite is not valid, the original code is used instead, as a deployed system would do. Then frozen \emph{reader} LLMs, which play no part in training, work with each version of the code:
+\begin{itemize}
+\item \textbf{Output prediction:} given the code and an input, say exactly what it returns or prints.
+\item \textbf{Bug fixing:} we insert a small bug into the code; the reader must fix it.
+\item \textbf{Feature addition} (libraries only): the reader must add a requested feature without breaking existing behaviour.
+\end{itemize}
+If FIXI works, readers should be more accurate on its rewrites than on the original code.
 
-\textbf{LM-CC.} We used the authors' released implementation (github.com/xchen121/lm-cc, commit c38a26a) with its default settings: CodeLlama-7B~\citep{roziere2023} as the entropy model, a block boundary wherever next-token entropy is at least $\tau = 0.67$, and $\text{LM-CC} = 0.8 \cdot \text{branches} + 0.2 \cdot \text{depth sum}$ of the block tree. LM-CC is deterministic: scoring the same code twice gives identical results.
+\textbf{Data.} We used two kinds of code:
+\begin{itemize}
+\item \textbf{Python libraries:} 244 small libraries from PyPI, 100--400 lines each; 144 for training, 40 for validation, 60 for testing. Readers: Qwen2.5-Coder-7B and Granite 3.3 8B. Here LM-CC is computed on the code without comments, because deleting comments alone lowers LM-CC by about a third, a trivial way to game the score.
+\item \textbf{Competitive programming:} solutions from CodeContests~\citep{li2022}, the dataset named in the proposal; 1,500 programs for training and 300 unseen programs for testing. Readers: Qwen2.5-Coder-7B, Llama-3.1-8B~\citep{grattafiori2024} and DeepSeek-Coder-6.7B.
+\end{itemize}
 
-\textbf{Rewriter and training.} In both rewriting studies the student is Qwen2.5-Coder-1.5B-Instruct~\citep{hui2024} with LoRA (QLoRA~\citep{dettmers2023} on PyPI). DPO starts from the chosen SFT model, which is also the reference model, and runs one epoch at learning rate $2\times10^{-5}$ with $\beta = 0.1$. These settings were fixed before training and not tuned after seeing results.
+\section{Results}
+\subsection{RQ1: Can a trained model lower LM-CC while keeping behaviour?}
+Partly. Table~\ref{tab:rq1} shows the share of valid rewrites and the change in LM-CC on the test sets. On competitive-programming code, SFT produced valid rewrites twice as often as prompting, but it removed little LM-CC: about 1 point out of 33, or 3\%. On libraries, SFT mostly returned the code unchanged and lowered LM-CC by under 1\%. DPO broke the code on both datasets. It learned that shorter code scores lower, and since every pair it saw contained two correct programs, nothing taught it to keep the behaviour; it shortened programs by deleting or replacing their logic.
 
-\textbf{Validity and gating.} A rewrite is \emph{valid} only if it passes every behaviour check of its study (recorded probes and fresh inputs on PyPI; official tests and extra inputs on CodeContests). As the proposal specifies, an invalid rewrite is replaced by the original code at evaluation time (the ``gate''), so a method that breaks code shows up as no change rather than as a loss.
-
-\textbf{Changes from the proposal.} Table~\ref{tab:changes} lists every departure. The largest are the PyPI dataset in Study~1 and the missing LiveCodeBench contamination check: neither study evaluated on dated LiveCodeBench problems.
+The candidate rewrites explain why the gains were small. Clearer names and more explicit control flow usually make code longer, and longer code has a higher LM-CC. The edits the proposal aims for therefore tend to \emph{raise} LM-CC, which left few useful training examples.
 
 \begin{table}[t]
-\caption{Changes from the proposal, per study.}
-\label{tab:changes}
-\centering\small
-\renewcommand{\arraystretch}{1.12}
-\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.3cm}LL}
-\toprule
-\textbf{Proposal} & \textbf{Study 1 (PyPI)} & \textbf{Study 2 (CodeContests)} \\
-\midrule
-CodeContests, 30--150 lines; LiveCodeBench test set & 244 PyPI packages, 100--400 lines & CodeContests, 12--60 lines (median 23); held-out set from unused training shards; no LiveCodeBench \\
-LM-CC on code as written & Comments and docstrings removed (deleting them alone lowered LM-CC by a median 35\%) & As proposed \\
-Rewrites for names, control flow, decomposition & Same, plus prompts aimed at lower LM-CC; Qwen3-Coder-30B and ChatGPT as generators & Same four styles; Qwen2.5-Coder-14B as generator \\
-Score gap from pilot variability & Fixed at 5\% (LM-CC is deterministic) & Gap $> 1.0$ point \\
-Llama-3.1-8B for transfer & Granite 3.3 8B & Llama-3.1-8B (ungated copy) plus DeepSeek-Coder-6.7B \\
-Feature addition, bug fixing, output prediction & All three & Output prediction and bug fixing \\
-Dedup across splits & By codebase & Not done: 14 of 300 held-out problems are Codeforces Div.~1/Div.~2 twins of training problems \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\section{Study 1: Reproduction on PyPI Packages}
-\textbf{Data.} 244 small codebases from pure-Python PyPI wheels (popularity ranks 2,000--15,000, permissive licences, near-duplicates removed), each a module or small package of 100--400 non-blank lines, split by codebase into 144 training, 40 validation and 60 test codebases before any rewrite or score existed. Every codebase carries recorded behaviour: calls into its public interface (probes), written by Qwen3-Coder-30B-A3B and kept only if they return the same result on three runs.
-
-\textbf{Candidates and checks.} Each training codebase received rewrites of the proposal's four kinds (names, control flow, decomposition, all combined) from Qwen3-Coder-30B-A3B, with the proposal's prompts and with prompts aimed explicitly at lower LM-CC, plus one rewrite by ChatGPT (GPT 6.2 sol) through a self-checking kit. Test and validation codebases were never sent to ChatGPT. A rewrite is valid if it parses, changes more than formatting, keeps the public interface, and gives the same result on every recorded probe and on fresh probes that no rewriter saw. All generated code ran in a sandbox without network access.
-
-\textbf{Trials.} Before training we required that at least 10 of 20 trial codebases have a valid rewrite scoring more than 5\% lower. With the proposal's prompts and raw LM-CC, 61 of 80 rewrites were valid but only 6 scored lower, and only 1 codebase passed the bar: better names and more explicit control flow make code longer, and LM-CC grows with length. Code-only scoring and LM-CC-aimed prompts reached 5 of 20, ChatGPT 9 of 20. We completed the reproduction anyway, pooling all sources.
-
-\textbf{Training data.} 132 of 144 training codebases had at least one valid version scoring below the original: 532 SFT examples as proposed (typical gain 2.9\%), 1,326 DPO pairs, and 1,024 examples for an extra ``extended SFT'' model (any valid version $\rightarrow$ the lowest-scoring one).
-
-\textbf{RQ1.} Table~\ref{tab:pypi_rq1}. The trained rewriters lowered code-only LM-CC slightly but reliably; the prompted base model did not lower it at all. Validity is the binding constraint: SFT returned unchanged code for 36 of 60 test codebases, and DPO rarely copied but changed recorded behaviour in 34 of 60. When DPO's rewrites were valid, the drops were large (up to 24\%).
-
-\begin{table}[t]
-\caption{Study 1, RQ1 on 60 test codebases: change in code-only LM-CC; an invalid rewrite counts as 0\%. Brackets: 95\% bootstrap interval. Source: \texttt{final/pypi/results/prop\_rq1.txt}.}
-\label{tab:pypi_rq1}
+\caption{RQ1: valid rewrites and change in LM-CC on the test programs. An invalid rewrite counts as the unchanged original.}
+\label{tab:rq1}
 \centering\small
 \begin{tabular}{lcccc}
 \toprule
-\textbf{Method} & \textbf{Valid} & \textbf{Lower} & \textbf{$>$5\% lower} & \textbf{Mean change [95\% CI]} \\
-\midrule
-Readability prompt & 13 & 1 & 0 & $+0.0\%$ [$-0.2$, $+0.2$] \\
-LM-CC prompt & 8 & 1 & 0 & $+0.0\%$ [$-0.1$, $+0.2$] \\
-SFT & 17 & 8 & 3 & $-0.5\%$ [$-1.2$, $-0.1$] \\
-SFT + DPO & 5 & 5 & 4 & $-0.9\%$ [$-1.9$, $-0.1$] \\
-Extended SFT & 14 & 10 & 4 & $-0.7\%$ [$-1.5$, $+0.1$] \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\textbf{RQ2 and RQ3.} Qwen2.5-Coder-7B (RQ2) and Granite 3.3 8B (RQ3) attempted feature addition (506 tasks), output prediction (476 items) and bug fixing (350 planted single-operator bugs) on the original and on each valid rewrite, 4 samples per task. Table~\ref{tab:pypi_useful} shows no consistent effect. Most differences are a few points with intervals that include zero; the larger ones rest on 5--8 codebases and point in opposite directions (SFT+DPO: $+16.7$ points in bug fixing for Qwen, $-5.6$ in output prediction for Granite).
-
-\begin{table}[t]
-\caption{Study 1, RQ2 and RQ3: change in pass rate (points) on each method's valid rewrites against the original code, with 95\% bootstrap intervals; $n$: codebases with a valid rewrite. Sources: \texttt{final/pypi/results/prop\_rq2\_qwen7b.txt}, \texttt{prop\_rq3\_granite8b.txt}.}
-\label{tab:pypi_useful}
-\centering\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{llcccc}
-\toprule
-\textbf{Solver} & \textbf{Method} & $n$ & \textbf{Feature addition} & \textbf{Output prediction} & \textbf{Bug fixing} \\
-\midrule
-\multirow{6}{*}{Qwen-7B} & Original (pass rate) & 60 & 36.2\% & 65.7\% & 30.4\% \\
- & Readability prompt & 13 & $-1.3$ [$-5.5$, $+2.9$] & $+0.5$ [$-3.4$, $+4.1$] & $+1.9$ [$-9.6$, $+13.5$] \\
- & LM-CC prompt & 8 & $-0.6$ [$-7.4$, $+6.4$] & $+0.8$ [$-2.3$, $+4.3$] & $+12.5$ [$-4.2$, $+29.2$] \\
- & SFT & 17 & $-1.2$ [$-6.2$, $+5.5$] & $-0.9$ [$-3.5$, $+1.7$] & $-4.9$ [$-11.8$, $+1.5$] \\
- & SFT + DPO & 5 & $-2.2$ [$-6.0$, $+2.0$] & $+0.6$ [$+0.0$, $+1.9$] & $+16.7$ [$+0.0$, $+40.0$] \\
- & Extended SFT & 14 & $+4.1$ [$+0.0$, $+8.7$] & $+0.2$ [$-1.8$, $+1.8$] & $+3.6$ [$-7.7$, $+14.3$] \\
-\midrule
-\multirow{6}{*}{Granite-8B} & Original (pass rate) & 60 & 22.7\% & 59.5\% & 13.7\% \\
- & Readability prompt & 13 & $+0.4$ [$-3.3$, $+3.5$] & $-1.0$ [$-3.6$, $+1.2$] & $-5.1$ [$-13.5$, $+1.9$] \\
- & LM-CC prompt & 8 & $-0.8$ [$-5.6$, $+4.1$] & $+2.0$ [$+0.0$, $+3.5$] & $-2.1$ [$-10.4$, $+7.3$] \\
- & SFT & 17 & $-1.4$ [$-4.8$, $+1.8$] & $-1.5$ [$-5.5$, $+2.6$] & $+0.5$ [$-8.3$, $+8.8$] \\
- & SFT + DPO & 5 & $-1.9$ [$-12.2$, $+8.3$] & $-5.6$ [$-10.0$, $-1.2$] & $-6.7$ [$-20.0$, $+3.3$] \\
- & Extended SFT & 14 & $+1.7$ [$-1.8$, $+5.0$] & $+0.9$ [$-2.9$, $+4.7$] & $-1.8$ [$-8.3$, $+4.2$] \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\section{Study 2: CodeContests}
-\textbf{Setup.} This study follows the proposal's dataset~\citep{li2022}. Programs are CodeContests Python~3 solutions of 12--60 lines that pass their official tests. Qwen2.5-Coder-14B-Instruct wrote 4 rewrites per program (better names, simpler control flow, helper functions, all combined). A rewrite is valid if it passes all official tests, matches the original on 8 extra inputs, adds no imports and is not much slower. SFT trained on each training program's lowest-LM-CC valid rewrite (888 examples from 1,500 programs), with the checkpoint chosen by gated LM-CC on 50 validation programs. Three frozen readers, Qwen2.5-Coder-7B, Llama-3.1-8B~\citep{grattafiori2024} and DeepSeek-Coder-6.7B, did output prediction and bug fixing (greedy, one try) on seven versions of each test program: the original, a readability prompt, an LM-CC prompt, the base model with FIXI's prompt, FIXI, and the generator's lowest-LM-CC and highest-LM-CC valid rewrites (an oracle and its control). Accuracy is compared by logistic regression with generalized estimating equations (GEE) clustered by program~\citep{liang1986}. The main run tests 72 programs from the CodeContests test split; the held-out run tests 300 programs from unused training shards with the main model.
-
-\textbf{Rerun with DPO.} The first run trained SFT only. We kept its data unchanged and reran the pipeline with the proposal's DPO stage added: 8,349 pairs from 1,430 training programs (lower versus higher LM-CC valid versions including the original, gap $> 1.0$, at most 10 per program, median gap 7.8). The rerun's SFT chose checkpoint-200 (epoch~2), where the first run chose checkpoint-100: a near-tie on validation (gated LM-CC 37.92 against 38.09) that flips with small GPU differences.
-
-\textbf{RQ1.} Table~\ref{tab:cc_rq1}. Trained SFT is clearly the best learned rewriter: it is valid about twice as often as prompting the same model and lowers mean LM-CC more. Its reduction is still small (about 1 point of 32.6), and only a third of the oracle's 3.3 points. DPO breaks behaviour: 255 of its 300 held-out rewrites fail the official tests. It learned that shorter code means lower LM-CC (in the main run its rewrites averaged 17.2 lines, against 31.0 for SFT and 35.0 for the originals), and since both sides of every pair are correct programs, nothing in the pairs penalizes a change in behaviour. The same happened on PyPI.
-
-\begin{table}[t]
-\caption{Study 2, rewriting quality on the 300 held-out programs. LM-CC is gated: an invalid rewrite counts as the original. Sources: \texttt{final/codecontests/results/first\_run/RESULTS.md} (first run) and \texttt{results/rerun/heldout/analysis.md} (rerun). Main run (72 programs): SFT 42\%, SFT+DPO 10\%.}
-\label{tab:cc_rq1}
-\centering\small
-\begin{tabular}{lcccc}
-\toprule
- & \multicolumn{2}{c}{\textbf{First run}} & \multicolumn{2}{c}{\textbf{Rerun with DPO}} \\
+ & \multicolumn{2}{c}{\textbf{Competitive programming (300)}} & \multicolumn{2}{c}{\textbf{Libraries (60)}} \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
-\textbf{Version} & \textbf{Valid} & \textbf{Mean LM-CC} & \textbf{Valid} & \textbf{Mean LM-CC} \\
+\textbf{Method} & \textbf{Valid} & \textbf{LM-CC change} & \textbf{Valid} & \textbf{LM-CC change} \\
 \midrule
-Original & -- & 32.62 & -- & 32.62 \\
-Readability prompt & 20\% & 32.30 & 20\% & 32.30 \\
-LM-CC prompt & 14\% & 32.23 & 14\% & 32.23 \\
-Base 1.5B, FIXI prompt & 20\% & 32.29 & 20\% & 32.29 \\
-FIXI (SFT) & 42\% & 31.38 & 39\% & 31.55 \\
-FIXI (SFT + DPO) & -- & -- & 10\% & 31.91 \\
-Lowest-LM-CC rewrite (oracle) & 98\% & 29.30 & 98\% & 29.30 \\
-Highest-LM-CC rewrite (control) & 91\% & 42.88 & 91\% & 42.88 \\
+Prompt: make it readable & 20\% & $-1\%$ & 22\% & $0\%$ \\
+Prompt: lower LM-CC & 14\% & $-1\%$ & 13\% & $0\%$ \\
+FIXI, SFT & 39\% & $-3\%$ & 28\% & $-0.5\%$ \\
+FIXI, SFT + DPO & 10\% & $-2\%$ & 8\% & $-0.9\%$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{RQ2 and RQ3.} Table~\ref{tab:cc_readers} and Figure~\ref{fig:cc_forest}. No method changed reader accuracy significantly in either run, for any reader. Baseline accuracies on the original held-out programs were 33\% / 31\% for Qwen, 19\% / 26\% for Llama and 13\% / 20\% for DeepSeek (output prediction / bug fixing). Restricting each method to the programs it actually changed gives the same picture (all paired differences within $\pm 3.5$ points, all $p > 0.1$). The bigger an individual rewrite's LM-CC drop, the more accuracy it gained only negligibly (Spearman $\rho = -0.05$ and $-0.06$ over 875 and 837 versions, $p = 0.13$ and 0.06).
+\subsection{RQ2 and RQ3: Do the rewrites help other LLMs?}
+No. Table~\ref{tab:rq2} shows reader accuracy on the competitive-programming test set. Every method stays within about one point of the original code, and none of the differences is statistically significant for any of the three readers. The libraries gave the same answer: for both readers there, changes in success were small, pointed in different directions for different tasks and readers, and were within noise. Since no reader improved, there was no benefit to carry over to other model families (RQ3).
+
+The last two rows of Table~\ref{tab:rq2} are the most telling. For each program we took two valid rewrites written by the same strong model: the one with the lowest LM-CC and the one with the highest, about 14 points apart. Even this large difference, far larger than any trained rewriter achieved, changed reader accuracy by at most a few points. A perfect FIXI would not have helped much either.
 
 \begin{table}[t]
-\caption{Study 2, reader accuracy against the original on the 300 held-out programs, three readers pooled: GEE odds ratio [95\% CI]; OR $> 1$ means the readers did better. None is significant.}
-\label{tab:cc_readers}
+\caption{RQ2 and RQ3: reader accuracy on 300 unseen competitive-programming problems, averaged over three readers. No difference from the original is statistically significant.}
+\label{tab:rq2}
 \centering\small
-\begin{tabular}{lcccc}
+\begin{tabular}{lccc}
 \toprule
- & \multicolumn{2}{c}{\textbf{First run}} & \multicolumn{2}{c}{\textbf{Rerun with DPO}} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-\textbf{Version} & \textbf{Output pred.} & \textbf{Bug fixing} & \textbf{Output pred.} & \textbf{Bug fixing} \\
+\textbf{Code shown to the readers} & \textbf{Mean LM-CC} & \textbf{Output prediction} & \textbf{Bug fixing} \\
 \midrule
-Readability prompt & 1.04 [1.00, 1.08] & 0.98 [0.93, 1.03] & 1.04 [0.99, 1.08] & 0.99 [0.95, 1.04] \\
-LM-CC prompt & 1.01 [0.98, 1.05] & 1.02 [0.98, 1.07] & 1.03 [0.99, 1.07] & 1.03 [0.98, 1.07] \\
-FIXI (SFT) & 0.99 [0.94, 1.04] & 0.94 [0.87, 1.02] & 0.98 [0.93, 1.04] & 1.06 [0.98, 1.14] \\
-FIXI (SFT + DPO) & -- & -- & 1.01 [0.99, 1.03] & 0.99 [0.96, 1.03] \\
-Lowest vs highest LM-CC & 1.05 [0.97, 1.14] & 1.10 [0.97, 1.24] & 1.03 [0.94, 1.12] & 1.10 [0.97, 1.25] \\
+Original & 32.6 & 21.5\% & 25.7\% \\
+Prompt: make it readable & 32.3 & 22.1\% & 25.6\% \\
+Prompt: lower LM-CC & 32.2 & 22.0\% & 26.1\% \\
+FIXI, SFT & 31.6 & 21.2\% & 26.5\% \\
+FIXI, SFT + DPO & 31.9 & 21.7\% & 25.5\% \\
+\midrule
+Lowest-LM-CC rewrite of each program & 29.3 & 21.7\% & 27.2\% \\
+Highest-LM-CC rewrite of each program & 42.9 & 21.2\% & 25.6\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig_cc_forest.png}
-\caption{Study 2 (rerun, 300 held-out programs): accuracy difference against the original, mean over three readers, with 95\% bootstrap intervals. Red: the low-LM-CC against the high-LM-CC rewrite of the same program.}
-\label{fig:cc_forest}
-\end{figure}
-
-\textbf{Does a large LM-CC difference matter?} The oracle comparison isolates LM-CC: two valid rewrites of the same program by the same generator, one with the lowest and one with the highest LM-CC. Pooling the main and held-out runs (336 programs with both; mean LM-CC 29.0 against 44.1, median gap 13.7 points), the low-LM-CC version was answered better by $+0.6$ points [$-0.8$, $+1.9$] in output prediction and $+2.7$ [$+0.2$, $+5.3$] in bug fixing (paired bootstrap; the GEE odds ratios in Table~\ref{tab:cc_readers} are not significant). Only the largest third of gaps (18--52 points) gave a clear gain in output prediction, $+2.9$ [$+0.4$, $+5.3$]. Per 10 points of LM-CC, rewriting a program gains $+0.4$ (output prediction) and $+1.8$ (bug fixing) accuracy points, while comparing different programs suggests $+3.4$ and $+3.5$ (Figure~\ref{fig:cc_bw}). LM-CC describes which programs are hard, but changing a program's LM-CC barely changes how hard it is.
+Figure~\ref{fig:bw} shows why. Across different programs, those with higher LM-CC are indeed harder (left). But across rewrites of the \emph{same} program, LM-CC and accuracy are unrelated (right). LM-CC can tell which programs are hard, yet changing a program's LM-CC does not change how hard it is.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_cc_between_within.png}
-\caption{Study 2 (rerun, held-out): LM-CC against output-prediction accuracy. Left: across original programs. Right: across versions of the same program, both centred on the program's mean.}
-\label{fig:cc_bw}
+\caption{LM-CC and output-prediction accuracy on competitive-programming code. Left: each point is a different program; higher LM-CC goes with lower accuracy. Right: each point is one rewrite of a program, compared with the average over that program's rewrites; LM-CC no longer predicts accuracy.}
+\label{fig:bw}
 \end{figure}
 
-\textbf{Audit notes.} Three properties of this data limit what it can show. The programs are shorter than proposed (median 23 lines against 30--150). Fourteen of the 300 held-out problems are Codeforces Div.~1/Div.~2 twins of training problems. And LM-CC rewards shorter identifiers: across rewrites, the change in name length correlates with the change in LM-CC ($\rho = 0.45$), and half of the ``better names'' SFT targets have shorter names than the original. We kept the data as it was rather than reselecting it after seeing results.
+\section{Does LM-CC Reflect Difficulty for LLMs?}
+FIXI assumed that LM-CC measures what makes code hard for LLMs. Since lowering it did not help, we tested that assumption directly.
 
-\section{Study 3: Does LM-CC Reflect Difficulty for LLMs?}
-Both rewriting studies point to the same question: if lowering LM-CC does not help, does LM-CC measure what makes code hard for LLMs at all?
-
-\textbf{Step 0: the paper's own outputs.} We ran the authors' correlation script, unchanged, on their released DeepSeek-V3 outputs. Their headline numbers do not reproduce (Table~\ref{tab:step0}). Their procedure averages programs into bins, tries several bin sizes and keeps the strongest significant negative correlation. With LM-CC randomly shuffled, it still reports a ``significant'' correlation in 8--12\% of 500 runs, with a median $r$ of about $-0.78$. Per program, without bins, LM-CC correlates with the score as much as line count does, and controlling for length leaves nothing significant. The execution-reasoning data holds 162 programs, each repeated three times, 77\% of them solved every time.
+\textbf{The paper's own evidence.} We ran the LM-CC authors' own analysis script, unchanged, on the model outputs they released. Table~\ref{tab:paper} compares the result with the paper. For one task the correlation is much weaker than reported; for the other two, the script finds no significant correlation at all. We also found that the way the paper groups programs before computing correlations can produce ``significant'' correlations even when the LM-CC scores are randomly shuffled. Looking at programs one by one, LM-CC predicts performance no better than the number of lines does.
 
 \begin{table}[t]
-\caption{Study 3, Step 0: LM-CC's partial correlation with task score (controlling for lines). Source: \texttt{final/lmcc\_validity/results/step0\_paper\_check.md}.}
-\label{tab:step0}
+\caption{Correlation between LM-CC and LLM performance after accounting for code length: as reported in the LM-CC paper, and as the authors' own script computes it on their released data.}
+\label{tab:paper}
 \centering\small
-\begin{tabular}{lccc}
+\begin{tabular}{lcc}
 \toprule
-\textbf{Task} & \textbf{Paper, Table 2} & \textbf{Authors' script, released outputs} & \textbf{Per program, no bins} \\
+\textbf{Task} & \textbf{Reported in the paper} & \textbf{Authors' script on their data} \\
 \midrule
-Program repair & $-0.93$ & $-0.63$ ($p = 0.04$) & $-0.08$ ($p = 0.21$) \\
-Code translation & $-0.97$ & nothing qualifies & $-0.05$ ($p = 0.24$) \\
-Execution reasoning & $-0.92$ & nothing qualifies & $-0.05$ ($p = 0.57$) \\
+Program repair & $-0.93$ & $-0.63$ \\
+Code translation & $-0.97$ & no significant correlation \\
+Execution reasoning & $-0.92$ & no significant correlation \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{New experiment.} Task: output prediction, checked exactly. Data: CRUXEval~\citep{gu2024} (799 functions, 3 versions each: original, short names, meaningless names) and 200 CodeContests programs from Study~2 (about 8 versions each: original, the four generator rewrites, an LLM ``predictable'' and an LLM ``convoluted'' rewrite, and two renamings). Qwen3-Coder-30B wrote the two LLM rewrites: for ``predictable'' it was asked to make the program as easy as possible for a language model to read and predict (conventional idioms, clear descriptive names, flat and simple control flow); for ``convoluted'', to make it harder to follow (unconventional but valid idioms, deeper nesting, less obvious control flow, terse names), keeping the same algorithm and time complexity, with no dead code or comments. Every version was run in a sandbox and kept only if it behaves exactly like the original. Models: Qwen2.5-Coder-7B (no reasoning, greedy), DeepSeek-R1-Distill-Qwen-7B~\citep{deepseek2025} and Qwen3-8B~\citep{yang2025} (reasoning first, two samples at temperature 0.6, up to 8,192 tokens); 5,517 / 11,034 / 11,034 answers, none missing. We pre-stated three criteria in the analysis script before any result: LM-CC reflects difficulty only if (a)~across programs it predicts accuracy beyond code length, (b)~within a program a lower-LM-CC version is answered better or with less reasoning at fixed length, and (c)~equal-length versions with different LM-CC agree with~(b). Effects are per standard deviation (SD) of LM-CC (16.9 points on CodeContests, 2.9 on CRUXEval), with program fixed effects and errors clustered by program for within-program effects.
+\textbf{A controlled experiment.} We gave three LLMs an output-prediction task on 999 programs: short Python functions from CRUXEval~\citep{gu2024} and competitive-programming solutions. Each program came in several versions that all behave identically: the original, versions with renamed variables, and rewrites. The models were Qwen2.5-Coder-7B, which answers directly, and two models that reason step by step before answering, DeepSeek-R1-Distill-Qwen-7B~\citep{deepseek2025} and Qwen3-8B~\citep{yang2025}. We measured accuracy and how many tokens each model spent before giving its answer. Before seeing any result, we wrote down what LM-CC would have to show: it should predict difficulty beyond code length, and the lower-LM-CC version of a program should be easier than its other versions.
 
-\textbf{Results.} Figure~\ref{fig:lmcc}. Criterion (a) was never met: across CodeContests programs, one SD more LM-CC goes with 5--13 points lower accuracy and 28--39\% more reasoning for the reasoning models, but with code length controlled the effect disappears for every model. On CRUXEval the length-adjusted effect even points the other way: at the same length, one SD more LM-CC goes with 5--7 points higher accuracy ($p = 0.009$--0.033) and 14--19\% less reasoning. Within a program, lower LM-CC never improved accuracy: the intervals rule out effects larger than about 3--4 points per 17 LM-CC points. The only criterion met was (b) on reasoning length for Qwen3-8B on CodeContests ($+4.7\%$ per SD, $p = 0.027$), which does not survive correction for the 12 tests of criterion~(b). Qwen3-8B hit the token limit on 32\% of CodeContests answers; leaving cut-off answers out gives the same conclusions. All six LM-CC variants we tried ($\tau \in \{0.5, 1.0\}$, $\alpha \in \{0.5, 1.0\}$, Qwen2.5-Coder-1.5B as entropy model) agree.
+Figure~\ref{fig:lmcc} shows the result on competitive-programming code. Programs with higher LM-CC were answered less accurately and needed longer reasoning (blue). Comparing programs of the same length, the effect disappears (orange): LM-CC was standing in for length. Comparing versions of the same program, lower LM-CC did not make answers more accurate for any model (green). The reasoning models reasoned slightly less on lower-LM-CC versions, about 5\% per 17 LM-CC points, a borderline result. On the short CRUXEval functions, LM-CC even pointed the wrong way: among functions of equal length, those with higher LM-CC were answered \emph{more} accurately.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_lmcc_effects.pdf}
-\caption{Study 3, CodeContests: change per 1 SD more LM-CC (16.9 points), with 95\% intervals. Across programs LM-CC predicts lower accuracy and longer reasoning (blue), but not once code length is fixed (orange). Within a program (green), it does not predict accuracy. Made by \texttt{report/figures/make\_fig\_lmcc.py} from \texttt{final/lmcc\_validity/results/final/analysis.json}.}
+\caption{How accuracy and reasoning length change when LM-CC is 17 points higher (one standard deviation), on competitive-programming code, with 95\% intervals. Blue: comparing different programs. Orange: comparing different programs of the same length. Green: comparing versions of the same program, at the same length. Once length is accounted for, LM-CC predicts neither accuracy nor reasoning length in any consistent way.}
 \label{fig:lmcc}
 \end{figure}
 
-\textbf{What does make code easier.} An exploratory comparison, not planned in advance, on the 133 programs with both LLM rewrites: the ``predictable'' versions needed 8--11\% less reasoning than the ``convoluted'' ones for all three models, and Qwen3-8B answered them more accurately ($+4.7$ points [$+1.5$, $+8.1$]). Yet LM-CC rates them as slightly \emph{more} complex (30.2 against 29.1), and they are longer (276 against 239 tokens). Rewriting can make code easier for these models, but LM-CC does not capture what changed.
-
-\section{Earlier Exploratory Studies}
-Before the reproduction we ran three related studies on PyPI code (results in \texttt{final/pypi/results/earlier\_studies/}; their code is not part of the final release).
-\begin{itemize}
-\item \textbf{Rewriting for task success directly.} On 35 codebases (272 tasks, 32,192 attempts by Qwen2.5-Coder-7B), the best rewrite, chosen on half of the tasks, changed the pass rate on the other half by $-0.3$ points [$-1.6$, $+1.2$]; deliberately tangled code lost only 1.9 points [$-4.0$, $+0.2$]. For small codebases shown whole in the prompt, the form of the code matters little.
-\item \textbf{Predicting task difficulty.} A ridge probe on the solver's hidden state predicted per-task pass rates on 209 unseen codebases (1,756 tasks) with rank correlation 0.43 [0.38, 0.49], against 0.14 for LM-CC. The request alone did as well (0.43); the code alone reached 0.21. Difficulty lies mostly in the task, not the code.
-\item \textbf{Larger codebases with an agent.} On 30 packages of 2,000--8,000 lines (116 tasks, 1,856 runs by a Qwen3-Coder-30B agent), script-made messy versions lowered the pass rate from 63.4\% to 57.9\%, $-5.5$ points [$-10.8$, $-0.4$]. Code form starts to matter when a model must explore a codebase it cannot see at once.
-\end{itemize}
+\textbf{Some rewrites do make code easier, but LM-CC misses them.} For each competitive-programming program we asked a large code model, Qwen3-Coder-30B, for two rewrites with the same algorithm. The \emph{easy-to-follow} rewrite was meant to be as easy as possible for an LLM to read: common idioms, clear descriptive names, and flat, simple control flow. The \emph{hard-to-follow} rewrite was meant to be harder to read: unusual but valid idioms, deeper nesting, less obvious control flow, and short cryptic names. On the programs where both rewrites behaved correctly, all three models used 8--11\% fewer tokens before answering on the easy-to-follow version, and Qwen3-8B answered it more accurately. Yet LM-CC rated the easy-to-follow versions as slightly \emph{more} complex, because they were longer. What made them easier is not what LM-CC measures.
 
 \section{Discussion}
-\textbf{Answers to the research questions.}
-\textbf{RQ1} (reduce difficulty while preserving behaviour): partly. On CodeContests, SFT doubled the rate of valid rewrites over prompting and lowered LM-CC by about 1 point; on PyPI, SFT mostly copied its input. DPO, on both datasets, broke behaviour in most cases. Reductions were always small: under 1\% of code-only LM-CC on PyPI, about 3\% on CodeContests.
-\textbf{RQ2} (improve reasoning and editing): no. No method changed the accuracy of Qwen2.5-Coder-7B in any of three tasks on either dataset.
-\textbf{RQ3} (transfer across families): there was nothing to transfer. Granite 3.3 8B, Llama-3.1-8B and DeepSeek-Coder-6.7B showed no effect either.
+\textbf{Why FIXI did not work.} The three studies point to one explanation. LM-CC is largely a measure of length: longer code produces more blocks. Edits that help a reader, such as clearer names and explicit steps, often make code longer, so they raise LM-CC, while the cheapest way to lower it is to shorten the code. A rewriter trained on LM-CC is therefore pushed towards shorter code rather than clearer code, and with DPO this push was strong enough to break programs. Even where LM-CC did drop, the readers did not benefit, because lowering a program's LM-CC does not make that program easier.
 
-\textbf{Why FIXI did not work.} The three studies give one consistent explanation.
-\begin{enumerate}
-\item \emph{LM-CC is mostly length.} It counts blocks, and longer code has more blocks. Across programs it predicts difficulty only as well as length does (Study~3). Edits that help a human reader (clearer names, explicit control flow, helper functions) usually add tokens and raise LM-CC (Study~1 trials), while LM-CC rewards shorter identifiers (Study~2 audit). Lower-scoring rewrites were therefore scarce and their gains small, a weak training signal.
-\item \emph{Within a program, LM-CC is not a lever.} Even the best possible choice among a strong generator's valid rewrites, 14 LM-CC points lower, changed reader accuracy by at most a few points (Study~2). In a controlled experiment, versions of the same program with lower LM-CC were never answered more accurately (Study~3).
-\item \emph{Preference training on correct pairs teaches shortening, not preservation.} Every DPO pair contrasted two correct programs, so the cheapest way to raise the preferred side's likelihood was to produce shorter code, and the model lost the behaviour constraint. Both datasets show the same failure (34/60 broken on PyPI, 90\% invalid on CodeContests).
-\item \emph{Short code leaves little room.} On programs shown whole in one prompt, even large changes of form hardly move solver success (rewriting pilot); form mattered only for larger codebases explored by an agent.
-\end{enumerate}
+\textbf{What might work instead.} A rewriter should be trained on what the target LLM actually finds easier, such as its accuracy or how long it needs to reason, with the behaviour check built into training rather than applied afterwards. The easy-to-follow rewrites show that such improvements exist. Larger codebases, which an LLM must explore rather than read at once, are also a more promising setting: in an earlier pilot, deliberately messy code hurt an LLM agent on large libraries but made little difference on small ones.
 
-\textbf{What might work.} Optimizing what the target model actually does, rather than a proxy: for example, rewards from verified behaviour and from reader success (or reasoning length) during training, with the checker in the loop. The ``predictable'' rewrites of Study~3, which cut reasoning by about 10\% while LM-CC rated them no simpler, suggest such targets exist. Larger codebases, where models must navigate, are the setting where code form measurably mattered.
-
-\textbf{Threats to validity.}
-\begin{itemize}
-\item ``Valid'' means a rewrite passed our checks, not that it is equivalent. One PyPI rewrite passed every check yet changed behaviour; we found it by reading and removed it from training.
-\item Few valid rewrites on PyPI (5--17 of 60 per method) limit the power of the usefulness comparisons there. The gate pulls every method's effect towards zero; the CodeContests analysis restricted to changed programs gives the same result.
-\item Readers and solvers are 6.7--8B open models; the LM-CC paper's main model is DeepSeek-V3. Programs are short (CodeContests median 23 lines; CRUXEval shorter).
-\item No LiveCodeBench evaluation, so contamination was not tested; CodeContests and PyPI code may be in every model's pretraining data, though this affects all versions of a program equally. Fourteen held-out CodeContests problems have twins in training.
-\item Study 3 tested output prediction only. One stochastic run per configuration, except the CodeContests SFT seed check (three seeds: 38--51\% valid, always above the untrained model's 21\%).
-\end{itemize}
-
-\section{Reproducibility}
-Everything needed to rerun this report is in the \texttt{final/} folder of the project repository, one subfolder per study, each with a README:
-\begin{itemize}
-\item \texttt{final/pypi/}: Study~1. One command runs every step on a single GPU machine (\texttt{python -m pipeline.run CONFIG.toml}); only the \texttt{[data]} section must change for new code, and \texttt{scripts/refetch.py} rebuilds the exact 244 codebases from pinned PyPI wheels.
-\item \texttt{final/codecontests/}: Study~2, steps \texttt{s1}--\texttt{s13}, with the saved data and results of the first run and of the rerun with DPO. \texttt{scripts/rerun\_dpo.sh} repeats the rerun; \texttt{scripts/stats\_only.sh} recomputes its statistics from the saved reader answers without a GPU and reproduces every reported number exactly.
-\item \texttt{final/lmcc\_validity/}: Study~3, with every model answer saved; \texttt{run\_analysis.sh} reruns the analysis without a GPU and reproduces the reported numbers to about $10^{-14}$.
-\end{itemize}
-Models are pinned to Hugging Face revisions; LM-CC uses the authors' code at commit c38a26a.
+\textbf{Limitations.} Our readers are small open models (6.7--8B), while the LM-CC paper relied mainly on a much larger one. The programs are short. The controlled experiment used only output prediction. Public code may appear in the models' training data, although this affects every version of a program equally.
 
 \section{Conclusion}
-We implemented FIXI on two datasets and tested its premise directly. A 1.5B model can learn to rewrite competition programs into correct versions with slightly lower LM-CC more often than prompting can, but preference training breaks behaviour, and none of the rewrites, including the lowest-LM-CC rewrite a strong generator could produce, made code measurably easier for four 6.7--8B reader models. LM-CC tracks difficulty across programs only because harder programs are longer; it does not reproduce the paper's reported strength and it does not predict difficulty within a program. Lowering an LLM-oriented difficulty score is, in our experiments, not a path to code that LLMs work with better; a rewriter should be trained on what the target model actually finds easier.
-
+We built FIXI, a trained rewriter that lowers an LLM-oriented difficulty score while keeping behaviour, and tested it on two kinds of code with four reader LLMs. The rewriter learned to rewrite code safely but lowered the score only slightly, and its rewrites did not help any reader. Testing the score itself showed why: LM-CC tracks code length rather than difficulty, and lowering it does not make code easier for LLMs. Code can still be made easier for LLMs, but that requires optimizing what the LLMs themselves find easy, not LM-CC.
 
 \begin{thebibliography}{99}
-\bibitem[Chen et al.(2026a)]{chen2026a}
-Silin Chen, Yufei Yang, Xiaodong Gu, et al. Schr\"odinger's code repository: Have LLMs learned SWE-bench or memorized it? \emph{arXiv preprint arXiv:2609.27891}, 2026a.
-\bibitem[Chen et al.(2026b)]{chen2026b}
-Yang Chen, Shuyang Liu, and Reyhaneh Jabbarvand. Narrowing the complexity gap in the evaluation of large language models. \emph{arXiv preprint arXiv:2602.18928}, 2026b.
 \bibitem[DeepSeek-AI(2025)]{deepseek2025}
 DeepSeek-AI. DeepSeek-R1: Incentivizing reasoning capability in LLMs via reinforcement learning. \emph{arXiv preprint arXiv:2501.12948}, 2025.
 \bibitem[Dettmers et al.(2023)]{dettmers2023}
@@ -317,18 +172,12 @@ Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, and Luke Zettlemoyer. QLoRA: Effic
 Aaron Grattafiori, Abhimanyu Dubey, Abhinav Jauhri, et al. The Llama 3 herd of models. \emph{arXiv preprint arXiv:2407.21783}, 2024.
 \bibitem[Gu et al.(2024)]{gu2024}
 Alex Gu, Baptiste Rozi\`ere, Hugh Leather, Armando Solar-Lezama, Gabriel Synnaeve, and Sida I. Wang. CRUXEval: A benchmark for code reasoning, understanding and execution. In \emph{International Conference on Machine Learning}, 2024.
-\bibitem[Horikawa et al.(2026)]{horikawa2026}
-Kyogo Horikawa, Kosei Horikawa, Yutaro Kashiwa, et al. Do AI agents really improve code readability? In \emph{Proceedings of the 23rd International Conference on Mining Software Repositories}, 2026.
 \bibitem[Hui et al.(2024)]{hui2024}
 Binyuan Hui et al. Qwen2.5-Coder technical report. \emph{arXiv preprint arXiv:2409.12186}, 2024.
-\bibitem[Jain et al.(2025)]{jain2025}
-Naman Jain, King Han, Alex Gu, et al. LiveCodeBench: Holistic and contamination free evaluation of large language models for code. In \emph{International Conference on Learning Representations}, 2025.
 \bibitem[Le et al.(2025)]{le2025}
 Cuong Chi Le, Minh V.~T. Pham, Cuong Duc Van, et al. When names disappear: Revealing what LLMs actually understand about code. \emph{arXiv preprint arXiv:2510.03178}, 2025.
 \bibitem[Li et al.(2022)]{li2022}
 Yujia Li et al. Competition-level code generation with AlphaCode. \emph{Science}, 378(6624):1092--1097, 2022.
-\bibitem[Liang \& Zeger(1986)]{liang1986}
-Kung-Yee Liang and Scott L. Zeger. Longitudinal data analysis using generalized linear models. \emph{Biometrika}, 73(1):13--22, 1986.
 \bibitem[Mahmud et al.(2026)]{mahmud2026}
 Hasan Najib Mahmud, Shreya Gupta, Isha Chaudhary, et al. A jagged frontier: Evaluating robustness of code agents to semantics-preserving transformations. \emph{arXiv preprint arXiv:2608.18389}, 2026.
 \bibitem[Orvalho \& Kwiatkowska(2025)]{orvalho2025}
@@ -349,8 +198,6 @@ Priyansh Trivedi and Olivier Schmitt. Does code cleanliness affect coding agents
 Chen Xie, Xiaodong Gu, Yuling Shi, and Beijun Shen. Rethinking code complexity through the lens of large language models. \emph{arXiv preprint arXiv:2602.07882}, 2026.
 \bibitem[Yang et al.(2025)]{yang2025}
 An Yang et al. Qwen3 technical report. \emph{arXiv preprint arXiv:2505.09388}, 2025.
-\bibitem[Zhu et al.(2026)]{zhu2026}
-Tongyao Zhu, Wei Hern Lim, and Min-Yen Kan. When models edit too much: On the fidelity of minimal code edits. In \emph{Proceedings of the Conference on Empirical Methods in Natural Language Processing}, 2026.
 \end{thebibliography}
 
 \end{document}

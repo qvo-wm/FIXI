@@ -1,7 +1,7 @@
 # Study 3: Does LM-CC reflect how hard code is for a language model?
 
 After both rewriting studies came out negative, this study tests LM-CC itself (Xie et al., 2026; code
-github.com/xchen121/lm-cc @ c38a26a). Report: Section 6 of `../../report/fixi_final_report.pdf`; full write-up
+github.com/xchen121/lm-cc @ c38a26a). Report: Section 5 of `../../report/fixi_final_report.pdf`; full write-up
 `results/REPORT.md`.
 
 - **Step 0:** the authors' own script and our re-analysis on their released outputs.

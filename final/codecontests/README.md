@@ -3,7 +3,7 @@
 The proposal's method on its own dataset. Qwen2.5-Coder-14B writes 4 rewrites per CodeContests program, and a checker keeps
 the ones that behave identically. LM-CC scores them. Qwen2.5-Coder-1.5B is trained with LoRA, SFT and then DPO. Three
 frozen readers (Qwen2.5-Coder-7B, Llama-3.1-8B, DeepSeek-Coder-6.7B) do output prediction and bug fixing on seven versions
-of each test program. Report: Section 5 of `../../report/fixi_final_report.pdf`.
+of each test program. Report: Sections 3-4 of `../../report/fixi_final_report.pdf`.
 
 Two runs share this code and data:
 - **First run** (SFT only): pilot, main (72 test programs) and held-out (300 programs). Results in `results/first_run/`.

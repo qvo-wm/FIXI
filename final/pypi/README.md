@@ -3,7 +3,7 @@
 The proposal's method, end to end, on small Python packages. Qwen3-Coder-30B (and ChatGPT) write candidate rewrites. The
 rewrites are checked against recorded behaviour and scored with code-only LM-CC. Qwen2.5-Coder-1.5B is then trained with
 QLoRA SFT, DPO and an extended SFT. Five methods rewrite 60 test packages, and two solvers (Qwen2.5-Coder-7B,
-Granite 3.3 8B) do feature addition, output prediction and bug fixing on every version. Report: Section 4 of
+Granite 3.3 8B) do feature addition, output prediction and bug fixing on every version. Report: Sections 3-4 of
 `../../report/fixi_final_report.pdf`.
 
 Run every command from this folder (`final/pypi/`). Steps already done are skipped, so a run can be stopped and restarted.
@@ -18,7 +18,7 @@ Run every command from this folder (`final/pypi/`). Steps already done are skipp
 | `configs/` | `dec2026_fresh.toml` (the report's codebases and split, from scratch), `proposal_dec2026.toml` (the exact December run, needs the local `data/` and `chatgpt/`), `example.toml` (template for new data), `dec2026_codebases.json` (the 244 codebases: wheel, version, file hashes, split), `pypi_sample.json` (13,000 PyPI projects for collecting new codebases), `requirements.lock` |
 | `scripts/refetch.py` | Rebuilds the exact 244 codebases from PyPI, hash-checked |
 | `scripts/collect.py` | Collects new codebases from PyPI |
-| `results/` | The December results quoted in the report: `prop_rq1.txt` (Table 3), `prop_rq2_qwen7b.txt`, `prop_rq3_granite8b.txt` (Table 4), `prop_trial*_report.txt` (trials), `prop_report.md` (notes). `earlier_studies/`: result files of the exploratory studies of Section 7 (their code is not included) |
+| `results/` | The December results quoted in the report: `prop_rq1.txt` (Table 1), `prop_rq2_qwen7b.txt`, `prop_rq3_granite8b.txt` (RQ2, RQ3), `prop_trial*_report.txt` (trials), `prop_report.md` (notes). `earlier_studies/`: result files of the earlier exploratory studies (their code is not included) |
 | `test_*.py` | Unit tests, no GPU: `python -m pytest -q` (38 tests) |
 | `data/`, `chatgpt/` | **Not in git, local only.** The December data and the ChatGPT kits with ChatGPT's rewrites (cannot be regenerated). Needed only by `proposal_dec2026.toml` |
 

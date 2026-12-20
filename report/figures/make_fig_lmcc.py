@@ -5,16 +5,16 @@ matplotlib.use("Agg"); import matplotlib.pyplot as plt
 HERE = os.path.dirname(os.path.abspath(__file__))
 A = json.load(open(os.path.join(HERE, "../../final/lmcc_validity/results/final/analysis.json")))
 MODELS = [("cc/qwen25c_7b", "Qwen2.5-Coder-7B"), ("cc/r1_7b", "R1-Distill-Qwen-7B"), ("cc/qwen3_8b", "Qwen3-8B")]
-EST = [("between programs, raw", lambda m: A["between"][m]["per_sd_raw"], "#257de0", "o"),
-       ("between programs, length fixed", lambda m: A["between"][m]["per_sd_given_length"], "#f47230", "s"),
-       ("within a program, length fixed", lambda m: A["within"][m], "#00b894", "D")]
+EST = [("different programs", lambda m: A["between"][m]["per_sd_raw"], "#257de0", "o"),
+       ("different programs, same length", lambda m: A["between"][m]["per_sd_given_length"], "#f47230", "s"),
+       ("versions of the same program", lambda m: A["within"][m], "#00b894", "D")]
 def get(e, m, key):
     d = e(m)[key]; d = d.get("given_length", d) if "eff" not in d else d
     if key == "acc": return [100 * d[k] for k in ("eff", "lo", "hi")]
     return [100 * (np.exp(d[k]) - 1) for k in ("eff", "lo", "hi")]
 plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False})
 fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.6), sharey=True)
-for ax, key, xl in ((axes[0], "acc", "accuracy change (points)"), (axes[1], "log_rtok", "reasoning-token change (%)")):
+for ax, key, xl in ((axes[0], "acc", "change in accuracy (points)"), (axes[1], "log_rtok", "change in reasoning tokens (%)")):
     ax.axvline(0, color="#999999", lw=1, zorder=0)
     for i, (m, name) in enumerate(MODELS):
         for j, (lab, e, c, mk) in enumerate(EST):

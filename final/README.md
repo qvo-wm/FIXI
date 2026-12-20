@@ -5,28 +5,27 @@ This folder holds all the code, data and results behind `../report/fixi_final_re
 
 | Folder | Study | Report section | Rerun without a GPU | Rerun with a GPU |
 |---|---|---|---|---|
-| `pypi/` | 1. FIXI reproduced on 244 PyPI packages (SFT, DPO, extended SFT; solvers Qwen2.5-Coder-7B and Granite 3.3 8B) | 4 | `python -m pytest -q` (tests only; the results come from the GPU run) | `python -m pipeline.run configs/dec2026_fresh.toml` (about 15–20 h) |
-| `codecontests/` | 2. FIXI on CodeContests, first run (SFT) and rerun with SFT + DPO; readers Qwen2.5-Coder-7B, Llama-3.1-8B, DeepSeek-Coder-6.7B | 5 | `bash scripts/stats_only.sh rerun` (minutes) | `bash scripts/rerun_dpo.sh` (about 4.5 h) |
-| `lmcc_validity/` | 3. Does LM-CC reflect difficulty for LLMs? Re-analysis of the paper's outputs and a new experiment with three models | 6 | `bash run_analysis.sh` (2 minutes) | see its README (Qwen3-8B alone took about 17 GPU-hours) |
+| `pypi/` | FIXI on 244 Python libraries from PyPI (readers Qwen2.5-Coder-7B and Granite 3.3 8B) | 3-4 | `python -m pytest -q` (tests only; the results come from the GPU run) | `python -m pipeline.run configs/dec2026_fresh.toml` (about 15–20 h) |
+| `codecontests/` | FIXI on competitive programming (CodeContests), first run (SFT) and rerun with SFT + DPO; readers Qwen2.5-Coder-7B, Llama-3.1-8B, DeepSeek-Coder-6.7B | 3-4 | `bash scripts/stats_only.sh rerun` (minutes) | `bash scripts/rerun_dpo.sh` (about 4.5 h) |
+| `lmcc_validity/` | Does LM-CC reflect difficulty for LLMs? Re-analysis of the paper's outputs and a controlled experiment with three models | 5 | `bash run_analysis.sh` (2 minutes) | see its README (Qwen3-8B alone took about 17 GPU-hours) |
 
 Each folder's `README.md` explains setup, every step, and the settings. Run commands from inside that folder.
-The earlier exploratory studies (Section 7) are not rerunnable from here; their result files are in
-`pypi/results/earlier_studies/`.
+The earlier exploratory studies are not rerunnable from here; their result files are in `pypi/results/earlier_studies/`.
 
 ## Where each number in the report comes from
 
 | Report | File |
 |---|---|
-| Table 3 (Study 1, RQ1) | `pypi/results/prop_rq1.txt` |
-| Table 4 (Study 1, RQ2 and RQ3) | `pypi/results/prop_rq2_qwen7b.txt`, `pypi/results/prop_rq3_granite8b.txt` |
-| Study 1 trials and training data | `pypi/results/prop_trial_gpt_report.txt`, `prop_trial2_report.txt`, `prop_report.md` |
-| Tables 5 and 6 (Study 2) | `codecontests/results/first_run/RESULTS.md`; `codecontests/results/rerun/heldout/analysis.md` |
-| Study 2, low vs high LM-CC; Figures 1 and 2 | `codecontests/results/rerun/heldout/low_high.md`, `fig_forest.png`, `fig_between_within.png` |
-| Study 2, DPO and checkpoint choice | `codecontests/results/rerun/NOTES.md`, `results/rerun/large/analysis.md` |
-| Table 7 (Step 0) | `lmcc_validity/results/step0_paper_check.md` |
-| Study 3 results; Figure 3 | `lmcc_validity/results/final/analysis.md` and `.json` (Figure 3: `../report/figures/make_fig_lmcc.py`) |
-| Study 3, "predictable" vs "convoluted" | `lmcc_validity/results/final/x1_llm_rewrite_pairs.md` |
-| Section 7 (earlier studies) | `pypi/results/earlier_studies/` |
+| Table 1, libraries | `pypi/results/prop_rq1.txt` |
+| Table 1, competitive programming; Table 2 | `codecontests/results/rerun/heldout/analysis.md` (sections 1 and 2; Table 2 averages the three readers) |
+| RQ2/RQ3 on libraries | `pypi/results/prop_rq2_qwen7b.txt`, `pypi/results/prop_rq3_granite8b.txt` |
+| Lowest vs highest LM-CC rewrite | `codecontests/results/rerun/heldout/low_high.md` |
+| DPO behaviour, training details | `codecontests/results/rerun/NOTES.md`, `pypi/results/prop_report.md` |
+| Figure 1 | `codecontests/results/rerun/heldout/fig_between_within.png` |
+| Table 3 | `lmcc_validity/results/step0_paper_check.md` |
+| Figure 2 and the controlled experiment | `lmcc_validity/results/final/analysis.md`, `.json` (figure: `../report/figures/make_fig_lmcc.py`) |
+| Easy-to-follow vs hard-to-follow rewrites | `lmcc_validity/results/final/x1_llm_rewrite_pairs.md` (called "predictable" and "convoluted" there) |
+| Earlier pilot (Discussion) | `pypi/results/earlier_studies/` |
 
 ## Common requirements
 
