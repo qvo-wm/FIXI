@@ -11,7 +11,6 @@ predict outputs, fix bugs and add features. A third study tests whether LM-CC tr
 | `codecontests/` | FIXI on competitive-programming solutions from CodeContests |
 | `lmcc_validity/` | Does LM-CC reflect how hard code is for an LLM? |
 | `pypi/` | FIXI on 244 small Python libraries from PyPI |
-| `report/` | The report (LaTeX and PDF) and the scripts that draw its figures |
 
 ## Analyze the saved outputs
 
@@ -41,7 +40,7 @@ bash pypi/run_all.sh
 ```
 
 Each script sets up its own environments. Every step saves its output and skips finished work, so after a failure just
-run the same script again. Models sample again, so numbers will be close to, but not identical with, the report.
+run the same script again. Models sample again, so numbers will be close to, but not identical with, the saved outputs.
 
 Model-written code runs in a sandbox without network in `pypi` and `lmcc_validity`. The `codecontests` checker only
 limits CPU time, memory, file size and processes, so run it on a machine where that is acceptable.

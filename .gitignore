@@ -18,6 +18,9 @@ runs/
 results/
 lm-cc/
 
+# The report is kept locally, not in the repository
+/report/
+
 # LaTeX build files
 *.aux
 *.out
