@@ -96,7 +96,7 @@ We used two kinds of code, so that a result would not depend on one style of pro
 \end{itemize}
 
 \subsection{Candidate rewrites and the behaviour check}
-For each training program, larger code LLMs wrote several candidate rewrites in the styles the proposal names: clearer names, simpler control flow, splitting code into helper functions, and all three combined. On libraries, a second set of prompts asked directly for a lower LM-CC. Most candidates are not usable, because LLMs often change behaviour while rewriting. A rewrite therefore counts as \emph{valid} only if it passes a behaviour check:
+For each training program, a larger code LLM, Qwen3-Coder-30B~\citep{yang2025} on libraries and Qwen2.5-Coder-14B~\citep{hui2024} on competitive programming, wrote several candidate rewrites in the styles the proposal names: clearer names, simpler control flow, splitting code into helper functions, and all three combined. On libraries, a second set of prompts asked directly for a lower LM-CC. Most candidates are not usable, because LLMs often change behaviour while rewriting. A rewrite therefore counts as \emph{valid} only if it passes a behaviour check:
 \begin{itemize}
 \item \textbf{Libraries:} the rewrite must keep the public interface (every public function with the same parameters) and return the same results as the original on a set of recorded calls into that interface. It must also agree with the original on fresh calls written separately, with unusual inputs, which no rewriting model ever saw.
 \item \textbf{Competitive programming:} the rewrite must pass every official test, print exactly the same output as the original on extra inputs, add no new imports, and not be much slower.
@@ -106,11 +106,11 @@ All model-written code runs in an isolated environment. Passing the check is str
 \subsection{Training the rewriter}
 The rewriter is Qwen2.5-Coder-1.5B-Instruct~\citep{hui2024}, small enough to run cheaply before a larger LLM works on the code. We train it with low-rank adapters (LoRA and QLoRA, Section~\ref{sec:bg-train}), which update a small number of added weights instead of the whole model. Training has two stages, as proposed.
 
-\textbf{Stage 1, supervised fine-tuning (SFT).} The model is shown an original program as input and a valid lower-LM-CC version of it as the answer to imitate: on competitive programming, the program's lowest-LM-CC valid rewrite; on libraries, each valid version that scores clearly lower than the original. Versions only marginally lower than the original are left out, so that the model does not learn from differences too small to matter. On competitive programming we kept the training checkpoint whose rewrites of the validation programs had the lowest LM-CC after the behaviour check.
+\textbf{Stage 1, supervised fine-tuning (SFT).} The model is shown an original program as input and a valid lower-LM-CC version of it as the answer to imitate: on competitive programming, the program's lowest-LM-CC valid rewrite, kept only if it is more than 1 point lower than the original, so that the model does not learn from differences too small to matter; on libraries, every valid version that scores lower than the original. On competitive programming we kept the training checkpoint whose rewrites of the validation programs had the lowest LM-CC after the behaviour check.
 
 \textbf{Stage 2, direct preference optimization (DPO).} DPO~\citep{rafailov2023} learns from pairs instead of single answers. For each training program we formed pairs of two valid versions with clearly different LM-CC (the original included), and DPO raises the probability of the lower-scoring version relative to the higher-scoring one. It starts from the SFT model and is kept from drifting too far from it. DPO directly matches the proposal's goal: among correct programs, prefer the easier one.
 
-All training settings were fixed before training, taken from standard practice and the proposal, and not tuned after seeing test results.
+All training settings were fixed before training, taken from standard practice and the proposal, and not tuned after seeing test results; Appendix~\ref{app:settings} lists them.
 
 \subsection{Evaluation}
 \textbf{Methods compared.} Each test program is rewritten once by each of four methods: the untrained 1.5B model prompted to make the code readable, the same model prompted to lower LM-CC (with an explanation of what LM-CC measures), FIXI after SFT, and FIXI after SFT and DPO. The rewrite is checked again with the behaviour check. If it fails, the original code is used instead, as a deployed system would do. A method that often breaks code therefore shows up as making little difference, not as making code worse.
@@ -155,21 +155,24 @@ No. Table~\ref{tab:rq2} shows reader accuracy on the competitive-programming tes
 The last two rows of Table~\ref{tab:rq2} are the most telling. For each program we took two valid rewrites written by the same strong model: the one with the lowest LM-CC and the one with the highest, about 14 points apart. Even this large difference, far larger than any trained rewriter achieved, changed reader accuracy by at most a few points. A perfect FIXI would not have helped much either.
 
 \begin{table}[t]
-\caption{RQ2 and RQ3: reader accuracy on 300 unseen competitive-programming problems, averaged over three readers. No difference from the original is statistically significant.}
+\caption{RQ2 and RQ3: reader accuracy on 300 unseen competitive-programming problems, averaged over three readers. OR is the odds ratio of a correct answer on the rewritten code against the original, with its 95\% interval, from a logistic model that pools the three readers and accounts for repeated answers about the same program; 1 means no change. No difference from the original is statistically significant (all $p > 0.08$).}
 \label{tab:rq2}
 \centering\small
-\begin{tabular}{lccc}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
 \toprule
-\textbf{Code shown to the readers} & \textbf{Mean LM-CC} & \textbf{Output prediction} & \textbf{Bug fixing} \\
+ & & \multicolumn{2}{c}{\textbf{Output prediction}} & \multicolumn{2}{c}{\textbf{Bug fixing}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+\textbf{Code shown to the readers} & \textbf{LM-CC} & Accuracy & OR [95\% CI] & Accuracy & OR [95\% CI] \\
 \midrule
-Original & 32.6 & 21.5\% & 25.7\% \\
-Prompt: make it readable & 32.3 & 22.1\% & 25.6\% \\
-Prompt: lower LM-CC & 32.2 & 22.0\% & 26.1\% \\
-FIXI, SFT & 31.6 & 21.2\% & 26.5\% \\
-FIXI, SFT + DPO & 31.9 & 21.7\% & 25.5\% \\
+Original & 32.6 & 21.5\% & -- & 25.7\% & -- \\
+Prompt: make it readable & 32.3 & 22.1\% & 1.04 [0.99, 1.08] & 25.6\% & 0.99 [0.95, 1.04] \\
+Prompt: lower LM-CC & 32.2 & 22.0\% & 1.03 [0.99, 1.07] & 26.1\% & 1.03 [0.98, 1.07] \\
+FIXI, SFT & 31.6 & 21.2\% & 0.98 [0.93, 1.04] & 26.5\% & 1.06 [0.98, 1.14] \\
+FIXI, SFT + DPO & 31.9 & 21.7\% & 1.01 [0.99, 1.03] & 25.5\% & 0.99 [0.96, 1.03] \\
 \midrule
-Lowest-LM-CC rewrite of each program & 29.3 & 21.7\% & 27.2\% \\
-Highest-LM-CC rewrite of each program & 42.9 & 21.2\% & 25.6\% \\
+Lowest-LM-CC rewrite of each program & 29.3 & 21.7\% & 1.01 [0.93, 1.10] & 27.2\% & 1.11 [0.98, 1.25] \\
+Highest-LM-CC rewrite of each program & 42.9 & 21.2\% & 0.98 [0.91, 1.06] & 25.6\% & 1.00 [0.88, 1.14] \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -342,5 +345,35 @@ An Yang, Anfeng Li, Baosong Yang, et al. Qwen3 technical report. \emph{arXiv pre
 \bibitem[Zhu et al.(2026)]{zhu2026}
 Tongyao Zhu, Wei Hern Lim, and Min-Yen Kan. When models edit too much: On the fidelity of minimal code edits. In \emph{Proceedings of the Conference on Empirical Methods in Natural Language Processing}, 2026.
 \end{thebibliography}
+
+\clearpage
+\appendix
+\section{Training and evaluation settings}\label{app:settings}
+Table~\ref{tab:settings} lists the settings of the two FIXI studies. All were fixed before training and none was tuned on test results.
+
+\begin{table}[!ht]
+\caption{Settings of the two FIXI studies.}
+\label{tab:settings}
+\centering\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{4.9cm}}
+\toprule
+ & \textbf{Libraries} & \textbf{Competitive programming} \\
+\midrule
+Candidate rewrites & Qwen3-Coder-30B-A3B (4-bit AWQ); four styles, plus prompts aimed at a lower LM-CC; temperature 0.8, up to 4 tries & Qwen2.5-Coder-14B (FP8); one rewrite in each of four styles; temperature 0.7, top-$p$ 0.95 \\
+Rewriter & \multicolumn{2}{>{\raggedright\arraybackslash}p{10cm}}{Qwen2.5-Coder-1.5B-Instruct} \\
+Adapters & QLoRA (base model in 4-bit NF4) & LoRA (base model in bfloat16) \\
+ & \multicolumn{2}{>{\raggedright\arraybackslash}p{10cm}}{rank 16, $\alpha = 32$, dropout 0.05, on all attention and MLP projections} \\
+Maximum length & 12,288 tokens & 3,072 tokens \\
+SFT data & 532 examples: every valid version that scores below the original & 888 examples: each program's lowest-LM-CC valid version, if more than 1 point below the original \\
+SFT training & AdamW, learning rate $2\times10^{-4}$, batch 8, 2 epochs & AdamW, learning rate $2\times10^{-4}$ (cosine), batch 8, up to 10 epochs with early stopping; checkpoint chosen on the validation programs \\
+DPO data & 1,326 pairs: LM-CC gap above 5\%, at most 10 per library & 8,349 pairs: LM-CC gap above 1 point, at most 10 per program \\
+DPO training & \multicolumn{2}{>{\raggedright\arraybackslash}p{10cm}}{starts from the SFT adapter; AdamW, learning rate $2\times10^{-5}$, $\beta = 0.1$, batch 8, 1 epoch} \\
+Rewriting at test time & \multicolumn{2}{>{\raggedright\arraybackslash}p{10cm}}{greedy decoding} \\
+Readers & 4 samples per task, temperature 0.7 & greedy decoding, up to 2,048 tokens \\
+Random seed & \multicolumn{2}{>{\raggedright\arraybackslash}p{10cm}}{0} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \end{document}
