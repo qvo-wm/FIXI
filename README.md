@@ -11,7 +11,7 @@ predict outputs, fix bugs and add features. A third study tests whether LM-CC tr
 | `codecontests/` | FIXI on competitive-programming solutions from CodeContests |
 | `lmcc_validity/` | Does LM-CC reflect how hard code is for an LLM? |
 | `pypi/` | FIXI on 244 small Python libraries from PyPI |
-| `report/` | The report (LaTeX and PDF) and the scripts that draw its figures |
+| `report/` | The report (LaTeX and PDF) and its figures |
 
 ## Analyze the saved outputs
 
