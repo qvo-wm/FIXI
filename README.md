@@ -35,9 +35,9 @@ export FIXI_HOME=/path/to/a/large/disk/fixi        # environments, data and outp
 export HF_HOME=$FIXI_HOME/hf                       # model downloads
 export LLAMA_ID=unsloth/Llama-3.1-8B-Instruct      # ungated copy of Llama-3.1-8B, so no Hugging Face login is needed
 
-bash codecontests/run_all.sh     # about 6 h
-bash lmcc_validity/run_all.sh    # about a day; run codecontests first
-bash pypi/run_all.sh             # about 15-20 h
+bash codecontests/run_all.sh     
+bash lmcc_validity/run_all.sh    
+bash pypi/run_all.sh             
 ```
 
 Each script sets up its own environments. Every step saves its output and skips finished work, so after a failure just
