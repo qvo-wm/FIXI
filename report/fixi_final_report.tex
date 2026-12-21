@@ -227,8 +227,7 @@ Figure~\ref{fig:lmcc} shows the result on competitive-programming code. Programs
 
 \textbf{Some rewrites do make code easier, but LM-CC misses them.} For each competitive-programming program we asked a large code model, Qwen3-Coder-30B, for two rewrites with the same algorithm. The \emph{easy-to-follow} rewrite was meant to be as easy as possible for an LLM to read: common idioms, clear descriptive names, and flat, simple control flow. The \emph{hard-to-follow} rewrite was meant to be harder to read: unusual but valid idioms, deeper nesting, less obvious control flow, and short cryptic names. On the programs where both rewrites behaved correctly, all three models used 8--11\% fewer tokens before answering on the easy-to-follow version, and Qwen3-8B answered it more accurately. Yet LM-CC rated the easy-to-follow versions as slightly \emph{more} complex, because they were longer. What made them easier is not what LM-CC measures.
 
-\subsection*{Where our test may be unfair to LM-CC}
-Our study is not a faithful reproduction of the LM-CC paper, and several differences could hide an effect that is real in the paper's setting:
+\textbf{Where our test may be unfair to LM-CC.} Our study is not a faithful reproduction of the LM-CC paper, and several differences could hide an effect that is real in the paper's setting:
 \begin{itemize}
 \item \textbf{Much smaller models.} The paper's main results use DeepSeek-V3, a 671B model; ours use 7--8B models. What makes code hard for a small model may differ from what makes it hard for a frontier model, and LM-CC may matter more for the latter.
 \item \textbf{Different tasks and data.} The paper covers several tasks, including program repair, code translation, execution reasoning and code summarization, on its own benchmarks. We tested only output prediction, on other datasets. A result for one task need not hold for the others.
