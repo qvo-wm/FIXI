@@ -5,7 +5,6 @@ Deep Learning course project, Fall 2026, William & Mary. Md Nahid Siddique & Qua
 FIXI fine-tunes a small code model, Qwen2.5-Coder-1.5B, to produce behaviour-preserving rewrites that reduce LM-CC,
 a recently proposed metric of code complexity from the perspective of LLMs. Frozen reader LLMs then test whether the rewrites help them
 predict outputs, fix bugs and add features. A third study tests whether LM-CC tracks difficulty for LLMs at all.
-The report is [`report/fixi_final_report.pdf`](report/fixi_final_report.pdf).
 
 | Folder | Study |
 |---|---|
@@ -46,13 +45,3 @@ run the same script again. Models sample again, so numbers will be close to, but
 
 Model-written code runs in a sandbox without network in `pypi` and `lmcc_validity`. The `codecontests` checker only
 limits CPU time, memory, file size and processes, so run it on a machine where that is acceptable.
-
-## Rebuild the report
-
-```bash
-python report/figures/make_fig_cc.py
-python report/figures/make_fig_lmcc.py
-cd report && pdflatex fixi_final_report && pdflatex fixi_final_report
-```
-
-The figure scripts read their data from `$FIXI_HOME`, after `analyze.sh` or a full run.
