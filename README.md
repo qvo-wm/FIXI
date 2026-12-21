@@ -2,8 +2,8 @@
 
 Deep Learning course project, Fall 2026, William & Mary. Md Nahid Siddique & Quan Vo.
 
-FIXI trains a small model (Qwen2.5-Coder-1.5B) to rewrite code so that LM-CC, a published measure of how hard code is
-for LLMs, goes down while the code keeps its behaviour. Frozen reader LLMs then test whether the rewrites help them
+FIXI fine-tunes a small code model, Qwen2.5-Coder-1.5B, to produce behaviour-preserving rewrites that reduce LM-CC,
+a recently proposed metric of code complexity from the perspective of LLMs. Frozen reader LLMs then test whether the rewrites help them
 predict outputs, fix bugs and add features. A third study tests whether LM-CC tracks difficulty for LLMs at all.
 The report is [`report/fixi_final_report.pdf`](report/fixi_final_report.pdf).
 
@@ -14,7 +14,7 @@ The report is [`report/fixi_final_report.pdf`](report/fixi_final_report.pdf).
 | `pypi/` | FIXI on 244 small Python libraries from PyPI |
 | `report/` | The report (LaTeX and PDF) and the scripts that draw its figures |
 
-## Analyze the saved outputs (no GPU, a few minutes)
+## Analyze the saved outputs
 
 Needs Python 3.11 or newer with numpy, scipy, pandas, statsmodels and matplotlib, and git.
 
